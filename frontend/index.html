@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="夏志远的高级网页设计作品集，原生 HTML / CSS / JavaScript 构建。">
+  <title>高级网页设计作品集 · 夏志远</title>
+  <link rel="stylesheet" href="./css/xia_index.css">
+</head>
+<body>
+  <!-- 背景粒子动画 -->
+  <canvas id="xiaCanvas" class="xia-canvas"></canvas>
+  <div class="xia-orb xia-orb--cyan"></div>
+  <div class="xia-orb xia-orb--violet"></div>
+  <div class="xia-grid-mask"></div>
+
+  <header class="xia-header">
+    <a class="xia-brand" href="./index.html">
+      <span class="xia-brand-dot"></span>
+      <span class="xia-brand-text">XIA · DESIGN</span>
+    </a>
+    <span class="xia-header-tag">高级网页设计</span>
+  </header>
+
+  <main class="xia-main">
+    <section class="xia-hero">
+      <p class="xia-eyebrow"><span class="xia-eyebrow-line"></span>WEB DESIGN PORTFOLIO · 2026</p>
+      <h1 class="xia-title">高级网页设计<br><span class="xia-title-gradient">作品集</span></h1>
+      <p class="xia-subtitle">以原生 HTML / CSS / JavaScript 构建，专注视觉表达与交互细节的完整落地。</p>
+
+      <ul class="xia-meta">
+        <li class="xia-meta-item">
+          <span class="xia-meta-label">姓名</span>
+          <strong class="xia-meta-value">夏志远</strong>
+        </li>
+        <li class="xia-meta-item">
+          <span class="xia-meta-label">学号</span>
+          <strong class="xia-meta-value">24001010112</strong>
+        </li>
+        <li class="xia-meta-item">
+          <span class="xia-meta-label">项目名称</span>
+          <strong class="xia-meta-value">高级网页设计作品集</strong>
+        </li>
+        <li class="xia-meta-item">
+          <span class="xia-meta-label">项目类别</span>
+          <strong class="xia-meta-value">自选</strong>
+        </li>
+      </ul>
+    </section>
+
+    <section class="xia-nav" aria-label="页面导航">
+      <div class="xia-nav-head">
+        <h2 class="xia-nav-title">页面导航</h2>
+        <span class="xia-nav-count" id="xiaPageCount">共 1 个页面</span>
+      </div>
+
+      <div class="xia-nav-grid" id="xiaNavGrid">
+        <a class="xia-nav-card" href="./index.html">
+          <span class="xia-nav-index">01</span>
+          <span class="xia-nav-badge">已完成</span>
+          <h3 class="xia-nav-card-title">首页</h3>
+          <p class="xia-nav-card-desc">站点入口，包含个人信息、项目说明与全部页面导航。</p>
+          <span class="xia-nav-arrow">查看页面 →</span>
+        </a>
+
+        <div class="xia-nav-card xia-nav-card--placeholder">
+          <span class="xia-nav-index">02</span>
+          <span class="xia-nav-badge xia-nav-badge--muted">建设中</span>
+          <h3 class="xia-nav-card-title">更多页面</h3>
+          <p class="xia-nav-card-desc">后续作业页面将按规范持续追加到此处。</p>
+          <span class="xia-nav-arrow xia-nav-arrow--muted">敬请期待</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="xia-footer">
+    <span>© 2026 夏志远 · 24001010112</span>
+    <span>Native HTML / CSS / JavaScript · Express + MySQL</span>
+  </footer>
+
+  <script src="./js/xia_index.js"></script>
+</body>
+</html>

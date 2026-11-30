@@ -1,0 +1,22 @@
+{
+  "name": "xia-web-design-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "高级网页设计作品集 - 后端服务（Node.js + Express）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "author": "夏志远",
+  "studentId": "24001010112",
+  "createdAt": "2026-11-30",
+  "model": "DeepSeek-V4.1-Flash",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

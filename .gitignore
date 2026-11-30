@@ -1,0 +1,26 @@
+# 姓名：夏志远 | 学号：24001010112 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+
+# 依赖目录
+node_modules/
+backend/node_modules/
+
+# 环境变量（含数据库凭据）
+.env
+backend/.env
+
+# 日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 临时文件
+.screenshots/
+*.tmp
+.cache/
