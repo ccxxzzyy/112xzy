@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <!-- 姓名：夏志远 | 学号：24001010112 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <defs>
+<linearGradient id="xia-a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12819d"/><stop offset="1" stop-color="#0a4f63"/></linearGradient><linearGradient id="xia-a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a76"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+  </defs>
+<rect width="800" height="600" fill="#f7f4ed"/><circle cx="400" cy="300" r="240" fill="url(#xia-a1)"/><circle cx="400" cy="300" r="240" fill="url(#xia-a2)" opacity=".2"/><circle cx="400" cy="248" r="86" fill="#fff3e2"/><path d="M232 470 q 30 -110 168 -110 q 138 0 168 110 z" fill="#fff3e2"/><path d="M160 420 q 120 -40 240 0 t 240 0 v 180 H160 z" fill="#0a3f50" opacity=".28"/><circle cx="400" cy="300" r="240" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="8"/>
+</svg>
