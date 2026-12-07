@@ -56,9 +56,17 @@
         return isFinite(xiaVal) ? xiaVal : 0;
       };
       var xiaCount = function (xiaItem) {
-        var xiaVal = Number(
-          xiaItem && (xiaItem.rating_count !== undefined ? xiaItem.rating_count : xiaItem.ratingCount)
-        );
+        if (!xiaItem) {
+          return 0;
+        }
+        var xiaRaw = xiaItem.reviewCount;
+        if (xiaRaw === undefined) {
+          xiaRaw = xiaItem.rating_count;
+        }
+        if (xiaRaw === undefined) {
+          xiaRaw = xiaItem.ratingCount;
+        }
+        var xiaVal = Number(xiaRaw);
         return isFinite(xiaVal) ? xiaVal : 0;
       };
 
