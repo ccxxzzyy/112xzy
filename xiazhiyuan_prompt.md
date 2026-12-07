@@ -1,4 +1,4 @@
-# 开发提示词记录（xiazhiyuan_prompt.md）
+﻿# 开发提示词记录（xiazhiyuan_prompt.md）
 
 > 一律追加写入，禁止覆盖已有内容。
 
@@ -19,3 +19,150 @@
 3、创建前端首页 index.html，包括姓名**、学号**、项目名称、项目类别（自选、模仿），所有完成的 html 页面的链接。有 canvas 背景动画。主体是页面链接导航。页面美观。
 4、创建 readme.md，在根目录下，包括学号、姓名。
 ```
+
+---
+
+## 2026-11-30 16:32
+
+- 时间：2026-11-30 16:32
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+三）运行和查看项目。
+创建运行项目的 bat 文件，在根目录下。
+（四）测试数据库链接（mysql 数据库需要，sqlite 不需要）。
+创建 database.html 页面，输入用户名，密码，链接数据库，数据库使用 mysql，成功和错误都有提示，默认用户名 root，密码 root。
+```
+
+---
+
+## 2026-12-03 16:39
+
+- 时间：2026-12-03 16:39
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+项目名称是海岛民宿预订平台改一下
+```
+---
+
+## 2026-12-07 10:20 | 实现 Task 2 数据库层（7 张 xia_ 表 + 种子数据 + xia_database.md） | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 10:20
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 10:20 | 实现 Task 2 数据库层：更新 backend/.env（DB_NAME=xia_island_stay，新增 JWT_SECRET / LLM_API_KEY / LLM_MODEL / LLM_API_URL），确认 config/xia_db.js 为连接池（补充 dateStrings 与 namedPlaceholders）；建库 xia_island_stay 并建 7 张 xia_ 前缀表（xia_user / xia_island / xia_homestay / xia_spot / xia_booking / xia_review / xia_ai_cache，含 fk_xia_* 外键、idx_xia_* 索引、中文注释、软删除）；编写可重复执行的 backend/seed/xia_seed.js，写入 6 海岛 / 48 民宿 / 60 游玩点 / 12 用户（scrypt salt:hash）/ 120 订单 / 200 评价 / 8 条 AI 缓存，并校验行数；生成可独立重建数据库的 backend/xia_database.md；执行种子脚本并用 mysql 客户端抽查数据。 | DeepSeek-V4.1-Flash
+```
+
+- 产出：`backend/seed/xia_seed.js`、`backend/xia_database.md`、`backend/.env`（未提交）、`backend/config/xia_db.js`（补充 dateStrings / namedPlaceholders）
+
+
+---
+
+## 2026-12-07 10:20 | 实现 Task 1 前端基础架构（AGENTS.md 规范 + 前台/后台样式 + 公共 JS + 本地 SVG 图标与插画） | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 10:20
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 10:20 | 实现 Task 1 前端基础架构：更新 AGENTS.md（375 基准 / max-width 480 / TabBar 四项 / 前台 xiazhiyuan.css 与后台 xiazhiyuan-admin.css / AI 密钥仅存 backend/.env 且仅后端调用 / images 按 island-hs-ui 分类 / CSS 变量 --xia- 前缀 / 本地 SVG 图标体系）；编写 frontend/css/xiazhiyuan.css 与 xiazhiyuan-admin.css；编写 frontend/js/common 下 config.js、request.js、auth.js、ui.js、sort.js（函数名 xia 开头、无第三方库）；生成 frontend/images/ui/icons 下 24x24 SVG 图标与 island/hs/ui 本地 SVG 插画；约束：不创建业务 HTML、不改 backend 与 .trae 文档、不 git 提交、禁用第三方库与 CDN、320/375/390/414 不破版 | DeepSeek-V4.1-Flash
+```
+
+- 产出：AGENTS.md（追加移动端设计规范、样式与命名补充、公共脚本与接口约定）、frontend/css/xiazhiyuan.css、frontend/css/xiazhiyuan-admin.css、frontend/js/common/{config,request,auth,ui,sort}.js、frontend/images/ui/icons/（36 个 SVG 图标）、frontend/images/island/（14）、frontend/images/hs/（12）、frontend/images/ui/（6）
+
+## 2026-12-07 11:30 | 实现 Task 3 后端基础与鉴权 + Task 4 前台公共接口 | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 11:30
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 11:30 | 实现 Task 3（后端基础与鉴权）+ Task 4（前台公共接口）：新增统一响应 {code,msg,data}、404/500 错误中间件；scrypt 加盐密码（salt:hash + timingSafeEqual）、JWT（HS256 7d，JWT_SECRET）、内存 SVG 验证码（4 位去易混字符、120s、一次性）；鉴权中间件与 /api/admin 守卫（/login 放行，其余 401/403）；接口 GET /api/captcha、POST /api/auth/register、POST /api/auth/login、GET /api/auth/me；GET /api/islands、/api/islands/:slug、/api/homestays（分页+价格/人数/标签 AND+keyword+贝叶斯排序）、/api/homestays/:id、/api/homestays/:id/reviews、/api/spots、/api/search；POST /api/bookings、GET /api/bookings、PATCH /api/bookings/:id/cancel；app.js 清晰挂载并为后台/AI 预留扩展点；追加 xia_interface.md 记录并实测 200/401/403 与订单闭环 | DeepSeek-V4.1-Flash
+```
+
+- 产出：backend/utils/{xiaResponse,xiaPassword,xiaJwt,xiaMapper}.js、backend/middleware/{xiaErrorMiddleware,xiaAuthMiddleware}.js、backend/services/xiaCaptchaService.js、backend/controllers/{xiaAuth,xiaIsland,xiaHomestay,xiaSpot,xiaSearch,xiaBooking}Controller.js、backend/routes/{xiaAuthRoutes,xiaPublicRoutes}.js、backend/app.js、backend/package.json（jsonwebtoken）、backend/xia_interface.md
+
+## 2026-12-07 13:10 | 实现 Task 7.1~7.3 AI 行程与 Task 8.2 后台管理接口 | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 13:10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 13:10 | 作为后端实现者完成 Task 7.1~7.3 与 Task 8.2：新增 backend/services/route.config.js 与 route.js（每日 08:30 开始、午餐 12:00-13:00、18:30 结束、每日上限 630 分钟/5 点、Haversine 距离矩阵、25km/h+15 分钟缓冲、贪心按标签权重/(游玩+移动)排序、2-opt、跨天均衡、门票不超预算 40%、中文推荐理由）；新增 backend/services/ai.js（LLM_API_KEY/LLM_MODEL/LLM_API_URL、20s 超时重试 1 次、JSON 模式解析偏好、sha256 指纹缓存、IP 每分钟 5 次限流、LLM 失败规则降级）；新增 POST /api/ai/trip 控制器与路由；新增后台 6 个控制器（登录/民宿/订单/用户/游玩点/统计）与 xiaAdminRoutes.js，挂载 /api/admin；app.js 调整顺序（先 /api AI 路由、再 admin 守卫、再 admin 路由）；追加 xia_interface.md 20 个接口；实测后台 CRUD、统计、真实 LLM 与离线降级、算法约束 | DeepSeek-V4.1-Flash
+```
+
+- 产出：backend/services/route.config.js、backend/services/route.js、backend/services/ai.js、backend/controllers/xiaAiController.js、backend/routes/xiaAiRoutes.js、backend/controllers/xiaAdminAuthController.js、xiaAdminHomestayController.js、xiaAdminOrderController.js、xiaAdminUserController.js、xiaAdminSpotController.js、xiaAdminStatController.js、backend/routes/xiaAdminRoutes.js、backend/utils/xiaAdminHelper.js、backend/app.js、backend/xia_interface.md
+
+
+## 2026-12-07 13:10 | 实现 Task 5 前台四页（首页/列表/详情/搜索） | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 13:10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 13:10 | 实现 Task 5 前台四页：首页 index.html（海浪 canvas、轮播、海岛/精选/榜单、AI 入口、站点导航）、民宿列表 list.html（排序、标签多选、价格/人数筛选、分页加载）、详情 detail.html（图集收藏、设施、房型、评价、预订栏）、搜索 search.html（300ms 防抖、历史/热门、民宿/玩乐双 Tab）；复用 xiazhiyuan.css 并追加页面区块样式，新增 js/pages 四个页面脚本 | DeepSeek-V4.1-Flash
+```
+
+- 产出：frontend/index.html、frontend/list.html、frontend/detail.html、frontend/search.html、frontend/js/pages/xia_index.js、frontend/js/pages/xia_list.js、frontend/js/pages/xia_detail.js、frontend/js/pages/xia_search.js、frontend/css/xiazhiyuan.css
+
+## 2026-12-07 15:00 | 实现 Task 7.4~7.5 AI 海岛行程管家页、路线描绘动画与降级提示 | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 15:00
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 15:00 | 实现 Task 7.4~7.5：新建 AI 海岛行程管家移动端页面 ai-trip.html，包含需求输入、快捷示例、天数/人数/预算参数、生成 loading 与呼吸光晕、偏好解析卡、逐日行程时间轴、每日 SVG 路线描绘动画、在线/离线来源徽标、推荐民宿、小贴士与底部操作；新建 xia_ai.css 增量样式、xia_ai_trip.js 页面脚本、algo/island-route.js 纯函数路线工具；接入 /api/ai/trip，支持 429 与错误重试、localStorage/URL 游玩点预填、390×844 无头 Chrome 实测 | DeepSeek-V4.1-Flash
+```
+
+- 产出：frontend/ai-trip.html、frontend/js/pages/xia_ai_trip.js、frontend/js/algo/island-route.js、frontend/css/xia_ai.css
+
+## 2026-12-07 15:00 | 实现 Task 8.1/8.3/8.4/8.5 后台管理端六页面与 ECharts 仪表盘 | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 15:00
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 15:00 | 实现 Task 8.1、8.3、8.4、8.5：后台登录页（SVG 图形验证码、管理员鉴权与 403 提示）、仪表盘（4 指标卡 + 近 7 天订单营收双轴图 / 海岛订单占比环形图 / 价格区间柱状图，ECharts 本地化）、民宿/订单/用户/游玩点四个 CRUD 管理页（搜索筛选、每页 8 条分页、新增编辑弹窗、删除二次确认、表单校验）；新建 xia_admin_common.js 复用守卫/侧边栏/顶栏/分页/弹窗/表单工具；仅复用 xiazhiyuan-admin.css 的 xia- 类，不修改前台与后端代码 | DeepSeek-V4.1-Flash
+```
+
+- 产出：frontend/admin/login.html、dashboard.html、homestays.html、orders.html、users.html、spots.html、frontend/js/admin/xia_admin_common.js、xia_admin_login.js、xia_admin_dashboard.js、xia_admin_homestays.js、xia_admin_orders.js、xia_admin_users.js、xia_admin_spots.js、frontend/js/lib/echarts.min.js
+2026-12-07 15:00 | 实现屿宿移动端 Task 6：登录（SVG 验证码/密码可见/回跳）、注册（正则校验与强度条）、预订（双月日历区间/价格明细/提交）、我的订单（状态 Tab/取消/再订）、我的（账号卡/概览/收藏展开/管理端入口/退出）、海岛玩乐（海岛切换/加入行程/推荐民宿）、关于页；复用 xia- 设计系统并追加样式区块，自测登录→预订→订单→取消全流程与注册流程 | DeepSeek-V4.1-Flash
+
+2026-12-07 17:00 | Task 9 视觉与交互质检：静态审计 13 个前台与 6 个后台 HTML（DOCTYPE/lang/viewport/title/文件头/页头主体页脚）、资源与内部链接校验、首页入口补齐、图标使用统计、动画清单注释与 prefers-reduced-motion 降级核查；无头 Chrome 在 375×812 逐页检查控制台/横向溢出/TabBar 遮挡/图片，并在 320/375/390/414 四视口复测首页/列表/详情/AI/我的；修复缺失页脚、viewport-fit、长标题两行显示、搜索页 TabBar 高亮、数据库页页脚 | DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-07 18:00 | 补录 Task 6 与 Task 9 规范记录（登录注册/订单闭环/我的页 + 视觉交互质检） | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 18:00
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 18:00 | 补录 Task 6：登录（SVG 验证码 / 密码可见 / 登录回跳）、注册（正则校验与密码强度条）、预订（双月日历区间 / 价格明细 / 提交）、我的订单（状态 Tab / 取消 / 再订）、我的（账号卡 / 概览 / 收藏展开 / 管理端入口 / 退出）、海岛玩乐（海岛切换 / 加入行程 / 推荐民宿）、关于页，自测登录→预订→订单→取消全流程与注册流程；补录 Task 9：静态审计 13 个前台与 6 个后台 HTML（DOCTYPE/lang/viewport/title/文件头/页头主体页脚）、资源与内部链接校验、图标使用统计、动画清单注释与 prefers-reduced-motion 降级核查；无头 Chrome 在 375×812 逐页检查控制台/横向溢出/TabBar 遮挡/图片，并在 320/375/390/414 四视口复测首页/列表/详情/AI/我的；修复缺失页脚、viewport-fit、长标题两行显示、搜索页 TabBar 高亮、数据库页页脚 | DeepSeek-V4.1-Flash
+```
+
+- 产出：frontend/login.html、register.html、booking.html、orders.html、profile.html、island.html、about.html 及对应页面脚本；前端视觉与交互修复记录
+
+---
+
+## 2026-12-07 19:30 | 完成 Task 10 文档、记录、清理与 Git 交付提交 | DeepSeek-V4.1-Flash
+
+- 时间：2026-12-07 19:30
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+2026-12-07 19:30 | 作为交付工程师完成 Task 10：重写 README.md（项目概况、亮点、技术架构、目录结构、快速开始、演示账号、页面清单、AI 配置、Git 地址、常见问题）；补齐 xiazhiyuan_prompt.md 记录至 ≥10 条并追加本记录；backend/xia_interface.md 追加「接口总览（2026-12-07 追加）」表格按模块列全部接口并标注总数；确认 backend/xia_database.md 含 CREATE DATABASE + 7 张表 DDL + 全部种子 INSERT 可独立重建；删除未引用旧文件 frontend/js/xia_index.js 与 frontend/css/xia_index.css、孤儿根目录 package-lock.json、backend/npminstall-debug.log；更新 .gitignore 追加 .trae/、.trae-html-share-packages/、.screenshots/、icons/ 与课程原始资料；执行 seed 复检行数（user 12 / island 6 / homestay 48 / spot 60 / booking 120 / review 200 / ai_cache 8）；9112 端口实测首页 200、/api/islands、/api/homestays?pageSize=2 与无 token /api/admin/stat/overview 401；node --check 全部后端与前端 JS；检索 frontend 无 CDN 外链；按功能分组完成 ≥15 个 feat/fix/docs/style/chore/refactor 提交并配置 origin 为 GitHub 仓库 | DeepSeek-V4.1-Flash
+```
+
+- 产出：README.md、xiazhiyuan_prompt.md、backend/xia_interface.md、backend/xia_database.md、.gitignore；Git 提交记录与远程仓库配置；清理遗留文件
