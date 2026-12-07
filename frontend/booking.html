@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="屿宿预订页：选择入住与离店日期、填写入住人数与联系人，实时查看房费与总价。">
+  <title>确认预订 · 屿宿</title>
+  <script>
+    /* 未登录拦截：首屏前检查 localStorage.xia_token，避免闪白 */
+    (function () {
+      try {
+        if (!window.localStorage.getItem('xia_token')) {
+          window.location.replace('login.html?redirect=' +
+            encodeURIComponent('booking.html' + window.location.search));
+        }
+      } catch (xiaGuardErr) {
+        window.location.replace('login.html?redirect=booking.html');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/xiazhiyuan.css">
+</head>
+<body>
+  <div class="xia-app">
+    <main class="xia-page xia-page--notab" id="xiaBookingPage">
+
+      <header class="xia-topbar xia-topbar--bordered">
+        <a class="xia-back-btn" id="xiaBookingBack" href="./list.html" aria-label="返回民宿详情">
+          <i class="xia-icon xia-icon-arrow-left"></i>
+        </a>
+        <h1 class="xia-topbar-title">确认预订</h1>
+        <span class="xia-topbar-slot"></span>
+      </header>
+
+      <!-- 骨架屏 -->
+      <div id="xiaBookingLoading">
+        <div class="xia-book-hero">
+          <div class="xia-skeleton xia-book-hero-cover"></div>
+          <div class="xia-book-hero-body">
+            <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--lg"></div>
+            <div class="xia-skeleton xia-skeleton-line"></div>
+            <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--sm"></div>
+          </div>
+        </div>
+        <div class="xia-book-block">
+          <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--lg"></div>
+          <div class="xia-skeleton xia-skeleton-line"></div>
+          <div class="xia-skeleton xia-skeleton-row"></div>
+          <div class="xia-skeleton xia-skeleton-row"></div>
+        </div>
+      </div>
+
+      <!-- 预订主体 -->
+      <div id="xiaBookingMain" class="xia-hidden">
+
+        <!-- 民宿摘要 -->
+        <section class="xia-book-hero">
+          <div class="xia-book-hero-cover">
+            <img id="xiaBookCover" src="./images/hs/hs-01.svg" alt="民宿封面">
+          </div>
+          <div class="xia-book-hero-body">
+            <h2 class="xia-book-hero-name" id="xiaBookName">民宿名称</h2>
+            <span class="xia-book-hero-meta"><i class="xia-icon xia-icon-star"></i><span id="xiaBookRating">0.0 分</span></span>
+            <span class="xia-book-hero-meta"><i class="xia-icon xia-icon-compass"></i><span id="xiaBookIsland">海岛</span></span>
+            <span class="xia-book-hero-meta"><i class="xia-icon xia-icon-location"></i><span id="xiaBookAddr">地址</span></span>
+          </div>
+        </section>
+
+        <!-- 入住日期 -->
+        <section class="xia-book-block">
+          <div class="xia-book-block-head">
+            <span class="xia-book-block-title"><i class="xia-icon xia-icon-calendar"></i>入住与离店</span>
+            <span class="xia-badge xia-badge--accent" id="xiaBookNights">共 0 晚</span>
+          </div>
+          <div class="xia-book-range">
+            <div class="xia-book-range-cell xia-book-range-cell--empty" id="xiaBookCheckInCell">
+              <em>入住日期</em><b>请选择</b>
+            </div>
+            <div class="xia-book-range-cell xia-book-range-cell--empty" id="xiaBookCheckOutCell">
+              <em>离店日期</em><b>请选择</b>
+            </div>
+          </div>
+          <div class="xia-book-months" id="xiaBookMonths"></div>
+          <p class="xia-calendar-tip" id="xiaBookCalTip">先选入住日期，再选离店日期；离店需晚于入住，可重新点击调整。</p>
+        </section>
+
+        <!-- 人数 -->
+        <section class="xia-book-block">
+          <div class="xia-book-block-head">
+            <span class="xia-book-block-title"><i class="xia-icon xia-icon-guest"></i>入住人数</span>
+            <span class="xia-hint" id="xiaBookGuestsHint">最多可住 1 人</span>
+          </div>
+          <div class="xia-stepper">
+            <span class="xia-stepper-hint">成人及儿童合计</span>
+            <span class="xia-stepper-ctrl">
+              <button class="xia-stepper-btn" id="xiaBookGuestMinus" type="button" aria-label="减少入住人数">−</button>
+              <span class="xia-stepper-value" id="xiaBookGuests" aria-live="polite">1</span>
+              <button class="xia-stepper-btn" id="xiaBookGuestPlus" type="button" aria-label="增加入住人数">+</button>
+            </span>
+          </div>
+        </section>
+
+        <!-- 联系人 -->
+        <section class="xia-book-block">
+          <div class="xia-book-block-head">
+            <span class="xia-book-block-title"><i class="xia-icon xia-icon-user"></i>联系人信息</span>
+            <span class="xia-hint">用于商家确认订单</span>
+          </div>
+
+          <div class="xia-field" id="xiaBookNameField">
+            <label class="xia-label xia-label-required" for="xiaBookContactName">联系人姓名</label>
+            <input class="xia-input" id="xiaBookContactName" type="text" maxlength="20"
+                   placeholder="请填写入住人姓名" autocomplete="name">
+            <p class="xia-error xia-hidden" id="xiaBookNameErr"></p>
+          </div>
+
+          <div class="xia-field" id="xiaBookPhoneField">
+            <label class="xia-label xia-label-required" for="xiaBookContactPhone">手机号</label>
+            <input class="xia-input" id="xiaBookContactPhone" type="tel" maxlength="11"
+                   inputmode="numeric" placeholder="11 位手机号" autocomplete="tel">
+            <p class="xia-error xia-hidden" id="xiaBookPhoneErr"></p>
+          </div>
+
+          <div class="xia-field">
+            <label class="xia-label" for="xiaBookRemark">备注（选填）</label>
+            <textarea class="xia-textarea" id="xiaBookRemark" maxlength="255"
+                      placeholder="如：需要安静楼层、预计到达码头的时间、是否需要接驳车"></textarea>
+            <span class="xia-book-remark-count" id="xiaBookRemarkCount">0 / 255</span>
+          </div>
+        </section>
+
+        <!-- 价格明细 -->
+        <section class="xia-book-block">
+          <div class="xia-book-block-head">
+            <span class="xia-book-block-title"><i class="xia-icon xia-icon-ticket"></i>价格明细</span>
+            <span class="xia-hint">平台担保交易</span>
+          </div>
+          <div class="xia-book-price-row">
+            <span>房费 <em id="xiaBookNightUnit">¥0 × 0 晚</em></span>
+            <span id="xiaBookRoomFee">¥0</span>
+          </div>
+          <div class="xia-book-price-row">
+            <span>清洁费</span>
+            <span>¥0</span>
+          </div>
+          <div class="xia-book-price-row xia-book-price-row--strong">
+            <span>总价</span>
+            <span id="xiaBookTotal">¥0</span>
+          </div>
+        </section>
+
+        <button class="xia-btn xia-btn--accent xia-btn--block xia-btn--lg xia-book-submit"
+                id="xiaBookSubmit" type="button">提交预订</button>
+        <p class="xia-hint xia-text-center xia-mt-8">提交后商家将在 2 小时内确认，确认前可免费取消。</p>
+      </div>
+
+      <!-- 空态 -->
+      <div class="xia-detail-fatal xia-hidden" id="xiaBookingEmpty"></div>
+
+      <footer class="xia-footer xia-footer--compact">
+        <div class="xia-footer-brand">屿宿 YUSU</div>
+        <p class="xia-footer-slogan">把日子搬上海岛，把海风留在窗边</p>
+        <p class="xia-footer-meta">
+          © 2026 屿宿 · 高级网页设计课程实践项目<br>
+          浙ICP备示例 24001010112 号 · 本站为课程演示，非真实商业站点
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./js/common/config.js" defer></script>
+  <script src="./js/common/request.js" defer></script>
+  <script src="./js/common/auth.js" defer></script>
+  <script src="./js/common/ui.js" defer></script>
+  <script src="./js/common/sort.js" defer></script>
+  <script src="./js/pages/xia_booking.js" defer></script>
+</body>
+</html>

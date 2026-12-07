@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="注册屿宿账号：填写用户名、手机号与密码，即可开始预订海岛民宿并生成 AI 行程。">
+  <title>注册 · 屿宿</title>
+  <link rel="stylesheet" href="./css/xiazhiyuan.css">
+</head>
+<body>
+  <div class="xia-app">
+    <main class="xia-page xia-auth-page">
+
+      <header class="xia-topbar">
+        <a class="xia-back-btn" href="./login.html" aria-label="返回登录">
+          <i class="xia-icon xia-icon-arrow-left"></i>
+        </a>
+        <h1 class="xia-topbar-title">注册</h1>
+        <span class="xia-topbar-slot"></span>
+      </header>
+
+      <section class="xia-auth-hero">
+        <span class="xia-auth-brand"><i class="xia-icon xia-icon-wave"></i>屿宿 YUSU · 海岛民宿</span>
+        <h2 class="xia-auth-title">开启你的海岛假期</h2>
+        <p class="xia-auth-sub">创建账号只需一分钟。收藏想住的民宿、记录想去的玩乐点，把假期交给海风与潮汐。</p>
+      </section>
+
+      <section class="xia-card xia-auth-card">
+        <form id="xiaRegisterForm" novalidate>
+
+          <div class="xia-field" id="xiaRegUsernameField">
+            <label class="xia-label xia-label-required" for="xiaRegUsername">用户名</label>
+            <div class="xia-input-group">
+              <i class="xia-icon xia-icon-user" aria-hidden="true"></i>
+              <input class="xia-input" id="xiaRegUsername" name="username" type="text"
+                     placeholder="3~20 位字母、数字或下划线" autocomplete="username"
+                     maxlength="20" aria-describedby="xiaRegUsernameErr">
+            </div>
+            <p class="xia-error xia-hidden" id="xiaRegUsernameErr"></p>
+          </div>
+
+          <div class="xia-field" id="xiaRegPhoneField">
+            <label class="xia-label xia-label-required" for="xiaRegPhone">手机号</label>
+            <div class="xia-input-group">
+              <i class="xia-icon xia-icon-phone" aria-hidden="true"></i>
+              <input class="xia-input" id="xiaRegPhone" name="phone" type="tel"
+                     placeholder="11 位手机号，用于接收订单通知" autocomplete="tel"
+                     maxlength="11" inputmode="numeric" aria-describedby="xiaRegPhoneErr">
+            </div>
+            <p class="xia-error xia-hidden" id="xiaRegPhoneErr"></p>
+          </div>
+
+          <div class="xia-field" id="xiaRegPasswordField">
+            <label class="xia-label xia-label-required" for="xiaRegPassword">密码</label>
+            <div class="xia-input-group">
+              <i class="xia-icon xia-icon-lock" aria-hidden="true"></i>
+              <input class="xia-input" id="xiaRegPassword" name="password" type="password"
+                     placeholder="6~20 位，需包含字母和数字" autocomplete="new-password"
+                     maxlength="20" aria-describedby="xiaRegPasswordErr">
+              <button class="xia-eye-btn" id="xiaRegEye" type="button"
+                      aria-label="显示密码" aria-pressed="false">
+                <i class="xia-icon xia-icon-eye" id="xiaRegEyeIcon"></i>
+              </button>
+            </div>
+            <div class="xia-strength" id="xiaRegStrength" data-xia-level="0">
+              <div class="xia-strength-bars">
+                <span class="xia-strength-bar"></span>
+                <span class="xia-strength-bar"></span>
+                <span class="xia-strength-bar"></span>
+              </div>
+              <span class="xia-strength-text" id="xiaRegStrengthText" aria-live="polite">密码强度：待输入</span>
+            </div>
+            <p class="xia-error xia-hidden" id="xiaRegPasswordErr"></p>
+          </div>
+
+          <div class="xia-field" id="xiaRegConfirmField">
+            <label class="xia-label xia-label-required" for="xiaRegConfirm">确认密码</label>
+            <div class="xia-input-group">
+              <i class="xia-icon xia-icon-lock" aria-hidden="true"></i>
+              <input class="xia-input" id="xiaRegConfirm" name="confirm" type="password"
+                     placeholder="再次输入密码" autocomplete="new-password"
+                     maxlength="20" aria-describedby="xiaRegConfirmErr">
+            </div>
+            <p class="xia-error xia-hidden" id="xiaRegConfirmErr"></p>
+          </div>
+
+          <div class="xia-field" id="xiaRegCaptchaField">
+            <label class="xia-label xia-label-required" for="xiaRegCaptcha">图形验证码</label>
+            <div class="xia-captcha-row">
+              <div class="xia-input-group">
+                <i class="xia-icon xia-icon-shield" aria-hidden="true"></i>
+                <input class="xia-input" id="xiaRegCaptcha" name="captchaText" type="text"
+                       placeholder="输入 4 位验证码" autocomplete="off" maxlength="4"
+                       aria-describedby="xiaRegCaptchaErr">
+              </div>
+              <button class="xia-captcha-box" id="xiaRegCaptchaBox" type="button"
+                      aria-label="图形验证码，点击刷新"></button>
+              <button class="xia-captcha-refresh" id="xiaRegCaptchaRefresh" type="button"
+                      aria-label="刷新验证码">
+                <i class="xia-icon xia-icon-refresh"></i>
+              </button>
+            </div>
+            <p class="xia-error xia-hidden" id="xiaRegCaptchaErr"></p>
+          </div>
+
+          <button class="xia-btn xia-btn--primary xia-btn--block xia-btn--lg xia-auth-submit"
+                  id="xiaRegSubmit" type="submit">注册并登录</button>
+        </form>
+
+        <div class="xia-auth-links">
+          <a href="./login.html">已有账号？去登录</a>
+          <a href="./index.html">返回首页</a>
+        </div>
+      </section>
+
+      <p class="xia-auth-tip">注册即表示同意《屿宿用户协议》与《隐私说明》，本站为课程演示，数据仅用于教学。</p>
+
+      <footer class="xia-footer xia-footer--compact">
+        <div class="xia-footer-brand">屿宿 YUSU</div>
+        <p class="xia-footer-slogan">把日子搬上海岛，把海风留在窗边</p>
+        <p class="xia-footer-meta">
+          © 2026 屿宿 · 高级网页设计课程实践项目<br>
+          浙ICP备示例 24001010112 号 · 本站为课程演示，非真实商业站点
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./js/common/config.js" defer></script>
+  <script src="./js/common/request.js" defer></script>
+  <script src="./js/common/auth.js" defer></script>
+  <script src="./js/common/ui.js" defer></script>
+  <script src="./js/common/sort.js" defer></script>
+  <script src="./js/pages/xia_register.js" defer></script>
+</body>
+</html>
