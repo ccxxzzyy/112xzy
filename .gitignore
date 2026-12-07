@@ -24,3 +24,17 @@ Thumbs.db
 .screenshots/
 *.tmp
 .cache/
+
+# 课程项目工具与本地产物（不提交）
+.trae/
+.trae-html-share-packages/
+.screenshots/
+
+# 旧版图标源（已迁移至 frontend/images/ui/icons）
+/icons/
+
+# 课程原始资料（仅本地参考，不提交）
+其他信息.txt
+项目说明.txt
+高级网页设计I *.docx
+高级网页设计I *.doc
