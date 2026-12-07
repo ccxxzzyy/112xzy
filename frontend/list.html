@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="屿宿民宿列表：按贝叶斯评分、价格、评分排序，支持价格区间、人数与海岛标签筛选。">
+  <title>找民宿 · 屿宿</title>
+  <link rel="stylesheet" href="./css/xiazhiyuan.css">
+</head>
+<body>
+  <div class="xia-app">
+    <main class="xia-page">
+
+      <header class="xia-topbar xia-topbar--bordered">
+        <a class="xia-back-btn" href="./index.html" aria-label="返回首页">
+          <i class="xia-icon xia-icon-arrow-left"></i>
+        </a>
+        <h1 class="xia-topbar-title">找民宿</h1>
+        <a class="xia-back-btn" href="./search.html" aria-label="搜索民宿">
+          <i class="xia-icon xia-icon-search"></i>
+        </a>
+      </header>
+
+      <!-- 排序 + 筛选 -->
+      <div class="xia-list-toolbar">
+        <div class="xia-tabs xia-list-tabs" id="xiaSortTabs" role="tablist" aria-label="排序方式">
+          <button class="xia-tab xia-tab--active" type="button" data-sort="bayes">推荐</button>
+          <button class="xia-tab" type="button" data-sort="price-asc">价格 ↑</button>
+          <button class="xia-tab" type="button" data-sort="price-desc">价格 ↓</button>
+          <button class="xia-tab" type="button" data-sort="rating">评分</button>
+        </div>
+        <button class="xia-filter-btn" id="xiaFilterBtn" type="button" aria-haspopup="dialog">
+          <i class="xia-icon xia-icon-filter"></i>筛选
+        </button>
+      </div>
+
+      <!-- 标签多选 -->
+      <div class="xia-chips xia-list-chips" id="xiaListChips" aria-label="标签筛选">
+        <button class="xia-tag" type="button" data-tag="日出"><i class="xia-icon xia-icon-sunrise"></i>日出</button>
+        <button class="xia-tag" type="button" data-tag="海景"><i class="xia-icon xia-icon-wave"></i>海景</button>
+        <button class="xia-tag" type="button" data-tag="亲子"><i class="xia-icon xia-icon-guest"></i>亲子</button>
+        <button class="xia-tag" type="button" data-tag="浮潜"><i class="xia-icon xia-icon-pool"></i>浮潜</button>
+        <button class="xia-tag" type="button" data-tag="安静"><i class="xia-icon xia-icon-shield"></i>安静</button>
+        <button class="xia-tag" type="button" data-tag="近沙滩"><i class="xia-icon xia-icon-beach"></i>近沙滩</button>
+      </div>
+
+      <div class="xia-list-summary">
+        <span id="xiaListCount">正在为你挑民宿…</span>
+        <span id="xiaListPageHint"></span>
+      </div>
+
+      <!-- 列表 -->
+      <div class="xia-grid-2" id="xiaListGrid"></div>
+      <div class="xia-list-empty" id="xiaListEmpty" hidden></div>
+      <div class="xia-list-foot" id="xiaListFoot" hidden>
+        <button class="xia-btn xia-btn--soft xia-btn--sm" id="xiaLoadMore" type="button">加载更多</button>
+      </div>
+      <div class="xia-list-sentinel" id="xiaListSentinel" aria-hidden="true"></div>
+
+      <!-- 页脚 -->
+      <footer class="xia-footer xia-footer--compact">
+        <div class="xia-footer-brand">屿宿 YUSU</div>
+        <nav class="xia-footer-links" aria-label="页脚快捷链接">
+          <a href="./index.html">首页</a>
+          <a href="./ai-trip.html">AI 行程</a>
+          <a href="./about.html">关于我们</a>
+        </nav>
+        <p class="xia-footer-meta">© 2026 屿宿 · 高级网页设计课程实践项目</p>
+      </footer>
+    </main>
+
+    <!-- 底部 TabBar -->
+    <nav class="xia-tabbar" aria-label="主导航">
+      <a class="xia-tabbar-item" href="./index.html" data-tab="home">
+        <i class="xia-icon xia-icon-home" aria-hidden="true"></i><span>首页</span>
+      </a>
+      <a class="xia-tabbar-item" href="./list.html" data-tab="homestay">
+        <i class="xia-icon xia-icon-homestay" aria-hidden="true"></i><span>民宿</span>
+      </a>
+      <a class="xia-tabbar-item" href="./ai-trip.html" data-tab="ai">
+        <i class="xia-icon xia-icon-ai" aria-hidden="true"></i><span>AI 行程</span>
+      </a>
+      <a class="xia-tabbar-item" href="./profile.html" data-tab="user">
+        <i class="xia-icon xia-icon-user" aria-hidden="true"></i><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- 筛选弹层 -->
+  <div class="xia-modal-mask" id="xiaFilterMask">
+    <div class="xia-modal xia-modal--bottom" role="dialog" aria-modal="true" aria-label="筛选条件">
+      <div class="xia-modal-head">
+        筛选条件
+        <button class="xia-modal-close" id="xiaFilterClose" type="button" aria-label="关闭筛选">
+          <i class="xia-icon xia-icon-close"></i>
+        </button>
+      </div>
+      <div class="xia-modal-body">
+        <div class="xia-filter-label">
+          价格区间
+          <em id="xiaFilterPriceText">¥0 - ¥1,500</em>
+        </div>
+        <div class="xia-range" id="xiaPriceRange">
+          <div class="xia-range-track"></div>
+          <div class="xia-range-fill" id="xiaPriceFill"></div>
+          <input type="range" id="xiaPriceMin" min="0" max="1500" step="10" value="0" aria-label="最低价格">
+          <input type="range" id="xiaPriceMax" min="0" max="1500" step="10" value="1500" aria-label="最高价格">
+        </div>
+        <div class="xia-range-value"><span>¥0</span><span>¥1,500</span></div>
+
+        <div class="xia-filter-label">
+          入住人数
+          <em id="xiaFilterGuestText">不限</em>
+        </div>
+        <div class="xia-stepper">
+          <span class="xia-stepper-hint">按可住人数筛选</span>
+          <span class="xia-stepper-ctrl">
+            <button class="xia-stepper-btn" id="xiaGuestMinus" type="button" aria-label="减少人数">−</button>
+            <span class="xia-stepper-value" id="xiaGuestValue">0</span>
+            <button class="xia-stepper-btn" id="xiaGuestPlus" type="button" aria-label="增加人数">+</button>
+          </span>
+        </div>
+
+        <p class="xia-hint xia-mt-12">标签为多选且需全部匹配，价格与人数条件同时生效。</p>
+      </div>
+      <div class="xia-modal-foot">
+        <button class="xia-btn xia-btn--ghost" id="xiaFilterReset" type="button">重置</button>
+        <button class="xia-btn xia-btn--primary" id="xiaFilterConfirm" type="button">查看结果</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/common/config.js" defer></script>
+  <script src="./js/common/request.js" defer></script>
+  <script src="./js/common/auth.js" defer></script>
+  <script src="./js/common/ui.js" defer></script>
+  <script src="./js/common/sort.js" defer></script>
+  <script src="./js/pages/xia_list.js" defer></script>
+</body>
+</html>

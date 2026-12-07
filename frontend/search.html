@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="屿宿搜索：输入关键词，同时查找海岛民宿与玩乐点。">
+  <title>搜索 · 屿宿</title>
+  <link rel="stylesheet" href="./css/xiazhiyuan.css">
+</head>
+<body>
+  <div class="xia-app">
+    <main class="xia-page xia-page--search">
+
+      <!-- 顶部搜索栏 -->
+      <div class="xia-search-top">
+        <div class="xia-searchbar">
+          <i class="xia-icon xia-icon-search" aria-hidden="true"></i>
+          <input class="xia-search-input" id="xiaSearchInput" type="search"
+                 placeholder="搜民宿、海岛或玩乐点" autocomplete="off" autofocus aria-label="搜索关键词">
+          <button class="xia-search-btn" id="xiaSearchBtn" type="button">搜索</button>
+        </div>
+        <button class="xia-search-cancel" id="xiaSearchCancel" type="button">取消</button>
+      </div>
+
+      <div class="xia-search-main">
+        <!-- 历史与热门 -->
+        <div id="xiaSearchHistoryPanel">
+          <section class="xia-search-block xia-hidden" id="xiaHistoryBlock">
+            <div class="xia-search-block-head">
+              <h2 class="xia-search-title">搜索历史</h2>
+              <button class="xia-search-clear" id="xiaClearHistory" type="button">
+                <i class="xia-icon xia-icon-close"></i>清空
+              </button>
+            </div>
+            <div class="xia-chips xia-chips--wrap" id="xiaHistoryTags"></div>
+          </section>
+
+          <section class="xia-search-block">
+            <div class="xia-search-block-head">
+              <h2 class="xia-search-title">热门搜索</h2>
+              <span class="xia-hint">大家都在搜</span>
+            </div>
+            <div class="xia-chips xia-chips--wrap" id="xiaHotTags"></div>
+          </section>
+
+          <section class="xia-search-block">
+            <div class="xia-search-block-head">
+              <h2 class="xia-search-title">搜索小贴士</h2>
+            </div>
+            <p class="xia-hint">试试「海景 亲子」「日出 安静」这样的组合词，也可以直接搜索“花鸟岛”，民宿与玩乐点会一起出现在结果里。</p>
+          </section>
+        </div>
+
+        <!-- 搜索结果 -->
+        <div id="xiaSearchResultPanel" class="xia-hidden">
+          <div class="xia-search-summary">
+            <span id="xiaSearchSummary">找到 0 个结果</span>
+          </div>
+
+          <div class="xia-tabs xia-search-tabs" id="xiaSearchTabs" role="tablist" aria-label="结果类型">
+            <button class="xia-tab xia-tab--active" type="button" data-type="homestay">
+              民宿 <em id="xiaTabHomestayCount">0</em>
+            </button>
+            <button class="xia-tab" type="button" data-type="spot">
+              玩乐 <em id="xiaTabSpotCount">0</em>
+            </button>
+          </div>
+
+          <div class="xia-search-list" id="xiaHomestayList"></div>
+          <div class="xia-search-list xia-hidden" id="xiaSpotList"></div>
+          <div id="xiaSearchEmpty" class="xia-hidden"></div>
+          <div class="xia-search-loading xia-hidden" id="xiaSearchLoading">正在搜索…</div>
+        </div>
+      </div>
+
+      <!-- 页脚 -->
+      <footer class="xia-footer xia-footer--compact">
+        <div class="xia-footer-brand">屿宿 YUSU</div>
+        <nav class="xia-footer-links" aria-label="页脚快捷链接">
+          <a href="./list.html">找民宿</a>
+          <a href="./ai-trip.html">AI 行程</a>
+          <a href="./about.html">关于我们</a>
+        </nav>
+        <p class="xia-footer-meta">© 2026 屿宿 · 高级网页设计课程实践项目</p>
+      </footer>
+    </main>
+
+    <!-- 底部 TabBar -->
+    <nav class="xia-tabbar" aria-label="主导航">
+      <a class="xia-tabbar-item" href="./index.html" data-tab="home">
+        <i class="xia-icon xia-icon-home" aria-hidden="true"></i><span>首页</span>
+      </a>
+      <a class="xia-tabbar-item" href="./list.html" data-tab="homestay">
+        <i class="xia-icon xia-icon-homestay" aria-hidden="true"></i><span>民宿</span>
+      </a>
+      <a class="xia-tabbar-item" href="./ai-trip.html" data-tab="ai">
+        <i class="xia-icon xia-icon-ai" aria-hidden="true"></i><span>AI 行程</span>
+      </a>
+      <a class="xia-tabbar-item" href="./profile.html" data-tab="user">
+        <i class="xia-icon xia-icon-user" aria-hidden="true"></i><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="./js/common/config.js" defer></script>
+  <script src="./js/common/request.js" defer></script>
+  <script src="./js/common/auth.js" defer></script>
+  <script src="./js/common/ui.js" defer></script>
+  <script src="./js/common/sort.js" defer></script>
+  <script src="./js/pages/xia_search.js" defer></script>
+</body>
+</html>

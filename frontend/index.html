@@ -1,88 +1,272 @@
 <!DOCTYPE html>
 <!--
 姓名：夏志远 | 学号：24001010112 |
-时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="夏志远的高级网页设计作品集，原生 HTML / CSS / JavaScript 构建。">
-  <title>高级网页设计作品集 · 夏志远</title>
-  <link rel="stylesheet" href="./css/xia_index.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="屿宿 · 海岛民宿预订平台：住进海风里，挑选花鸟岛、东极岛、湄洲岛、鼓浪屿、涠洲岛与嵊泗的优选民宿。">
+  <title>屿宿 · 住进海风里</title>
+  <link rel="stylesheet" href="./css/xiazhiyuan.css">
 </head>
 <body>
-  <!-- 背景粒子动画 -->
-  <canvas id="xiaCanvas" class="xia-canvas"></canvas>
-  <div class="xia-orb xia-orb--cyan"></div>
-  <div class="xia-orb xia-orb--violet"></div>
-  <div class="xia-grid-mask"></div>
+  <div class="xia-app">
+    <main class="xia-page">
 
-  <header class="xia-header">
-    <a class="xia-brand" href="./index.html">
-      <span class="xia-brand-dot"></span>
-      <span class="xia-brand-text">XIA · DESIGN</span>
-    </a>
-    <span class="xia-header-tag">高级网页设计</span>
-  </header>
-
-  <main class="xia-main">
-    <section class="xia-hero">
-      <p class="xia-eyebrow"><span class="xia-eyebrow-line"></span>WEB DESIGN PORTFOLIO · 2026</p>
-      <h1 class="xia-title">高级网页设计<br><span class="xia-title-gradient">作品集</span></h1>
-      <p class="xia-subtitle">以原生 HTML / CSS / JavaScript 构建，专注视觉表达与交互细节的完整落地。</p>
-
-      <ul class="xia-meta">
-        <li class="xia-meta-item">
-          <span class="xia-meta-label">姓名</span>
-          <strong class="xia-meta-value">夏志远</strong>
-        </li>
-        <li class="xia-meta-item">
-          <span class="xia-meta-label">学号</span>
-          <strong class="xia-meta-value">24001010112</strong>
-        </li>
-        <li class="xia-meta-item">
-          <span class="xia-meta-label">项目名称</span>
-          <strong class="xia-meta-value">高级网页设计作品集</strong>
-        </li>
-        <li class="xia-meta-item">
-          <span class="xia-meta-label">项目类别</span>
-          <strong class="xia-meta-value">自选</strong>
-        </li>
-      </ul>
-    </section>
-
-    <section class="xia-nav" aria-label="页面导航">
-      <div class="xia-nav-head">
-        <h2 class="xia-nav-title">页面导航</h2>
-        <span class="xia-nav-count" id="xiaPageCount">共 1 个页面</span>
-      </div>
-
-      <div class="xia-nav-grid" id="xiaNavGrid">
-        <a class="xia-nav-card" href="./index.html">
-          <span class="xia-nav-index">01</span>
-          <span class="xia-nav-badge">已完成</span>
-          <h3 class="xia-nav-card-title">首页</h3>
-          <p class="xia-nav-card-desc">站点入口，包含个人信息、项目说明与全部页面导航。</p>
-          <span class="xia-nav-arrow">查看页面 →</span>
-        </a>
-
-        <div class="xia-nav-card xia-nav-card--placeholder">
-          <span class="xia-nav-index">02</span>
-          <span class="xia-nav-badge xia-nav-badge--muted">建设中</span>
-          <h3 class="xia-nav-card-title">更多页面</h3>
-          <p class="xia-nav-card-desc">后续作业页面将按规范持续追加到此处。</p>
-          <span class="xia-nav-arrow xia-nav-arrow--muted">敬请期待</span>
+      <!-- 品牌头部 -->
+      <header class="xia-home-head">
+        <div class="xia-brand-lockup">
+          <div class="xia-brand-name">屿宿 <em>YUSU</em></div>
+          <span class="xia-brand-sub">海岛民宿预订平台</span>
         </div>
-      </div>
-    </section>
-  </main>
+        <a class="xia-home-avatar" id="xiaHomeAvatar" href="./login.html" aria-label="进入个人中心">
+          <img src="./images/ui/ui-avatar.svg" alt="当前用户头像" id="xiaHomeAvatarImg">
+        </a>
+      </header>
 
-  <footer class="xia-footer">
-    <span>© 2026 夏志远 · 24001010112</span>
-    <span>Native HTML / CSS / JavaScript · Express + MySQL</span>
-  </footer>
+      <!-- Hero：canvas 海浪 + 搜索 -->
+      <section class="xia-hero xia-hero--home">
+        <canvas class="xia-waves-canvas" id="xiaWavesCanvas" aria-hidden="true"></canvas>
+        <span class="xia-hero-glow" aria-hidden="true"></span>
+        <span class="xia-hero-glow xia-hero-glow--sm" aria-hidden="true"></span>
+        <div class="xia-hero-content">
+          <h1 class="xia-hero-title">住进海风里</h1>
+          <p class="xia-hero-sub">挑一间推窗见海的民宿，把假期交给潮汐、渔火，和慢下来的时间。</p>
+          <div class="xia-hero-search">
+            <div class="xia-searchbar">
+              <i class="xia-icon xia-icon-search" aria-hidden="true"></i>
+              <input class="xia-search-input" id="xiaHeroSearchInput" type="search"
+                     placeholder="搜海岛、民宿或一场日出" autocomplete="off" aria-label="搜索民宿">
+              <button class="xia-search-btn" id="xiaHeroSearchBtn" type="button">搜索</button>
+            </div>
+          </div>
+          <div class="xia-hero-facts">
+            <span class="xia-hero-fact">6 座海岛</span>
+            <span class="xia-hero-fact">48 家优选民宿</span>
+            <span class="xia-hero-fact">5–10 月最佳</span>
+          </div>
+        </div>
+      </section>
 
-  <script src="./js/xia_index.js"></script>
+      <!-- 轮播 -->
+      <section class="xia-carousel xia-home-carousel" id="xiaBannerCarousel" aria-label="本周精选海岛">
+        <div class="xia-carousel-track" id="xiaBannerTrack">
+          <a class="xia-carousel-slide" href="./list.html?islandId=1">
+            <img src="./images/ui/banner-01.svg" alt="花鸟岛蓝白渔村与灯塔">
+            <div class="xia-banner-caption">
+              <span class="xia-banner-chip">本周精选</span>
+              <h3>蓝白渔村的清晨</h3>
+              <p>花鸟岛 · 灯塔下的第一缕光与荧光海</p>
+            </div>
+          </a>
+          <a class="xia-carousel-slide" href="./list.html?islandId=2">
+            <img src="./images/ui/banner-02.svg" alt="东极岛海上日出">
+            <div class="xia-banner-caption">
+              <span class="xia-banner-chip">看日出</span>
+              <h3>在东极等一场日出</h3>
+              <p>东极岛 · 中国最东端的渔村与海钓码头</p>
+            </div>
+          </a>
+          <a class="xia-carousel-slide" href="./list.html?islandId=5">
+            <img src="./images/ui/banner-03.svg" alt="涠洲岛火山海岸">
+            <div class="xia-banner-caption">
+              <span class="xia-banner-chip">海岛慢游</span>
+              <h3>火山岩与珊瑚海</h3>
+              <p>涠洲岛 · 五彩滩、暮崖与一整天的海风</p>
+            </div>
+          </a>
+        </div>
+        <div class="xia-carousel-dots xia-carousel-dots--top" id="xiaBannerDots">
+          <button class="xia-dot xia-dot--active" type="button" data-index="0" aria-label="第 1 张"></button>
+          <button class="xia-dot" type="button" data-index="1" aria-label="第 2 张"></button>
+          <button class="xia-dot" type="button" data-index="2" aria-label="第 3 张"></button>
+        </div>
+      </section>
+
+      <!-- 海岛分类 -->
+      <section class="xia-section">
+        <div class="xia-section-head">
+          <div>
+            <h2 class="xia-section-title">海岛分类</h2>
+            <p class="xia-section-sub">从东海到北部湾，各有各的浪</p>
+          </div>
+          <a class="xia-section-more" href="./list.html">全部民宿<i class="xia-icon xia-icon-arrow-right"></i></a>
+        </div>
+        <div class="xia-island-scroll" id="xiaIslandScroll">
+          <div class="xia-island-card"><div class="xia-skeleton xia-skeleton-fill"></div></div>
+          <div class="xia-island-card"><div class="xia-skeleton xia-skeleton-fill"></div></div>
+          <div class="xia-island-card"><div class="xia-skeleton xia-skeleton-fill"></div></div>
+        </div>
+      </section>
+
+      <!-- 精选民宿 -->
+      <section class="xia-section">
+        <div class="xia-section-head">
+          <div>
+            <h2 class="xia-section-title">精选民宿</h2>
+            <p class="xia-section-sub">按贝叶斯平均分排序，评价越多越可信</p>
+          </div>
+          <a class="xia-section-more" href="./list.html">查看更多<i class="xia-icon xia-icon-arrow-right"></i></a>
+        </div>
+        <div class="xia-grid-2" id="xiaFeaturedGrid"></div>
+      </section>
+
+      <!-- 口碑榜单 -->
+      <section class="xia-section">
+        <div class="xia-section-head">
+          <div>
+            <h2 class="xia-section-title">口碑榜单 TOP5</h2>
+            <p class="xia-section-sub">真实住客评分，避开“评价少但分数高”的虚高</p>
+          </div>
+          <a class="xia-section-more" href="./list.html?sort=rating">评分榜<i class="xia-icon xia-icon-arrow-right"></i></a>
+        </div>
+        <div class="xia-card xia-rank-card">
+          <div id="xiaRankList"></div>
+        </div>
+      </section>
+
+      <!-- AI 行程入口 -->
+      <section class="xia-section xia-section--tight">
+        <a class="xia-ai-entry" href="./ai-trip.html" aria-label="打开 AI 海岛行程管家">
+          <span class="xia-ai-entry-icon"><i class="xia-icon xia-icon-ai"></i></span>
+          <span class="xia-ai-entry-body">
+            <span class="xia-ai-entry-title">AI 海岛行程管家</span>
+            <span class="xia-ai-entry-desc">说一句“两人三天、预算三千、想看日出和浮潜”，自动排好每天怎么走。</span>
+          </span>
+          <span class="xia-ai-entry-btn">去规划<i class="xia-icon xia-icon-arrow-right"></i></span>
+        </a>
+      </section>
+
+      <!-- 站点导航 -->
+      <section class="xia-section xia-page-nav">
+        <div class="xia-section-head">
+          <div>
+            <h2 class="xia-section-title">站点导航</h2>
+            <p class="xia-section-sub">课程已完成页面的统一入口</p>
+          </div>
+        </div>
+
+        <p class="xia-menu-group-title">预订与探索</p>
+        <div class="xia-menu-list">
+          <a class="xia-menu-item" href="./list.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-homestay"></i></span>
+            <span class="xia-menu-label">民宿列表<em class="xia-menu-desc xia-menu-desc--block">价格、人数与标签筛选</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+          <a class="xia-menu-item" href="./island.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-compass"></i></span>
+            <span class="xia-menu-label">海岛玩乐<em class="xia-menu-desc xia-menu-desc--block">灯塔、沙滩与浮潜点</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+          <a class="xia-menu-item" href="./ai-trip.html">
+            <span class="xia-menu-icon xia-menu-icon--accent"><i class="xia-icon xia-icon-ai"></i></span>
+            <span class="xia-menu-label">AI 行程<em class="xia-menu-desc xia-menu-desc--block">一句话生成逐日行程</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+          <a class="xia-menu-item" href="./search.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-search"></i></span>
+            <span class="xia-menu-label">搜索<em class="xia-menu-desc xia-menu-desc--block">民宿与玩乐点联合搜索</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+        </div>
+
+        <p class="xia-menu-group-title">账户与订单</p>
+        <div class="xia-menu-list">
+          <a class="xia-menu-item" href="./orders.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-order"></i></span>
+            <span class="xia-menu-label">我的订单<em class="xia-menu-desc xia-menu-desc--block">查看与取消预订</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+          <a class="xia-menu-item" href="./profile.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-user"></i></span>
+            <span class="xia-menu-label">个人中心<em class="xia-menu-desc xia-menu-desc--block">资料、收藏与平台管理入口</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+          <a class="xia-menu-item" href="./login.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-user"></i></span>
+            <span class="xia-menu-label">登录<em class="xia-menu-desc xia-menu-desc--block">账号密码 + 图形验证码</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+          <a class="xia-menu-item" href="./register.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-plus"></i></span>
+            <span class="xia-menu-label">注册<em class="xia-menu-desc xia-menu-desc--block">新用户创建账号</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+        </div>
+
+        <p class="xia-menu-group-title">关于与工具</p>
+        <div class="xia-menu-list">
+          <a class="xia-menu-item" href="./about.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-wave"></i></span>
+            <span class="xia-menu-label">关于我们<em class="xia-menu-desc xia-menu-desc--block">平台定位与团队信息</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+          <a class="xia-menu-item" href="./database.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-shield"></i></span>
+            <span class="xia-menu-label">数据库测试<em class="xia-menu-desc xia-menu-desc--block">检测 MySQL 连接状态</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+        </div>
+
+        <p class="xia-menu-group-title">管理端</p>
+        <div class="xia-menu-list">
+          <a class="xia-menu-item" href="./admin/login.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-logout"></i></span>
+            <span class="xia-menu-label">管理端登录<em class="xia-menu-desc xia-menu-desc--block">仅管理员可访问</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+          <a class="xia-menu-item" href="./admin/dashboard.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-dashboard"></i></span>
+            <span class="xia-menu-label">管理端仪表盘<em class="xia-menu-desc xia-menu-desc--block">指标卡与经营图表</em></span>
+            <i class="xia-icon xia-icon-arrow-right xia-menu-arrow"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- 页脚 -->
+      <footer class="xia-footer">
+        <div class="xia-footer-brand">屿宿 YUSU</div>
+        <p class="xia-footer-slogan">把日子搬上海岛，把海风留在窗边</p>
+        <nav class="xia-footer-links" aria-label="页脚快捷链接">
+          <a href="./list.html">找民宿</a>
+          <a href="./search.html">搜索</a>
+          <a href="./ai-trip.html">AI 行程</a>
+          <a href="./booking.html?hid=1">在线预订</a>
+          <a href="./about.html">关于我们</a>
+          <a href="./database.html">数据库测试</a>
+        </nav>
+        <p class="xia-footer-meta">
+          © 2026 屿宿 · 高级网页设计课程实践项目<br>
+          浙ICP备示例 24001010112 号 · 本站数据来自本地 MySQL 测试库，非真实商业站点
+        </p>
+      </footer>
+    </main>
+
+    <!-- 底部 TabBar -->
+    <nav class="xia-tabbar" aria-label="主导航">
+      <a class="xia-tabbar-item" href="./index.html" data-tab="home">
+        <i class="xia-icon xia-icon-home" aria-hidden="true"></i><span>首页</span>
+      </a>
+      <a class="xia-tabbar-item" href="./list.html" data-tab="homestay">
+        <i class="xia-icon xia-icon-homestay" aria-hidden="true"></i><span>民宿</span>
+      </a>
+      <a class="xia-tabbar-item" href="./ai-trip.html" data-tab="ai">
+        <i class="xia-icon xia-icon-ai" aria-hidden="true"></i><span>AI 行程</span>
+      </a>
+      <a class="xia-tabbar-item" href="./profile.html" data-tab="user">
+        <i class="xia-icon xia-icon-user" aria-hidden="true"></i><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="./js/common/config.js" defer></script>
+  <script src="./js/common/request.js" defer></script>
+  <script src="./js/common/auth.js" defer></script>
+  <script src="./js/common/ui.js" defer></script>
+  <script src="./js/common/sort.js" defer></script>
+  <script src="./js/pages/xia_index.js" defer></script>
 </body>
 </html>
