@@ -1,0 +1,214 @@
+<!--
+  姓名：夏志远 | 学号：24001010112 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件：frontend/admin/homestays.html
+  说明：后台民宿管理：搜索 / 海岛筛选 / 分页表格 / 新增编辑弹窗 / 删除确认
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>民宿管理 · 屿宿运营后台</title>
+  <link rel="stylesheet" href="../css/xiazhiyuan-admin.css">
+  <script>
+    (function xiaAdminBootGuard() {
+      document.documentElement.style.visibility = 'hidden';
+      try {
+        var xiaToken = localStorage.getItem('xia_token');
+        var xiaUser = JSON.parse(localStorage.getItem('xia_user') || 'null');
+        if (!xiaToken || !xiaUser || xiaUser.role !== 'admin') {
+          window.location.replace('login.html');
+        }
+      } catch (xiaErr) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <script src="../js/common/config.js" defer></script>
+  <script src="../js/common/request.js" defer></script>
+  <script src="../js/common/auth.js" defer></script>
+  <script src="../js/common/ui.js" defer></script>
+  <script src="../js/admin/xia_admin_common.js" defer></script>
+  <script src="../js/admin/xia_admin_homestays.js" defer></script>
+</head>
+<body data-page="homestays">
+  <div class="xia-admin-layout">
+    <aside class="xia-sidebar">
+      <a class="xia-sidebar-logo" href="dashboard.html">
+        <span class="xia-sidebar-logo-mark">屿</span>
+        <span class="xia-sidebar-logo-text">屿宿 · 运营后台<small>ISLAND STAY ADMIN</small></span>
+      </a>
+      <div class="xia-sidebar-group">总览</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="dashboard" href="dashboard.html">
+          <i class="xia-icon xia-icon-dashboard"></i>仪表盘
+        </a>
+      </nav>
+      <div class="xia-sidebar-group">资源管理</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="homestays" href="homestays.html">
+          <i class="xia-icon xia-icon-homestay"></i>民宿管理
+        </a>
+        <a class="xia-sidebar-item" data-page="orders" href="orders.html">
+          <i class="xia-icon xia-icon-order"></i>订单管理
+        </a>
+        <a class="xia-sidebar-item" data-page="users" href="users.html">
+          <i class="xia-icon xia-icon-user"></i>用户管理
+        </a>
+        <a class="xia-sidebar-item" data-page="spots" href="spots.html">
+          <i class="xia-icon xia-icon-compass"></i>游玩点管理
+        </a>
+      </nav>
+      <div class="xia-sidebar-foot">
+        <div class="xia-sidebar-user">
+          <img src="../images/ui/ui-avatar.svg" alt="管理员头像" width="34" height="34"
+            style="border-radius:10px;flex:none;">
+          <span>
+            <b id="xiaAdminUserName">管理员</b>
+            <span>超级管理员</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="xia-admin-main">
+      <header class="xia-admin-topbar">
+        <div>
+          <h1 class="xia-admin-title">民宿管理</h1>
+          <p class="xia-admin-crumb">首页 / 资源管理 / 民宿</p>
+        </div>
+        <div class="xia-admin-topbar-actions">
+          <span class="xia-hint" id="xiaAdminHello">你好，管理员</span>
+          <button type="button" class="xia-btn xia-btn--ghost xia-btn--sm" data-xia-logout>
+            <i class="xia-icon xia-icon-logout"></i>退出登录
+          </button>
+        </div>
+      </header>
+
+      <section class="xia-admin-section">
+        <div class="xia-toolbar">
+          <div class="xia-toolbar-left">
+            <div class="xia-toolbar-search">
+              <i class="xia-icon xia-icon-search"></i>
+              <input id="xiaHomestayKeyword" type="search" placeholder="搜索名称 / 地址 / 标签">
+            </div>
+            <select class="xia-select" id="xiaHomestayIsland" style="width:152px;">
+              <option value="">全部海岛</option>
+            </select>
+            <button type="button" class="xia-btn" id="xiaHomestaySearchBtn">
+              <i class="xia-icon xia-icon-search"></i>搜索
+            </button>
+          </div>
+          <div class="xia-toolbar-right">
+            <button type="button" class="xia-btn xia-btn--primary" id="xiaHomestayAddBtn">
+              <i class="xia-icon xia-icon-plus"></i>新增民宿
+            </button>
+          </div>
+        </div>
+
+        <div class="xia-table-wrap">
+          <table class="xia-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>封面</th>
+                <th>名称</th>
+                <th>海岛</th>
+                <th>价格</th>
+                <th>评分 / 评价</th>
+                <th>可住人数</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="xiaHomestayTbody"></tbody>
+          </table>
+        </div>
+        <div class="xia-pagination" id="xiaHomestayPagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="xia-modal-mask" id="xiaHomestayModal">
+    <div class="xia-modal" role="dialog" aria-modal="true" aria-label="民宿表单">
+      <div class="xia-modal-head">
+        <span id="xiaHomestayModalTitle">新增民宿</span>
+        <button type="button" class="xia-modal-close" data-xia-close aria-label="关闭">
+          <i class="xia-icon xia-icon-close"></i>
+        </button>
+      </div>
+      <div class="xia-modal-body">
+        <form id="xiaHomestayForm" novalidate>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaHomestayName">民宿名称</label>
+            <input class="xia-input" id="xiaHomestayName" name="name" maxlength="60"
+              placeholder="如：花鸟·海风里海景民宿">
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaHomestayIslandField">所属海岛</label>
+              <select class="xia-select" id="xiaHomestayIslandField" name="islandId"></select>
+            </div>
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaHomestayPrice">每晚价格（元）</label>
+              <input class="xia-input" id="xiaHomestayPrice" name="price" type="number"
+                min="0" max="100000" step="1" placeholder="如：528">
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label" for="xiaHomestayMaxGuests">可住人数</label>
+              <input class="xia-input" id="xiaHomestayMaxGuests" name="maxGuests" type="number"
+                min="1" max="30" step="1" placeholder="2">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaHomestayBedrooms">卧室数</label>
+              <input class="xia-input" id="xiaHomestayBedrooms" name="bedrooms" type="number"
+                min="1" max="20" step="1" placeholder="1">
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label" for="xiaHomestayBeds">床位数</label>
+              <input class="xia-input" id="xiaHomestayBeds" name="beds" type="number"
+                min="1" max="20" step="1" placeholder="1">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaHomestayStatus">状态</label>
+              <select class="xia-select" id="xiaHomestayStatus" name="status">
+                <option value="online">在线</option>
+                <option value="offline">下线</option>
+              </select>
+            </div>
+          </div>
+          <div class="xia-field">
+            <label class="xia-label" for="xiaHomestayTags">标签（逗号分隔）</label>
+            <input class="xia-input" id="xiaHomestayTags" name="tags" placeholder="海景,亲子,日落">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label" for="xiaHomestayAddress">地址</label>
+            <input class="xia-input" id="xiaHomestayAddress" name="address" maxlength="120"
+              placeholder="如：花鸟岛渔村路 18 号">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label" for="xiaHomestayCover">封面图路径</label>
+            <input class="xia-input" id="xiaHomestayCover" name="cover"
+              placeholder="/images/hs/hs-01.svg">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label" for="xiaHomestayDescription">描述</label>
+            <textarea class="xia-textarea" id="xiaHomestayDescription" name="description"
+              maxlength="300" placeholder="一句话介绍民宿亮点"></textarea>
+          </div>
+          <p class="xia-error" id="xiaHomestayFormError" style="display:none;"></p>
+        </form>
+      </div>
+      <div class="xia-modal-foot">
+        <button type="button" class="xia-btn" data-xia-close>取消</button>
+        <button type="button" class="xia-btn xia-btn--primary" id="xiaHomestaySaveBtn">保存</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

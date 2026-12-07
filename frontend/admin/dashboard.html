@@ -1,0 +1,141 @@
+<!--
+  姓名：夏志远 | 学号：24001010112 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件：frontend/admin/dashboard.html
+  说明：后台仪表盘：4 张指标卡 + 近 7 天趋势 / 海岛占比 / 价格区间三个 ECharts 图表
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>仪表盘 · 屿宿运营后台</title>
+  <link rel="stylesheet" href="../css/xiazhiyuan-admin.css">
+  <script>
+    (function xiaAdminBootGuard() {
+      document.documentElement.style.visibility = 'hidden';
+      try {
+        var xiaToken = localStorage.getItem('xia_token');
+        var xiaUser = JSON.parse(localStorage.getItem('xia_user') || 'null');
+        if (!xiaToken || !xiaUser || xiaUser.role !== 'admin') {
+          window.location.replace('login.html');
+        }
+      } catch (xiaErr) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <script src="../js/common/config.js" defer></script>
+  <script src="../js/common/request.js" defer></script>
+  <script src="../js/common/auth.js" defer></script>
+  <script src="../js/common/ui.js" defer></script>
+  <script src="../js/admin/xia_admin_common.js" defer></script>
+  <script src="../js/lib/echarts.min.js" defer></script>
+  <script src="../js/admin/xia_admin_dashboard.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <div class="xia-admin-layout">
+    <aside class="xia-sidebar">
+      <a class="xia-sidebar-logo" href="dashboard.html">
+        <span class="xia-sidebar-logo-mark">屿</span>
+        <span class="xia-sidebar-logo-text">屿宿 · 运营后台<small>ISLAND STAY ADMIN</small></span>
+      </a>
+      <div class="xia-sidebar-group">总览</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="dashboard" href="dashboard.html">
+          <i class="xia-icon xia-icon-dashboard"></i>仪表盘
+        </a>
+      </nav>
+      <div class="xia-sidebar-group">资源管理</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="homestays" href="homestays.html">
+          <i class="xia-icon xia-icon-homestay"></i>民宿管理
+        </a>
+        <a class="xia-sidebar-item" data-page="orders" href="orders.html">
+          <i class="xia-icon xia-icon-order"></i>订单管理
+        </a>
+        <a class="xia-sidebar-item" data-page="users" href="users.html">
+          <i class="xia-icon xia-icon-user"></i>用户管理
+        </a>
+        <a class="xia-sidebar-item" data-page="spots" href="spots.html">
+          <i class="xia-icon xia-icon-compass"></i>游玩点管理
+        </a>
+      </nav>
+      <div class="xia-sidebar-foot">
+        <div class="xia-sidebar-user">
+          <img src="../images/ui/ui-avatar.svg" alt="管理员头像" width="34" height="34"
+            style="border-radius:10px;flex:none;">
+          <span>
+            <b id="xiaAdminUserName">管理员</b>
+            <span>超级管理员</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="xia-admin-main">
+      <header class="xia-admin-topbar">
+        <div>
+          <h1 class="xia-admin-title">仪表盘</h1>
+          <p class="xia-admin-crumb">首页 / 数据总览</p>
+        </div>
+        <div class="xia-admin-topbar-actions">
+          <span class="xia-hint" id="xiaAdminHello">你好，管理员</span>
+          <button type="button" class="xia-btn xia-btn--ghost xia-btn--sm" data-xia-logout>
+            <i class="xia-icon xia-icon-logout"></i>退出登录
+          </button>
+        </div>
+      </header>
+
+      <section class="xia-stat-grid xia-admin-section">
+        <article class="xia-stat-card">
+          <p class="xia-stat-label"><i class="xia-icon xia-icon-user"></i>用户总数</p>
+          <p class="xia-stat-value" id="xiaStatUsers">—</p>
+          <span class="xia-stat-trend xia-stat-trend--flat">平台注册用户</span>
+        </article>
+        <article class="xia-stat-card">
+          <p class="xia-stat-label"><i class="xia-icon xia-icon-homestay"></i>在售民宿</p>
+          <p class="xia-stat-value"><span id="xiaStatHomestays">—</span>
+            <small id="xiaStatHomestaysTotal">/ — 家</small>
+          </p>
+          <span class="xia-stat-trend" id="xiaStatRating">平均评分 —</span>
+        </article>
+        <article class="xia-stat-card">
+          <p class="xia-stat-label"><i class="xia-icon xia-icon-order"></i>订单总数</p>
+          <p class="xia-stat-value" id="xiaStatOrders">—</p>
+          <span class="xia-stat-trend xia-stat-trend--flat" id="xiaStatToday">今日新增 — · 待确认 —</span>
+        </article>
+        <article class="xia-stat-card xia-stat-card--accent">
+          <p class="xia-stat-label"><i class="xia-icon xia-icon-ticket"></i>总营收</p>
+          <p class="xia-stat-value" id="xiaStatRevenue">—</p>
+          <span class="xia-stat-trend">非取消订单合计</span>
+        </article>
+      </section>
+
+      <section class="xia-chart-grid xia-admin-section">
+        <article class="xia-chart-card xia-chart-card--wide">
+          <div class="xia-chart-head">
+            <h2 class="xia-chart-title">近 7 天订单与营收趋势</h2>
+            <span class="xia-chart-sub">柱：订单量（单） / 线：营收（元）</span>
+          </div>
+          <div class="xia-chart-box xia-chart-box--lg" id="xiaTrendChart"></div>
+        </article>
+        <article class="xia-chart-card">
+          <div class="xia-chart-head">
+            <h2 class="xia-chart-title">海岛订单占比</h2>
+            <span class="xia-chart-sub">按订单数统计</span>
+          </div>
+          <div class="xia-chart-box" id="xiaIslandChart"></div>
+        </article>
+        <article class="xia-chart-card">
+          <div class="xia-chart-head">
+            <h2 class="xia-chart-title">民宿价格区间分布</h2>
+            <span class="xia-chart-sub">单位：家</span>
+          </div>
+          <div class="xia-chart-box" id="xiaPriceChart"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

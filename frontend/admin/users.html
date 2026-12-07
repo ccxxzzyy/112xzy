@@ -1,0 +1,187 @@
+<!--
+  姓名：夏志远 | 学号：24001010112 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件：frontend/admin/users.html
+  说明：后台用户管理：搜索 / 角色筛选 / 分页表格 / 新增编辑（可选重置密码）/ 删除确认
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>用户管理 · 屿宿运营后台</title>
+  <link rel="stylesheet" href="../css/xiazhiyuan-admin.css">
+  <script>
+    (function xiaAdminBootGuard() {
+      document.documentElement.style.visibility = 'hidden';
+      try {
+        var xiaToken = localStorage.getItem('xia_token');
+        var xiaUser = JSON.parse(localStorage.getItem('xia_user') || 'null');
+        if (!xiaToken || !xiaUser || xiaUser.role !== 'admin') {
+          window.location.replace('login.html');
+        }
+      } catch (xiaErr) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <script src="../js/common/config.js" defer></script>
+  <script src="../js/common/request.js" defer></script>
+  <script src="../js/common/auth.js" defer></script>
+  <script src="../js/common/ui.js" defer></script>
+  <script src="../js/admin/xia_admin_common.js" defer></script>
+  <script src="../js/admin/xia_admin_users.js" defer></script>
+</head>
+<body data-page="users">
+  <div class="xia-admin-layout">
+    <aside class="xia-sidebar">
+      <a class="xia-sidebar-logo" href="dashboard.html">
+        <span class="xia-sidebar-logo-mark">屿</span>
+        <span class="xia-sidebar-logo-text">屿宿 · 运营后台<small>ISLAND STAY ADMIN</small></span>
+      </a>
+      <div class="xia-sidebar-group">总览</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="dashboard" href="dashboard.html">
+          <i class="xia-icon xia-icon-dashboard"></i>仪表盘
+        </a>
+      </nav>
+      <div class="xia-sidebar-group">资源管理</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="homestays" href="homestays.html">
+          <i class="xia-icon xia-icon-homestay"></i>民宿管理
+        </a>
+        <a class="xia-sidebar-item" data-page="orders" href="orders.html">
+          <i class="xia-icon xia-icon-order"></i>订单管理
+        </a>
+        <a class="xia-sidebar-item" data-page="users" href="users.html">
+          <i class="xia-icon xia-icon-user"></i>用户管理
+        </a>
+        <a class="xia-sidebar-item" data-page="spots" href="spots.html">
+          <i class="xia-icon xia-icon-compass"></i>游玩点管理
+        </a>
+      </nav>
+      <div class="xia-sidebar-foot">
+        <div class="xia-sidebar-user">
+          <img src="../images/ui/ui-avatar.svg" alt="管理员头像" width="34" height="34"
+            style="border-radius:10px;flex:none;">
+          <span>
+            <b id="xiaAdminUserName">管理员</b>
+            <span>超级管理员</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="xia-admin-main">
+      <header class="xia-admin-topbar">
+        <div>
+          <h1 class="xia-admin-title">用户管理</h1>
+          <p class="xia-admin-crumb">首页 / 资源管理 / 用户</p>
+        </div>
+        <div class="xia-admin-topbar-actions">
+          <span class="xia-hint" id="xiaAdminHello">你好，管理员</span>
+          <button type="button" class="xia-btn xia-btn--ghost xia-btn--sm" data-xia-logout>
+            <i class="xia-icon xia-icon-logout"></i>退出登录
+          </button>
+        </div>
+      </header>
+
+      <section class="xia-admin-section">
+        <div class="xia-toolbar">
+          <div class="xia-toolbar-left">
+            <div class="xia-toolbar-search">
+              <i class="xia-icon xia-icon-search"></i>
+              <input id="xiaUserKeyword" type="search" placeholder="搜索用户名 / 手机号">
+            </div>
+            <select class="xia-select" id="xiaUserRole" style="width:140px;">
+              <option value="">全部角色</option>
+              <option value="admin">管理员</option>
+              <option value="user">普通用户</option>
+            </select>
+            <button type="button" class="xia-btn" id="xiaUserSearchBtn">
+              <i class="xia-icon xia-icon-search"></i>搜索
+            </button>
+          </div>
+          <div class="xia-toolbar-right">
+            <button type="button" class="xia-btn xia-btn--primary" id="xiaUserAddBtn">
+              <i class="xia-icon xia-icon-plus"></i>新增用户
+            </button>
+          </div>
+        </div>
+
+        <div class="xia-table-wrap">
+          <table class="xia-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>头像</th>
+                <th>用户名</th>
+                <th>手机号</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>订单数</th>
+                <th>注册时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="xiaUserTbody"></tbody>
+          </table>
+        </div>
+        <div class="xia-pagination" id="xiaUserPagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="xia-modal-mask" id="xiaUserModal">
+    <div class="xia-modal xia-modal--sm" role="dialog" aria-modal="true" aria-label="用户表单">
+      <div class="xia-modal-head">
+        <span id="xiaUserModalTitle">新增用户</span>
+        <button type="button" class="xia-modal-close" data-xia-close aria-label="关闭">
+          <i class="xia-icon xia-icon-close"></i>
+        </button>
+      </div>
+      <div class="xia-modal-body">
+        <form id="xiaUserForm" novalidate>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaUserUsername">用户名</label>
+            <input class="xia-input" id="xiaUserUsername" name="username" maxlength="20"
+              placeholder="3~20 位字母、数字或下划线">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label" id="xiaUserPasswordLabel" for="xiaUserPassword">密码</label>
+            <input class="xia-input" id="xiaUserPassword" name="password" type="password"
+              maxlength="20" autocomplete="new-password" placeholder="6~20 位密码">
+            <span class="xia-hint" id="xiaUserPasswordHint">新增时必填；编辑时留空表示不修改</span>
+          </div>
+          <div class="xia-field">
+            <label class="xia-label" for="xiaUserPhone">手机号</label>
+            <input class="xia-input" id="xiaUserPhone" name="phone" maxlength="11"
+              placeholder="11 位手机号（可留空）">
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label" for="xiaUserRoleField">角色</label>
+              <select class="xia-select" id="xiaUserRoleField" name="role">
+                <option value="user">普通用户</option>
+                <option value="admin">管理员</option>
+              </select>
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaUserStatus">状态</label>
+              <select class="xia-select" id="xiaUserStatus" name="status">
+                <option value="1">正常</option>
+                <option value="0">禁用</option>
+              </select>
+            </div>
+          </div>
+          <p class="xia-error" id="xiaUserFormError" style="display:none;"></p>
+        </form>
+      </div>
+      <div class="xia-modal-foot">
+        <button type="button" class="xia-btn" data-xia-close>取消</button>
+        <button type="button" class="xia-btn xia-btn--primary" id="xiaUserSaveBtn">保存</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

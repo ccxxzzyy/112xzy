@@ -1,0 +1,232 @@
+<!--
+  姓名：夏志远 | 学号：24001010112 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件：frontend/admin/spots.html
+  说明：后台游玩点管理：搜索 / 海岛筛选 / 分页表格 / 新增编辑弹窗 / 删除确认
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>游玩点管理 · 屿宿运营后台</title>
+  <link rel="stylesheet" href="../css/xiazhiyuan-admin.css">
+  <script>
+    (function xiaAdminBootGuard() {
+      document.documentElement.style.visibility = 'hidden';
+      try {
+        var xiaToken = localStorage.getItem('xia_token');
+        var xiaUser = JSON.parse(localStorage.getItem('xia_user') || 'null');
+        if (!xiaToken || !xiaUser || xiaUser.role !== 'admin') {
+          window.location.replace('login.html');
+        }
+      } catch (xiaErr) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <script src="../js/common/config.js" defer></script>
+  <script src="../js/common/request.js" defer></script>
+  <script src="../js/common/auth.js" defer></script>
+  <script src="../js/common/ui.js" defer></script>
+  <script src="../js/admin/xia_admin_common.js" defer></script>
+  <script src="../js/admin/xia_admin_spots.js" defer></script>
+</head>
+<body data-page="spots">
+  <div class="xia-admin-layout">
+    <aside class="xia-sidebar">
+      <a class="xia-sidebar-logo" href="dashboard.html">
+        <span class="xia-sidebar-logo-mark">屿</span>
+        <span class="xia-sidebar-logo-text">屿宿 · 运营后台<small>ISLAND STAY ADMIN</small></span>
+      </a>
+      <div class="xia-sidebar-group">总览</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="dashboard" href="dashboard.html">
+          <i class="xia-icon xia-icon-dashboard"></i>仪表盘
+        </a>
+      </nav>
+      <div class="xia-sidebar-group">资源管理</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="homestays" href="homestays.html">
+          <i class="xia-icon xia-icon-homestay"></i>民宿管理
+        </a>
+        <a class="xia-sidebar-item" data-page="orders" href="orders.html">
+          <i class="xia-icon xia-icon-order"></i>订单管理
+        </a>
+        <a class="xia-sidebar-item" data-page="users" href="users.html">
+          <i class="xia-icon xia-icon-user"></i>用户管理
+        </a>
+        <a class="xia-sidebar-item" data-page="spots" href="spots.html">
+          <i class="xia-icon xia-icon-compass"></i>游玩点管理
+        </a>
+      </nav>
+      <div class="xia-sidebar-foot">
+        <div class="xia-sidebar-user">
+          <img src="../images/ui/ui-avatar.svg" alt="管理员头像" width="34" height="34"
+            style="border-radius:10px;flex:none;">
+          <span>
+            <b id="xiaAdminUserName">管理员</b>
+            <span>超级管理员</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="xia-admin-main">
+      <header class="xia-admin-topbar">
+        <div>
+          <h1 class="xia-admin-title">游玩点管理</h1>
+          <p class="xia-admin-crumb">首页 / 资源管理 / 游玩点</p>
+        </div>
+        <div class="xia-admin-topbar-actions">
+          <span class="xia-hint" id="xiaAdminHello">你好，管理员</span>
+          <button type="button" class="xia-btn xia-btn--ghost xia-btn--sm" data-xia-logout>
+            <i class="xia-icon xia-icon-logout"></i>退出登录
+          </button>
+        </div>
+      </header>
+
+      <section class="xia-admin-section">
+        <div class="xia-toolbar">
+          <div class="xia-toolbar-left">
+            <div class="xia-toolbar-search">
+              <i class="xia-icon xia-icon-search"></i>
+              <input id="xiaSpotKeyword" type="search" placeholder="搜索名称 / 分类 / 地址">
+            </div>
+            <select class="xia-select" id="xiaSpotIsland" style="width:152px;">
+              <option value="">全部海岛</option>
+            </select>
+            <button type="button" class="xia-btn" id="xiaSpotSearchBtn">
+              <i class="xia-icon xia-icon-search"></i>搜索
+            </button>
+          </div>
+          <div class="xia-toolbar-right">
+            <button type="button" class="xia-btn xia-btn--primary" id="xiaSpotAddBtn">
+              <i class="xia-icon xia-icon-plus"></i>新增游玩点
+            </button>
+          </div>
+        </div>
+
+        <div class="xia-table-wrap">
+          <table class="xia-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>海岛</th>
+                <th>分类</th>
+                <th>开放时间</th>
+                <th>时长</th>
+                <th>门票</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="xiaSpotTbody"></tbody>
+          </table>
+        </div>
+        <div class="xia-pagination" id="xiaSpotPagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="xia-modal-mask" id="xiaSpotModal">
+    <div class="xia-modal" role="dialog" aria-modal="true" aria-label="游玩点表单">
+      <div class="xia-modal-head">
+        <span id="xiaSpotModalTitle">新增游玩点</span>
+        <button type="button" class="xia-modal-close" data-xia-close aria-label="关闭">
+          <i class="xia-icon xia-icon-close"></i>
+        </button>
+      </div>
+      <div class="xia-modal-body">
+        <form id="xiaSpotForm" novalidate>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaSpotName">游玩点名称</label>
+            <input class="xia-input" id="xiaSpotName" name="name" maxlength="60"
+              placeholder="如：花鸟灯塔观景台">
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaSpotIslandField">所属海岛</label>
+              <select class="xia-select" id="xiaSpotIslandField" name="islandId"></select>
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotCategory">分类</label>
+              <select class="xia-select" id="xiaSpotCategory" name="category">
+                <option value="lighthouse">灯塔</option>
+                <option value="beach">沙滩</option>
+                <option value="snorkel">浮潜点</option>
+                <option value="viewpoint">观景平台</option>
+                <option value="village">渔村</option>
+                <option value="museum">博物馆</option>
+                <option value="pier">码头</option>
+                <option value="market">市集</option>
+                <option value="church">教堂</option>
+                <option value="temple">庙宇</option>
+              </select>
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotOpenTime">开放时间</label>
+              <input class="xia-input" id="xiaSpotOpenTime" name="openTime" type="time">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotCloseTime">关闭时间</label>
+              <input class="xia-input" id="xiaSpotCloseTime" name="closeTime" type="time">
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotDuration">建议时长（分钟）</label>
+              <input class="xia-input" id="xiaSpotDuration" name="durationMin" type="number"
+                min="30" max="600" step="30" placeholder="如：90">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotTicket">门票（元）</label>
+              <input class="xia-input" id="xiaSpotTicket" name="ticketPrice" type="number"
+                min="0" max="1000" step="1" placeholder="免费填 0">
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotLat">纬度</label>
+              <input class="xia-input" id="xiaSpotLat" name="latitude" type="number"
+                min="-90" max="90" step="0.0001" placeholder="如：30.8612">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotLng">经度</label>
+              <input class="xia-input" id="xiaSpotLng" name="longitude" type="number"
+                min="-180" max="180" step="0.0001" placeholder="如：122.6085">
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotCover">封面图路径</label>
+              <input class="xia-input" id="xiaSpotCover" name="cover"
+                placeholder="/images/island/spot-01.svg">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaSpotStatus">状态</label>
+              <select class="xia-select" id="xiaSpotStatus" name="status">
+                <option value="online">在线</option>
+                <option value="offline">下线</option>
+              </select>
+            </div>
+          </div>
+          <div class="xia-field">
+            <label class="xia-label" for="xiaSpotDescription">描述</label>
+            <textarea class="xia-textarea" id="xiaSpotDescription" name="description"
+              maxlength="300" placeholder="一句话介绍游玩点特色"></textarea>
+          </div>
+          <p class="xia-error" id="xiaSpotFormError" style="display:none;"></p>
+        </form>
+      </div>
+      <div class="xia-modal-foot">
+        <button type="button" class="xia-btn" data-xia-close>取消</button>
+        <button type="button" class="xia-btn xia-btn--primary" id="xiaSpotSaveBtn">保存</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

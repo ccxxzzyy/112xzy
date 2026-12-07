@@ -1,0 +1,65 @@
+<!--
+  姓名：夏志远 | 学号：24001010112 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件：frontend/admin/login.html
+  说明：屿宿 · 运营后台登录页（独立页面，无侧边栏）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>登录 · 屿宿运营后台</title>
+  <link rel="stylesheet" href="../css/xiazhiyuan-admin.css">
+  <script src="../js/common/config.js" defer></script>
+  <script src="../js/common/request.js" defer></script>
+  <script src="../js/common/auth.js" defer></script>
+  <script src="../js/common/ui.js" defer></script>
+  <script src="../js/admin/xia_admin_common.js" defer></script>
+  <script src="../js/admin/xia_admin_login.js" defer></script>
+</head>
+<body data-page="login">
+  <div class="xia-modal-mask xia-modal-mask--open" style="background:linear-gradient(150deg,#0a3f52 0%,#0c5d72 52%,#12819d 100%);">
+    <div class="xia-modal xia-modal--sm" role="dialog" aria-modal="true" aria-label="管理员登录">
+      <div class="xia-modal-head">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <span class="xia-sidebar-logo-mark">屿</span>
+          <span>屿宿 · 运营后台</span>
+        </span>
+      </div>
+      <div class="xia-modal-body">
+        <p class="xia-hint" style="margin-bottom:16px;">请使用管理员账号登录，登录后可管理民宿、订单、用户与游玩点。</p>
+        <form id="xiaLoginForm" novalidate>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaLoginUsername">用户名</label>
+            <input class="xia-input" id="xiaLoginUsername" name="username" type="text"
+              autocomplete="username" maxlength="20" placeholder="请输入管理员用户名">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaLoginPassword">密码</label>
+            <input class="xia-input" id="xiaLoginPassword" name="password" type="password"
+              autocomplete="current-password" maxlength="20" placeholder="请输入登录密码">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaLoginCaptcha">图形验证码</label>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <input class="xia-input" id="xiaLoginCaptcha" name="captchaText" type="text"
+                maxlength="4" autocomplete="off" placeholder="输入右侧 4 位字符">
+              <button type="button" class="xia-btn" id="xiaCaptchaBox"
+                style="width:122px;height:44px;padding:0;overflow:hidden;flex:none;"
+                title="点击刷新验证码">加载中…</button>
+            </div>
+          </div>
+          <p class="xia-error" id="xiaLoginError" style="display:none;"></p>
+          <button type="submit" class="xia-btn xia-btn--primary xia-btn--block" id="xiaLoginSubmit">
+            登录后台
+          </button>
+        </form>
+        <p class="xia-hint" style="margin-top:16px;text-align:center;">
+          演示管理员账号：admin / admin123（仅课程演示）
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

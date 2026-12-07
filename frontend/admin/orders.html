@@ -1,0 +1,212 @@
+<!--
+  姓名：夏志远 | 学号：24001010112 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件：frontend/admin/orders.html
+  说明：后台订单管理：搜索 / 状态筛选 / 分页表格 / 手工建单 / 状态备注编辑 / 删除确认
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>订单管理 · 屿宿运营后台</title>
+  <link rel="stylesheet" href="../css/xiazhiyuan-admin.css">
+  <script>
+    (function xiaAdminBootGuard() {
+      document.documentElement.style.visibility = 'hidden';
+      try {
+        var xiaToken = localStorage.getItem('xia_token');
+        var xiaUser = JSON.parse(localStorage.getItem('xia_user') || 'null');
+        if (!xiaToken || !xiaUser || xiaUser.role !== 'admin') {
+          window.location.replace('login.html');
+        }
+      } catch (xiaErr) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <script src="../js/common/config.js" defer></script>
+  <script src="../js/common/request.js" defer></script>
+  <script src="../js/common/auth.js" defer></script>
+  <script src="../js/common/ui.js" defer></script>
+  <script src="../js/admin/xia_admin_common.js" defer></script>
+  <script src="../js/admin/xia_admin_orders.js" defer></script>
+</head>
+<body data-page="orders">
+  <div class="xia-admin-layout">
+    <aside class="xia-sidebar">
+      <a class="xia-sidebar-logo" href="dashboard.html">
+        <span class="xia-sidebar-logo-mark">屿</span>
+        <span class="xia-sidebar-logo-text">屿宿 · 运营后台<small>ISLAND STAY ADMIN</small></span>
+      </a>
+      <div class="xia-sidebar-group">总览</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="dashboard" href="dashboard.html">
+          <i class="xia-icon xia-icon-dashboard"></i>仪表盘
+        </a>
+      </nav>
+      <div class="xia-sidebar-group">资源管理</div>
+      <nav class="xia-sidebar-nav">
+        <a class="xia-sidebar-item" data-page="homestays" href="homestays.html">
+          <i class="xia-icon xia-icon-homestay"></i>民宿管理
+        </a>
+        <a class="xia-sidebar-item" data-page="orders" href="orders.html">
+          <i class="xia-icon xia-icon-order"></i>订单管理
+        </a>
+        <a class="xia-sidebar-item" data-page="users" href="users.html">
+          <i class="xia-icon xia-icon-user"></i>用户管理
+        </a>
+        <a class="xia-sidebar-item" data-page="spots" href="spots.html">
+          <i class="xia-icon xia-icon-compass"></i>游玩点管理
+        </a>
+      </nav>
+      <div class="xia-sidebar-foot">
+        <div class="xia-sidebar-user">
+          <img src="../images/ui/ui-avatar.svg" alt="管理员头像" width="34" height="34"
+            style="border-radius:10px;flex:none;">
+          <span>
+            <b id="xiaAdminUserName">管理员</b>
+            <span>超级管理员</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="xia-admin-main">
+      <header class="xia-admin-topbar">
+        <div>
+          <h1 class="xia-admin-title">订单管理</h1>
+          <p class="xia-admin-crumb">首页 / 资源管理 / 订单</p>
+        </div>
+        <div class="xia-admin-topbar-actions">
+          <span class="xia-hint" id="xiaAdminHello">你好，管理员</span>
+          <button type="button" class="xia-btn xia-btn--ghost xia-btn--sm" data-xia-logout>
+            <i class="xia-icon xia-icon-logout"></i>退出登录
+          </button>
+        </div>
+      </header>
+
+      <section class="xia-admin-section">
+        <div class="xia-toolbar">
+          <div class="xia-toolbar-left">
+            <div class="xia-toolbar-search">
+              <i class="xia-icon xia-icon-search"></i>
+              <input id="xiaOrderKeyword" type="search" placeholder="搜索订单号 / 联系人 / 民宿">
+            </div>
+            <select class="xia-select" id="xiaOrderStatus" style="width:140px;">
+              <option value="">全部状态</option>
+              <option value="pending">待确认</option>
+              <option value="confirmed">已确认</option>
+              <option value="completed">已完成</option>
+              <option value="cancelled">已取消</option>
+            </select>
+            <button type="button" class="xia-btn" id="xiaOrderSearchBtn">
+              <i class="xia-icon xia-icon-search"></i>搜索
+            </button>
+          </div>
+          <div class="xia-toolbar-right">
+            <button type="button" class="xia-btn xia-btn--primary" id="xiaOrderAddBtn">
+              <i class="xia-icon xia-icon-plus"></i>手工建单
+            </button>
+          </div>
+        </div>
+
+        <div class="xia-table-wrap">
+          <table class="xia-table">
+            <thead>
+              <tr>
+                <th>订单号</th>
+                <th>用户</th>
+                <th>民宿</th>
+                <th>入住-离店</th>
+                <th>晚数 / 人数</th>
+                <th>总价</th>
+                <th>状态</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="xiaOrderTbody"></tbody>
+          </table>
+        </div>
+        <div class="xia-pagination" id="xiaOrderPagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="xia-modal-mask" id="xiaOrderModal">
+    <div class="xia-modal" role="dialog" aria-modal="true" aria-label="订单表单">
+      <div class="xia-modal-head">
+        <span id="xiaOrderModalTitle">手工建单</span>
+        <button type="button" class="xia-modal-close" data-xia-close aria-label="关闭">
+          <i class="xia-icon xia-icon-close"></i>
+        </button>
+      </div>
+      <div class="xia-modal-body">
+        <form id="xiaOrderForm" novalidate>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaOrderUsername">下单用户名</label>
+              <input class="xia-input" id="xiaOrderUsername" name="username" maxlength="20"
+                placeholder="已注册用户名，如 beike">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaOrderHomestayId">民宿 ID</label>
+              <input class="xia-input" id="xiaOrderHomestayId" name="homestayId" type="number"
+                min="1" step="1" placeholder="如：2">
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaOrderCheckIn">入住日期</label>
+              <input class="xia-input" id="xiaOrderCheckIn" name="checkIn" type="date">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaOrderCheckOut">离店日期</label>
+              <input class="xia-input" id="xiaOrderCheckOut" name="checkOut" type="date">
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label" for="xiaOrderGuests">入住人数</label>
+              <input class="xia-input" id="xiaOrderGuests" name="guests" type="number"
+                min="1" max="8" step="1" placeholder="1~8">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaOrderContactName">联系人</label>
+              <input class="xia-input" id="xiaOrderContactName" name="contactName" maxlength="20"
+                placeholder="联系人姓名">
+            </div>
+          </div>
+          <div class="xia-field-row">
+            <div class="xia-field">
+              <label class="xia-label xia-label-required" for="xiaOrderContactPhone">联系电话</label>
+              <input class="xia-input" id="xiaOrderContactPhone" name="contactPhone" maxlength="11"
+                placeholder="11 位手机号">
+            </div>
+            <div class="xia-field">
+              <label class="xia-label" for="xiaOrderStatusField">订单状态</label>
+              <select class="xia-select" id="xiaOrderStatusField" name="status">
+                <option value="pending">待确认</option>
+                <option value="confirmed">已确认</option>
+                <option value="completed">已完成</option>
+                <option value="cancelled">已取消</option>
+              </select>
+            </div>
+          </div>
+          <div class="xia-field">
+            <label class="xia-label" for="xiaOrderRemark">备注</label>
+            <textarea class="xia-textarea" id="xiaOrderRemark" name="remark" maxlength="200"
+              placeholder="订单备注（编辑时仅状态与备注可修改）"></textarea>
+          </div>
+          <p class="xia-error" id="xiaOrderFormError" style="display:none;"></p>
+        </form>
+      </div>
+      <div class="xia-modal-foot">
+        <button type="button" class="xia-btn" data-xia-close>取消</button>
+        <button type="button" class="xia-btn xia-btn--primary" id="xiaOrderSaveBtn">保存</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
