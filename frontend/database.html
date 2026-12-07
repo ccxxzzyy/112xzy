@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="海岛民宿预订平台 - MySQL 数据库连接测试。">
+  <title>数据库连接测试 · 夏志远</title>
+  <link rel="stylesheet" href="./css/xia_database.css">
+</head>
+<body>
+  <div class="xia-orb xia-orb--cyan"></div>
+  <div class="xia-orb xia-orb--violet"></div>
+  <div class="xia-grid-mask"></div>
+
+  <header class="xia-header">
+    <a class="xia-brand" href="./index.html">
+      <span class="xia-brand-dot"></span>
+      <span class="xia-brand-text">XIA · DESIGN</span>
+    </a>
+    <a class="xia-back" href="./index.html">← 返回首页</a>
+  </header>
+
+  <main class="xia-main">
+    <section class="xia-intro">
+      <p class="xia-eyebrow"><span class="xia-eyebrow-line"></span>DATABASE CONNECTION · MYSQL</p>
+      <h1 class="xia-title">数据库连接测试</h1>
+      <p class="xia-desc">输入 MySQL 账号信息，验证后端与数据库的连通性。默认账号已填入 root / root。</p>
+    </section>
+
+    <section class="xia-card">
+      <form class="xia-form" id="xiaDbForm" autocomplete="off" novalidate>
+        <label class="xia-field">
+          <span class="xia-field-label">用户名</span>
+          <input class="xia-input" type="text" id="xiaUsername" value="root" placeholder="请输入数据库用户名">
+        </label>
+        <label class="xia-field">
+          <span class="xia-field-label">密码</span>
+          <input class="xia-input" type="password" id="xiaPassword" value="root" placeholder="请输入数据库密码">
+        </label>
+        <button class="xia-submit" type="submit" id="xiaSubmitBtn">测试连接</button>
+      </form>
+
+      <div class="xia-status xia-status--idle" id="xiaStatus" role="status" aria-live="polite">
+        <span class="xia-status-icon">●</span>
+        <span class="xia-status-text" id="xiaStatusText">尚未发起连接测试</span>
+      </div>
+
+      <dl class="xia-result" id="xiaResult" hidden>
+        <div class="xia-result-item">
+          <dt>MySQL 版本</dt>
+          <dd id="xiaResultVersion">—</dd>
+        </div>
+        <div class="xia-result-item">
+          <dt>主机</dt>
+          <dd id="xiaResultHost">—</dd>
+        </div>
+        <div class="xia-result-item">
+          <dt>端口</dt>
+          <dd id="xiaResultPort">—</dd>
+        </div>
+        <div class="xia-result-item">
+          <dt>目标数据库</dt>
+          <dd id="xiaResultDatabase">—</dd>
+        </div>
+        <div class="xia-result-item">
+          <dt>数据库状态</dt>
+          <dd id="xiaResultExists">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <p class="xia-note">提示：数据库主机与端口由后端从 backend/.env 读取，本页面仅提交用户名和密码，凭据不会写入代码。</p>
+
+    <!-- 页脚 -->
+    <footer class="xia-foot">
+      <div class="xia-foot-brand">屿宿 YUSU</div>
+      <nav class="xia-foot-links" aria-label="页脚快捷链接">
+        <a href="./index.html">首页</a>
+        <a href="./list.html">找民宿</a>
+        <a href="./about.html">关于我们</a>
+      </nav>
+      <p class="xia-foot-meta">© 2026 屿宿 · 高级网页设计课程实践项目</p>
+    </footer>
+  </main>
+
+  <script src="./js/xia_database.js"></script>
+</body>
+</html>

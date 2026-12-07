@@ -1,0 +1,438 @@
+/*
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+:root {
+  --xia-bg: #05060a;
+  --xia-text: #e9eef9;
+  --xia-muted: #8b95aa;
+  --xia-cyan: #22d3ee;
+  --xia-violet: #8b5cf6;
+  --xia-green: #34d399;
+  --xia-red: #f87171;
+  --xia-line: rgba(255, 255, 255, 0.08);
+  --xia-glass: rgba(255, 255, 255, 0.045);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--xia-bg);
+  color: var(--xia-text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: #ffffff;
+}
+
+/* ---------- 背景 ---------- */
+.xia-orb {
+  position: fixed;
+  width: 44vw;
+  height: 44vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.3;
+  z-index: 0;
+  pointer-events: none;
+  animation: xiaFloat 16s ease-in-out infinite alternate;
+}
+
+.xia-orb--cyan {
+  top: -16vw;
+  right: -8vw;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.55), transparent 68%);
+}
+
+.xia-orb--violet {
+  bottom: -20vw;
+  left: -10vw;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.5), transparent 68%);
+  animation-delay: -8s;
+}
+
+.xia-grid-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 40%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 40%, #000 20%, transparent 78%);
+}
+
+@keyframes xiaFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4vw, 3vw, 0) scale(1.08);
+  }
+}
+
+/* ---------- 顶部 ---------- */
+.xia-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 30px 40px 0;
+}
+
+.xia-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--xia-text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.xia-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--xia-cyan);
+  box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
+  animation: xiaPulse 2.4s ease-out infinite;
+}
+
+@keyframes xiaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(34, 211, 238, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+  }
+}
+
+.xia-back {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--xia-muted);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--xia-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.xia-back:hover {
+  color: var(--xia-cyan);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+/* ---------- 主体 ---------- */
+.xia-main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 76px 40px 64px;
+}
+
+.xia-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--xia-cyan);
+  margin-bottom: 20px;
+}
+
+.xia-eyebrow-line {
+  display: inline-block;
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--xia-cyan), transparent);
+}
+
+.xia-title {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(100deg, #ffffff 12%, #7dd3fc 55%, #a78bfa 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.xia-desc {
+  margin-top: 18px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--xia-muted);
+}
+
+/* ---------- 表单卡片 ---------- */
+.xia-card {
+  margin-top: 34px;
+  padding: 30px;
+  border: 1px solid var(--xia-line);
+  border-radius: 22px;
+  background: var(--xia-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.xia-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.xia-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.xia-field-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--xia-muted);
+}
+
+.xia-input {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  color: var(--xia-text);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.xia-input::placeholder {
+  color: #5d6678;
+}
+
+.xia-input:focus {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.xia-submit {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #04121a;
+  background: linear-gradient(100deg, #67e8f9, #a78bfa);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.xia-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(34, 211, 238, 0.22);
+}
+
+.xia-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.xia-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- 状态提示 ---------- */
+.xia-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--xia-line);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.xia-status-icon {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.xia-status--idle {
+  color: var(--xia-muted);
+}
+
+.xia-status--loading {
+  color: #67e8f9;
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.07);
+}
+
+.xia-status--success {
+  color: var(--xia-green);
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.xia-status--error {
+  color: var(--xia-red);
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+/* ---------- 结果明细 ---------- */
+.xia-result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.xia-result-item {
+  padding: 13px 16px;
+  border: 1px solid var(--xia-line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.xia-result-item dt {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--xia-muted);
+  margin-bottom: 7px;
+}
+
+.xia-result-item dd {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--xia-text);
+  word-break: break-all;
+}
+
+.xia-result-item dd.xia-text-success {
+  color: var(--xia-green);
+}
+
+.xia-result-item dd.xia-text-error {
+  color: var(--xia-red);
+}
+
+.xia-note {
+  margin-top: 22px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #6f788b;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .xia-header {
+    padding: 22px 22px 0;
+  }
+
+  .xia-main {
+    padding: 56px 22px 48px;
+  }
+
+  .xia-card {
+    padding: 22px;
+  }
+
+  .xia-form {
+    grid-template-columns: 1fr;
+  }
+
+  .xia-result {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xia-orb,
+  .xia-brand-dot {
+    animation: none;
+  }
+
+  .xia-submit,
+  .xia-input {
+    transition: none;
+  }
+}
+
+/* ---------- 页脚（Task 9 补齐，保持页面结构完整） ---------- */
+.xia-foot {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--xia-line);
+  text-align: center;
+}
+
+.xia-foot-brand {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--xia-cyan);
+}
+
+.xia-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
+.xia-foot-links a {
+  color: rgba(233, 238, 249, 0.72);
+  text-decoration: none;
+}
+
+.xia-foot-links a:hover {
+  color: var(--xia-cyan);
+}
+
+.xia-foot-meta {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--xia-muted);
+}
