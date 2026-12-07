@@ -1,0 +1,1022 @@
+/*
+ * 姓名：夏志远 | 学号：24001010112 |
+ * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 文件：frontend/css/xia_ai.css
+ * 说明：AI 行程管家页面增量样式（Hero、输入区、思考光晕、偏好卡、每日行程、
+ *       时间轴、SVG 路线图、来源徽标、推荐民宿、贴士、底部操作）。
+ *       仅在本页引入，复用 xiazhiyuan.css 的全局变量与基础组件。
+ */
+
+/* ==========================================================================
+   01. 页头与 Hero
+   ========================================================================== */
+.xia-ai-topicon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  font-size: 18px;
+  color: var(--xia-color-primary);
+  background-color: var(--xia-color-primary-soft);
+  border-radius: 50%;
+}
+
+.xia-ai-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--xia-gutter));
+  padding: 30px var(--xia-gutter) 34px;
+  color: #fff;
+  background: linear-gradient(152deg, #07394b 0%, #0e7490 54%, #23a3b4 100%);
+  border-radius: 0 0 28px 28px;
+}
+
+.xia-ai-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.xia-ai-hero-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  background: linear-gradient(118deg, #ffffff 24%, #ffe4d2 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #fff;
+  -webkit-text-fill-color: transparent;
+}
+
+.xia-ai-hero-sub {
+  max-width: 92%;
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.xia-ai-hero-glow {
+  position: absolute;
+  top: -78px;
+  right: -46px;
+  width: 212px;
+  height: 212px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 158, 118, 0.52), rgba(255, 158, 118, 0) 68%);
+  animation: xia-float 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.xia-ai-hero-glow--sm {
+  top: -30px;
+  right: 58px;
+  width: 124px;
+  height: 124px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.32), transparent 70%);
+  animation-duration: 9.5s;
+}
+
+/* 在线 / 离线状态徽标 */
+.xia-ai-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--xia-radius-pill);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.3s var(--xia-ease), color 0.3s var(--xia-ease);
+}
+
+.xia-ai-status-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background-color: #8ff0c5;
+  box-shadow: 0 0 0 3px rgba(143, 240, 197, 0.22);
+  animation: xia-pulse 2.6s var(--xia-ease) infinite;
+}
+
+.xia-ai-status--offline {
+  color: #8a5a17;
+  background-color: rgba(255, 243, 226, 0.94);
+  border-color: rgba(224, 164, 88, 0.52);
+}
+
+.xia-ai-status--offline .xia-ai-status-dot {
+  background-color: #e0a458;
+  box-shadow: 0 0 0 3px rgba(224, 164, 88, 0.24);
+}
+
+.xia-ai-status--busy {
+  background-color: rgba(255, 236, 224, 0.24);
+}
+
+.xia-ai-status--busy .xia-ai-status-dot {
+  background-color: #ffd8c4;
+  box-shadow: 0 0 0 3px rgba(255, 216, 196, 0.26);
+}
+
+/* ==========================================================================
+   02. 需求输入区
+   ========================================================================== */
+.xia-ai-input-card {
+  position: relative;
+  z-index: 3;
+  margin-top: -20px;
+  padding: 16px;
+}
+
+.xia-ai-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.xia-ai-example-hint {
+  flex: none;
+  font-size: 11px;
+  color: var(--xia-color-muted);
+}
+
+.xia-ai-textarea-wrap {
+  position: relative;
+}
+
+.xia-ai-textarea {
+  min-height: 98px;
+  padding: 12px 12px 26px;
+  font-size: 14px;
+  line-height: 1.65;
+  background-color: var(--xia-color-surface-2);
+  border-color: var(--xia-color-line);
+}
+
+.xia-ai-count {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  font-family: var(--xia-font-num);
+  font-size: 11px;
+  color: var(--xia-color-muted);
+  pointer-events: none;
+}
+
+.xia-ai-count--near {
+  color: var(--xia-color-accent-deep);
+}
+
+.xia-ai-prefill {
+  margin-top: 8px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #1f7a52;
+  background-color: var(--xia-color-success-soft);
+  border-radius: 10px;
+}
+
+.xia-ai-chips {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  margin-top: 10px;
+}
+
+.xia-ai-chips .xia-tag {
+  min-height: 28px;
+  color: var(--xia-color-primary-deep);
+  background-color: var(--xia-color-surface-2);
+  border-color: var(--xia-color-line);
+}
+
+.xia-ai-chips .xia-tag:active {
+  color: #fff;
+  background-color: var(--xia-color-primary);
+  border-color: transparent;
+}
+
+/* 参数行：天数 / 人数 / 预算 */
+.xia-ai-params {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.xia-ai-param {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 10px;
+  background-color: var(--xia-color-surface-2);
+  border: 1px solid var(--xia-color-line);
+  border-radius: 12px;
+}
+
+.xia-ai-param--wide {
+  grid-column: 1 / -1;
+}
+
+.xia-ai-param-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--xia-color-text-sub);
+}
+
+.xia-ai-param-label .xia-icon {
+  font-size: 14px;
+  color: var(--xia-color-primary);
+}
+
+.xia-ai-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 30px;
+}
+
+.xia-ai-stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--xia-color-primary-deep);
+  background-color: #fff;
+  border: 1px solid var(--xia-color-line-strong);
+  border-radius: 50%;
+  transition: transform 0.2s var(--xia-ease), background-color 0.2s var(--xia-ease);
+}
+
+.xia-ai-stepper-btn:active {
+  transform: scale(0.9);
+  background-color: var(--xia-color-primary-soft);
+}
+
+.xia-ai-stepper-value {
+  min-width: 34px;
+  font-family: var(--xia-font-num);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  color: var(--xia-color-primary-deep);
+}
+
+.xia-ai-budget {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xia-ai-budget-input {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-family: var(--xia-font-num);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--xia-color-primary-deep);
+  background-color: #fff;
+  border-radius: 9px;
+}
+
+.xia-ai-budget-chips {
+  gap: 6px;
+}
+
+.xia-ai-budget-chips .xia-tag {
+  min-height: 24px;
+  padding: 1px 10px;
+  font-family: var(--xia-font-num);
+  font-size: 11.5px;
+  color: var(--xia-color-text-sub);
+  background-color: #fff;
+}
+
+.xia-ai-budget-chips .xia-tag--active {
+  color: #fff;
+  background: linear-gradient(135deg, #12819d, var(--xia-color-primary-deep));
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(14, 116, 144, 0.2);
+}
+
+.xia-ai-submit {
+  margin-top: 14px;
+}
+
+/* 生成中呼吸光晕 */
+.xia-ai-thinking {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  margin-top: 12px;
+  padding: 13px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--xia-color-primary-deep);
+  background: linear-gradient(135deg, #e8f6f8, #fdf1ea);
+  border-radius: 12px;
+}
+
+.xia-ai-thinking--on {
+  display: flex;
+}
+
+.xia-ai-thinking::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 122, 89, 0.24), transparent 62%);
+  animation: xia-breathe 1.9s var(--xia-ease) infinite;
+}
+
+.xia-ai-thinking-dots,
+.xia-ai-thinking-text {
+  position: relative;
+  z-index: 1;
+}
+
+.xia-ai-thinking-dots {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 12px;
+}
+
+.xia-ai-thinking-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--xia-color-primary);
+  animation: xia-bounce 1.1s infinite;
+}
+
+.xia-ai-thinking-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.xia-ai-thinking-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* 错误卡 */
+.xia-ai-error {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 14px;
+  background-color: var(--xia-color-error-soft);
+  border: 1px solid rgba(213, 83, 63, 0.24);
+  border-radius: var(--xia-radius-md);
+}
+
+.xia-ai-error-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #a83a2b;
+}
+
+.xia-ai-error-title .xia-icon {
+  font-size: 15px;
+}
+
+.xia-ai-error-msg {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8a4a40;
+}
+
+.xia-ai-error .xia-btn {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.xia-ai-error[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   03. 结果区：骨架屏与淡入
+   ========================================================================== */
+.xia-ai-result {
+  padding-top: 16px;
+}
+
+.xia-ai-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 16px;
+}
+
+.xia-ai-content--in {
+  animation: xia-fade-up 0.45s var(--xia-ease-out) both;
+}
+
+/* 结果来源徽标 */
+.xia-ai-source {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--xia-radius-md);
+}
+
+.xia-ai-source--online {
+  background: linear-gradient(135deg, #e8f6ef, #f8fcfa);
+  border-color: rgba(46, 158, 107, 0.24);
+}
+
+.xia-ai-source--offline {
+  background: linear-gradient(135deg, #fdf3e4, #fffaf2);
+  border-color: rgba(224, 164, 88, 0.42);
+}
+
+.xia-ai-source-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  font-size: 18px;
+  color: var(--xia-color-success);
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: var(--xia-shadow-sm);
+}
+
+.xia-ai-source--offline .xia-ai-source-icon {
+  color: #b97a22;
+}
+
+.xia-ai-source-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.xia-ai-source-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #1f7a52;
+}
+
+.xia-ai-source--offline .xia-ai-source-title {
+  color: #8a5a17;
+}
+
+.xia-ai-source-desc {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--xia-color-text-sub);
+}
+
+.xia-ai-source-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.xia-ai-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--xia-color-primary-deep);
+  background-color: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(14, 116, 144, 0.1);
+  border-radius: var(--xia-radius-pill);
+}
+
+.xia-ai-source-badge--warn {
+  color: #9a6218;
+  background-color: #fff5e3;
+  border-color: rgba(224, 164, 88, 0.3);
+}
+
+.xia-ai-source-badge--accent {
+  color: var(--xia-color-accent-deep);
+  background-color: #fff;
+  border-color: rgba(255, 122, 89, 0.28);
+}
+
+/* ==========================================================================
+   04. 偏好解析卡
+   ========================================================================== */
+.xia-ai-pref {
+  margin-bottom: 12px;
+  padding: 14px;
+}
+
+.xia-ai-pref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.xia-ai-pref-item {
+  padding: 8px 4px;
+  text-align: center;
+  background-color: var(--xia-color-surface-2);
+  border-radius: 10px;
+}
+
+.xia-ai-pref-num {
+  display: block;
+  font-family: var(--xia-font-num);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--xia-color-primary-deep);
+}
+
+.xia-ai-pref-label {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--xia-color-muted);
+}
+
+.xia-ai-pref-group {
+  margin-top: 10px;
+}
+
+.xia-ai-pref-group-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--xia-color-text-sub);
+}
+
+.xia-ai-pref-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.xia-ai-pref-tags .xia-tag {
+  min-height: 24px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+}
+
+.xia-ai-pref-summary {
+  margin-top: 10px;
+  padding: 9px 11px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--xia-color-text-sub);
+  background-color: var(--xia-color-surface-2);
+  border-left: 3px solid var(--xia-color-sand);
+  border-radius: 0 10px 10px 0;
+}
+
+/* ==========================================================================
+   05. 每日行程卡与时间轴
+   ========================================================================== */
+.xia-ai-day {
+  margin-bottom: 12px;
+  padding: 14px;
+}
+
+.xia-ai-day-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.xia-ai-day-no {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.86);
+  background: linear-gradient(150deg, #12819d, var(--xia-color-primary-deep));
+  border-radius: 12px;
+}
+
+.xia-ai-day-no b {
+  font-family: var(--xia-font-num);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.xia-ai-day-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.xia-ai-day-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--xia-color-text);
+}
+
+.xia-ai-day-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.xia-ai-day-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--xia-color-text-sub);
+  background-color: var(--xia-color-surface-2);
+  border-radius: var(--xia-radius-pill);
+}
+
+.xia-ai-day-chip .xia-icon {
+  font-size: 11px;
+  color: var(--xia-color-muted);
+}
+
+.xia-ai-day .xia-timeline {
+  margin-top: 14px;
+}
+
+.xia-ai-stop-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.xia-ai-stop-time {
+  font-family: var(--xia-font-num);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--xia-color-primary-deep);
+}
+
+.xia-ai-stop-arrive {
+  font-size: 10.5px;
+  color: var(--xia-color-muted);
+}
+
+.xia-ai-cat {
+  margin-left: auto;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--xia-color-primary-deep);
+  background-color: var(--xia-color-primary-soft);
+  border-radius: var(--xia-radius-pill);
+}
+
+.xia-ai-stop-name {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--xia-color-text);
+  overflow-wrap: break-word;
+}
+
+.xia-ai-stop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--xia-color-muted);
+}
+
+.xia-ai-stop-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.xia-ai-stop-meta .xia-icon {
+  font-size: 12px;
+}
+
+.xia-ai-stop-reason {
+  margin-top: 5px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--xia-color-text-sub);
+  background-color: var(--xia-color-surface-2);
+  border-left: 2px solid var(--xia-color-sand);
+  border-radius: 0 8px 8px 0;
+  overflow-wrap: break-word;
+}
+
+.xia-ai-day-empty {
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--xia-color-muted);
+  background-color: var(--xia-color-surface-2);
+  border-radius: 10px;
+}
+
+/* 每日 SVG 路线图 */
+.xia-ai-route {
+  margin-top: 12px;
+  padding: 6px 6px 2px;
+  background: linear-gradient(160deg, #eef8f9, #f7fbfa);
+  border: 1px solid rgba(14, 116, 144, 0.1);
+  border-radius: 12px;
+}
+
+.xia-ai-route svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.xia-ai-route-halo {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.xia-ai-route-path {
+  fill: none;
+  stroke: var(--xia-color-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.xia-ai-route-dot {
+  fill: #fff;
+  stroke: var(--xia-color-accent);
+  stroke-width: 2;
+}
+
+.xia-ai-route-num {
+  font-family: var(--xia-font-num);
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--xia-color-primary-deep);
+}
+
+.xia-ai-route-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 6px 4px;
+  font-size: 10.5px;
+  color: var(--xia-color-muted);
+}
+
+/* ==========================================================================
+   06. 推荐民宿
+   ========================================================================== */
+.xia-ai-hs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xia-ai-hs-card {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 10px;
+  background-color: var(--xia-color-surface);
+  border-radius: var(--xia-radius-md);
+  box-shadow: var(--xia-shadow-sm);
+  transition: transform 0.3s var(--xia-ease-out), box-shadow 0.3s var(--xia-ease-out);
+}
+
+.xia-ai-hs-card:active {
+  transform: scale(0.99);
+  box-shadow: var(--xia-shadow-md);
+}
+
+.xia-ai-hs-cover {
+  width: 92px;
+  height: 72px;
+  flex: none;
+  overflow: hidden;
+  background-color: var(--xia-color-surface-3);
+  border-radius: 10px;
+}
+
+.xia-ai-hs-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.xia-ai-hs-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.xia-ai-hs-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--xia-color-text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.xia-ai-hs-meta {
+  font-size: 11px;
+  color: var(--xia-color-muted);
+}
+
+.xia-ai-hs-meta .xia-icon {
+  font-size: 11px;
+  color: var(--xia-color-warning);
+}
+
+.xia-ai-hs-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.xia-ai-hs-foot .xia-price {
+  font-size: 17px;
+}
+
+.xia-ai-hs-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  font-size: 11px;
+  color: var(--xia-color-primary);
+}
+
+.xia-ai-hs-go .xia-icon {
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   07. 行程小贴士 / 底部操作
+   ========================================================================== */
+.xia-ai-tips {
+  margin-top: 12px;
+  padding: 14px;
+}
+
+.xia-ai-tips-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--xia-color-text);
+}
+
+.xia-ai-tips-title .xia-icon {
+  font-size: 15px;
+  color: var(--xia-color-accent);
+}
+
+.xia-ai-tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.xia-ai-tips-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--xia-color-text-sub);
+}
+
+.xia-ai-tips-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--xia-color-primary);
+  background-color: var(--xia-color-primary-soft);
+  border-radius: 50%;
+}
+
+.xia-ai-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 0 6px;
+}
+
+.xia-ai-actions-row {
+  display: flex;
+  gap: 10px;
+}
+
+.xia-ai-actions-row .xia-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   08. 小屏适配
+   ========================================================================== */
+@media (max-width: 359px) {
+  .xia-ai-hero {
+    padding-top: 26px;
+    padding-bottom: 30px;
+  }
+
+  .xia-ai-hero-title {
+    font-size: 21px;
+  }
+
+  .xia-ai-pref-num {
+    font-size: 15px;
+  }
+
+  .xia-ai-hs-cover {
+    width: 80px;
+    height: 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xia-ai-hero-glow,
+  .xia-ai-status-dot,
+  .xia-ai-thinking::before,
+  .xia-ai-thinking-dots i {
+    animation: none;
+  }
+}

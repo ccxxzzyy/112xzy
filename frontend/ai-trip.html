@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="屿宿 AI 海岛行程管家：一句话描述需求，大模型理解偏好，路线算法校验每天怎么走。">
+  <title>AI 行程管家 · 屿宿</title>
+  <link rel="stylesheet" href="./css/xiazhiyuan.css">
+  <link rel="stylesheet" href="./css/xia_ai.css">
+</head>
+<body>
+  <div class="xia-app">
+    <main class="xia-page">
+
+      <header class="xia-topbar xia-topbar--bordered">
+        <a class="xia-back-btn" href="./index.html" aria-label="返回首页">
+          <i class="xia-icon xia-icon-arrow-left"></i>
+        </a>
+        <h1 class="xia-topbar-title">AI 行程管家</h1>
+        <span class="xia-topbar-slot">
+          <span class="xia-ai-topicon" aria-hidden="true"><i class="xia-icon xia-icon-ai"></i></span>
+        </span>
+      </header>
+
+      <!-- Hero -->
+      <section class="xia-ai-hero">
+        <span class="xia-ai-hero-glow" aria-hidden="true"></span>
+        <span class="xia-ai-hero-glow xia-ai-hero-glow--sm" aria-hidden="true"></span>
+        <div class="xia-ai-hero-content">
+          <h2 class="xia-ai-hero-title">一句话，替你排好海岛行程</h2>
+          <p class="xia-ai-hero-sub">大模型理解需求，路线算法保证可行</p>
+          <div class="xia-ai-status" id="xiaAiStatus">
+            <span class="xia-ai-status-dot" aria-hidden="true"></span>
+            <span id="xiaAiStatusText">在线 · AI 已就绪</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 需求输入 -->
+      <section class="xia-card xia-ai-input-card">
+        <div class="xia-ai-field-head">
+          <label class="xia-label" for="xiaAiMessage">说说你的海岛计划</label>
+          <span class="xia-ai-example-hint">自然语言即可，最多 200 字</span>
+        </div>
+        <div class="xia-ai-textarea-wrap">
+          <textarea class="xia-textarea xia-ai-textarea" id="xiaAiMessage" maxlength="200"
+                    placeholder="例如：两个人玩三天，预算三千，想看日出和浮潜，别太吵"></textarea>
+          <span class="xia-ai-count" id="xiaAiCount">0/200</span>
+        </div>
+        <p class="xia-ai-prefill" id="xiaAiPrefill" hidden></p>
+
+        <div class="xia-chips xia-ai-chips" id="xiaAiChips" aria-label="快捷示例">
+          <button class="xia-tag" type="button" data-message="两个人玩三天，预算三千，想看日出和浮潜，别太吵">
+            <i class="xia-icon xia-icon-sunrise"></i>情侣看日出
+          </button>
+          <button class="xia-tag" type="button" data-message="一家三口带孩子玩四天，预算五千，喜欢沙滩和亲子活动，节奏别太赶">
+            <i class="xia-icon xia-icon-guest"></i>亲子四日
+          </button>
+          <button class="xia-tag" type="button" data-message="一个人玩两天，预算一千五，想安静地看海、拍照，住海边民宿">
+            <i class="xia-icon xia-icon-compass"></i>独行预算 1500
+          </button>
+          <button class="xia-tag" type="button" data-message="摄影爱好者环岛五天，预算六千，想拍日出日落、灯塔和渔村，愿意徒步">
+            <i class="xia-icon xia-icon-beach"></i>摄影环岛
+          </button>
+        </div>
+
+        <div class="xia-ai-params">
+          <div class="xia-ai-param">
+            <span class="xia-ai-param-label"><i class="xia-icon xia-icon-calendar"></i>天数</span>
+            <div class="xia-ai-stepper" data-min="1" data-max="7">
+              <button class="xia-ai-stepper-btn" type="button" data-target="xiaAiDays" data-step="-1"
+                      aria-label="减少天数">−</button>
+              <span class="xia-ai-stepper-value" id="xiaAiDays">3</span>
+              <button class="xia-ai-stepper-btn" type="button" data-target="xiaAiDays" data-step="1"
+                      aria-label="增加天数">+</button>
+            </div>
+          </div>
+
+          <div class="xia-ai-param">
+            <span class="xia-ai-param-label"><i class="xia-icon xia-icon-guest"></i>人数</span>
+            <div class="xia-ai-stepper" data-min="1" data-max="8">
+              <button class="xia-ai-stepper-btn" type="button" data-target="xiaAiPeople" data-step="-1"
+                      aria-label="减少人数">−</button>
+              <span class="xia-ai-stepper-value" id="xiaAiPeople">2</span>
+              <button class="xia-ai-stepper-btn" type="button" data-target="xiaAiPeople" data-step="1"
+                      aria-label="增加人数">+</button>
+            </div>
+          </div>
+
+          <div class="xia-ai-param xia-ai-param--wide">
+            <span class="xia-ai-param-label"><i class="xia-icon xia-icon-ticket"></i>预算（元）</span>
+            <div class="xia-ai-budget">
+              <input class="xia-input xia-ai-budget-input" id="xiaAiBudget" type="number"
+                     min="500" max="20000" step="100" value="3000" inputmode="numeric"
+                     aria-label="总预算">
+              <div class="xia-chips xia-ai-budget-chips" id="xiaAiBudgetChips">
+                <button class="xia-tag" type="button" data-budget="1500">1500</button>
+                <button class="xia-tag xia-tag--active" type="button" data-budget="3000">3000</button>
+                <button class="xia-tag" type="button" data-budget="5000">5000</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="xia-btn xia-btn--primary xia-btn--block xia-btn--lg xia-ai-submit" id="xiaAiSubmit"
+                type="button">生成我的行程 →</button>
+
+        <div class="xia-ai-thinking" id="xiaAiThinking" role="status" aria-live="polite">
+          <span class="xia-ai-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="xia-ai-thinking-text">正在理解你的偏好并计算路线…</span>
+        </div>
+      </section>
+
+      <!-- 错误卡 -->
+      <div class="xia-ai-error" id="xiaAiError" role="alert" hidden>
+        <p class="xia-ai-error-title"><i class="xia-icon xia-icon-wifi"></i>行程生成失败</p>
+        <p class="xia-ai-error-msg" id="xiaAiErrorMsg"></p>
+        <button class="xia-btn xia-btn--ghost xia-btn--sm" id="xiaAiRetry" type="button">重试</button>
+      </div>
+
+      <!-- 结果区 -->
+      <section class="xia-ai-result" id="xiaAiResult" hidden>
+        <div id="xiaAiSkeleton" hidden>
+          <div class="xia-card xia-ai-skel">
+            <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--lg"></div>
+            <div class="xia-skeleton xia-skeleton-line"></div>
+            <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--sm"></div>
+          </div>
+          <div class="xia-card xia-ai-skel">
+            <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--lg"></div>
+            <div class="xia-skeleton xia-skeleton-line"></div>
+            <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--sm"></div>
+          </div>
+        </div>
+
+        <div id="xiaAiContent" hidden>
+          <div class="xia-ai-source" id="xiaAiSource"></div>
+
+          <div class="xia-card xia-ai-pref" id="xiaAiPrefCard"></div>
+
+          <div class="xia-section-head">
+            <div>
+              <h2 class="xia-section-title">逐日行程</h2>
+              <p class="xia-section-sub">每天按时间轴推进，路线已做距离与时间窗校验</p>
+            </div>
+          </div>
+          <div id="xiaAiDaysBox"></div>
+
+          <div class="xia-section-head">
+            <div>
+              <h2 class="xia-section-title">推荐民宿</h2>
+              <p class="xia-section-sub">按当前海岛与预算挑选，点击查看详情</p>
+            </div>
+          </div>
+          <div class="xia-ai-hs-list" id="xiaAiHomestays"></div>
+
+          <div class="xia-card xia-ai-tips">
+            <h3 class="xia-ai-tips-title"><i class="xia-icon xia-icon-compass"></i>行程小贴士</h3>
+            <ul class="xia-ai-tips-list" id="xiaAiTips"></ul>
+          </div>
+
+          <div class="xia-ai-actions" id="xiaAiActions">
+            <a class="xia-btn xia-btn--accent xia-btn--block xia-btn--lg" href="./list.html">去订民宿</a>
+            <div class="xia-ai-actions-row">
+              <button class="xia-btn xia-btn--soft" id="xiaAiReset" type="button">重新规划</button>
+              <a class="xia-btn xia-btn--ghost" href="./index.html">返回首页</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 页脚 -->
+      <footer class="xia-footer xia-footer--compact">
+        <div class="xia-footer-brand">屿宿 YUSU</div>
+        <nav class="xia-footer-links" aria-label="页脚快捷链接">
+          <a href="./index.html">首页</a>
+          <a href="./list.html">找民宿</a>
+          <a href="./about.html">关于我们</a>
+        </nav>
+        <p class="xia-footer-meta">© 2026 屿宿 · 高级网页设计课程实践项目</p>
+      </footer>
+    </main>
+
+    <!-- 底部 TabBar -->
+    <nav class="xia-tabbar" aria-label="主导航">
+      <a class="xia-tabbar-item" href="./index.html" data-tab="home">
+        <i class="xia-icon xia-icon-home" aria-hidden="true"></i><span>首页</span>
+      </a>
+      <a class="xia-tabbar-item" href="./list.html" data-tab="homestay">
+        <i class="xia-icon xia-icon-homestay" aria-hidden="true"></i><span>民宿</span>
+      </a>
+      <a class="xia-tabbar-item xia-tabbar-item--active" href="./ai-trip.html" data-tab="ai">
+        <i class="xia-icon xia-icon-ai" aria-hidden="true"></i><span>AI 行程</span>
+      </a>
+      <a class="xia-tabbar-item" href="./profile.html" data-tab="user">
+        <i class="xia-icon xia-icon-user" aria-hidden="true"></i><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="./js/common/config.js" defer></script>
+  <script src="./js/common/request.js" defer></script>
+  <script src="./js/common/auth.js" defer></script>
+  <script src="./js/common/ui.js" defer></script>
+  <script src="./js/algo/island-route.js" defer></script>
+  <script src="./js/pages/xia_ai_trip.js" defer></script>
+</body>
+</html>
