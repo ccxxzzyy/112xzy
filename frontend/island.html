@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="description" content="屿宿海岛玩乐：切换海岛查看灯塔、沙滩、渔村与浮潜点，加入行程并推荐岛上民宿。">
+  <title>海岛玩乐 · 屿宿</title>
+  <link rel="stylesheet" href="./css/xiazhiyuan.css">
+</head>
+<body>
+  <div class="xia-app">
+    <main class="xia-page" id="xiaIslandPage">
+
+      <header class="xia-topbar">
+        <a class="xia-back-btn" href="./index.html" aria-label="返回首页">
+          <i class="xia-icon xia-icon-arrow-left"></i>
+        </a>
+        <h1 class="xia-topbar-title">海岛玩乐</h1>
+        <a class="xia-topbar-slot xia-topbar-slot--action" href="./list.html" aria-label="搜索民宿">
+          <i class="xia-icon xia-icon-search"></i>
+        </a>
+      </header>
+
+      <!-- 海岛切换 -->
+      <div class="xia-island-switch" id="xiaIslandChips" role="tablist" aria-label="切换海岛">
+        <span class="xia-hint">正在加载海岛…</span>
+      </div>
+
+      <!-- 海岛 Hero -->
+      <section class="xia-island-hero" id="xiaIslandHero">
+        <img class="xia-island-hero-img" id="xiaIslandCover" src="./images/hs/hs-01.svg" alt="海岛封面">
+        <div class="xia-island-hero-body">
+          <h2 class="xia-island-hero-title" id="xiaIslandName">正在加载…</h2>
+          <p class="xia-island-hero-sum" id="xiaIslandSummary">整理海岛上的灯塔、沙滩与渔村，等你来慢慢走。</p>
+          <div class="xia-island-hero-tags" id="xiaIslandTags"></div>
+        </div>
+      </section>
+
+      <!-- 行程收纳盒 -->
+      <div class="xia-trip-tray">
+        <span class="xia-trip-tray-text">已加入 <b id="xiaTripSpotCount">0</b> 个玩乐点（最多 8 个）</span>
+        <a class="xia-trip-tray-link" href="./ai-trip.html">去生成行程 →</a>
+      </div>
+
+      <!-- 游玩点 -->
+      <p class="xia-menu-group-title">岛上的必去玩乐点</p>
+      <section id="xiaSpotList" aria-live="polite">
+        <div class="xia-spot-card">
+          <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--lg"></div>
+          <div class="xia-skeleton xia-skeleton-line"></div>
+        </div>
+        <div class="xia-spot-card">
+          <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--lg"></div>
+          <div class="xia-skeleton xia-skeleton-line xia-skeleton-line--sm"></div>
+        </div>
+      </section>
+
+      <!-- 推荐民宿 -->
+      <p class="xia-menu-group-title">这座岛上值得住的</p>
+      <section class="xia-island-hs-scroll" id="xiaIslandHomestays" aria-live="polite"></section>
+
+      <footer class="xia-footer xia-footer--compact">
+        <div class="xia-footer-brand">屿宿 YUSU</div>
+        <p class="xia-footer-slogan">把日子搬上海岛，把海风留在窗边</p>
+        <p class="xia-footer-meta">
+          © 2026 屿宿 · 高级网页设计课程实践项目<br>
+          浙ICP备示例 24001010112 号 · 本站为课程演示，非真实商业站点
+        </p>
+      </footer>
+
+      <nav class="xia-tabbar" aria-label="主导航">
+        <a class="xia-tabbar-item" href="./index.html" data-tab="home">
+          <i class="xia-icon xia-icon-home"></i><span>首页</span>
+        </a>
+        <a class="xia-tabbar-item xia-tabbar-item--active" href="./list.html" data-tab="homestay">
+          <i class="xia-icon xia-icon-homestay"></i><span>民宿</span>
+        </a>
+        <a class="xia-tabbar-item" href="./ai-trip.html" data-tab="ai">
+          <i class="xia-icon xia-icon-ai"></i><span>AI 行程</span>
+        </a>
+        <a class="xia-tabbar-item" href="./profile.html" data-tab="user">
+          <i class="xia-icon xia-icon-user"></i><span>我的</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="./js/common/config.js" defer></script>
+  <script src="./js/common/request.js" defer></script>
+  <script src="./js/common/auth.js" defer></script>
+  <script src="./js/common/ui.js" defer></script>
+  <script src="./js/common/sort.js" defer></script>
+  <script src="./js/pages/xia_island.js" defer></script>
+</body>
+</html>

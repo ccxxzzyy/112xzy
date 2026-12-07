@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+姓名：夏志远 | 学号：24001010112 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d5d70">
+  <meta name="description" content="屿宿个人中心：查看账号信息、订单与收藏，进入 AI 行程、海岛玩乐与平台管理入口。">
+  <title>我的 · 屿宿</title>
+  <script>
+    /* 未登录守卫 */
+    (function () {
+      try {
+        if (!window.localStorage.getItem('xia_token')) {
+          window.location.replace('login.html?redirect=' + encodeURIComponent('profile.html'));
+        }
+      } catch (xiaGuardErr) {
+        window.location.replace('login.html?redirect=profile.html');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/xiazhiyuan.css">
+</head>
+<body>
+  <div class="xia-app">
+    <main class="xia-page" id="xiaProfilePage">
+
+      <header class="xia-topbar">
+        <span class="xia-topbar-slot"></span>
+        <h1 class="xia-topbar-title">我的</h1>
+        <a class="xia-topbar-slot xia-topbar-slot--action" href="./about.html">关于</a>
+      </header>
+
+      <!-- 个人卡片 -->
+      <section class="xia-profile-hero">
+        <div class="xia-profile-user">
+          <div class="xia-avatar xia-avatar--lg">
+            <img id="xiaProfileAvatar" src="./images/ui/ui-avatar.svg" alt="用户头像">
+          </div>
+          <div>
+            <h2 class="xia-profile-name" id="xiaProfileName">加载中…</h2>
+            <p class="xia-profile-desc" id="xiaProfilePhone">正在同步账号信息</p>
+            <span class="xia-profile-role" id="xiaProfileRole">
+              <i class="xia-icon xia-icon-shield"></i>普通用户
+            </span>
+          </div>
+        </div>
+
+        <div class="xia-profile-stats">
+          <a class="xia-profile-stat" href="./orders.html">
+            <b id="xiaProfileOrderCount">0</b><span>我的订单</span>
+          </a>
+          <button class="xia-profile-stat" id="xiaProfileFavStat" type="button">
+            <b id="xiaProfileFavCount">0</b><span>我的收藏</span>
+          </button>
+          <a class="xia-profile-stat" href="./ai-trip.html">
+            <b id="xiaProfileTripCount">0</b><span>行程点</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="xia-profile-body">
+
+        <!-- 出行 -->
+        <p class="xia-menu-group-title">出行</p>
+        <div class="xia-menu-list">
+          <a class="xia-menu-item" href="./orders.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-order"></i></span>
+            <span class="xia-menu-label">我的订单
+              <span class="xia-menu-desc xia-menu-desc--block">待确认、已确认与历史订单</span>
+            </span>
+            <span class="xia-menu-value" id="xiaProfileOrderValue">0 单</span>
+            <i class="xia-menu-arrow xia-icon xia-icon-arrow-right"></i>
+          </a>
+
+          <button class="xia-menu-item xia-menu-item--btn" id="xiaProfileFavToggle" type="button"
+                  aria-expanded="false" aria-controls="xiaProfileFavPanel">
+            <span class="xia-menu-icon xia-menu-icon--accent"><i class="xia-icon xia-icon-heart"></i></span>
+            <span class="xia-menu-label">我的收藏
+              <span class="xia-menu-desc xia-menu-desc--block">收藏的海岛民宿，随时回看</span>
+            </span>
+            <span class="xia-menu-value" id="xiaProfileFavValue">0 家</span>
+            <i class="xia-menu-arrow xia-icon xia-icon-arrow-right" id="xiaProfileFavArrow"></i>
+          </button>
+
+          <a class="xia-menu-item" href="./ai-trip.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-ai"></i></span>
+            <span class="xia-menu-label">AI 行程
+              <span class="xia-menu-desc xia-menu-desc--block">按天数与预算生成海岛路线</span>
+            </span>
+            <span class="xia-menu-value" id="xiaProfileTripValue">0 个点</span>
+            <i class="xia-menu-arrow xia-icon xia-icon-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 收藏列表（展开） -->
+        <div class="xia-profile-fav xia-hidden" id="xiaProfileFavPanel">
+          <div class="xia-profile-fav-head">
+            <span>已收藏的民宿</span>
+            <span id="xiaProfileFavPanelCount">0 家</span>
+          </div>
+          <div class="xia-fav-list" id="xiaProfileFavList">
+            <p class="xia-fav-empty">正在读取收藏…</p>
+          </div>
+        </div>
+
+        <!-- 探索 -->
+        <p class="xia-menu-group-title">探索</p>
+        <div class="xia-menu-list">
+          <a class="xia-menu-item" href="./island.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-compass"></i></span>
+            <span class="xia-menu-label">海岛玩乐
+              <span class="xia-menu-desc xia-menu-desc--block">灯塔、沙滩与环岛骑行</span>
+            </span>
+            <i class="xia-menu-arrow xia-icon xia-icon-arrow-right"></i>
+          </a>
+          <a class="xia-menu-item" href="./list.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-homestay"></i></span>
+            <span class="xia-menu-label">民宿列表
+              <span class="xia-menu-desc xia-menu-desc--block">按海岛、价格与评分筛选</span>
+            </span>
+            <i class="xia-menu-arrow xia-icon xia-icon-arrow-right"></i>
+          </a>
+          <a class="xia-menu-item" href="./about.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-wave"></i></span>
+            <span class="xia-menu-label">关于屿宿
+              <span class="xia-menu-desc xia-menu-desc--block">平台介绍、服务承诺与联系方式</span>
+            </span>
+            <i class="xia-menu-arrow xia-icon xia-icon-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 平台管理 -->
+        <p class="xia-menu-group-title">平台管理</p>
+        <section class="xia-profile-admin">
+          <div class="xia-profile-admin-head">
+            <i class="xia-icon xia-icon-dashboard"></i>平台管理
+          </div>
+          <p class="xia-profile-admin-desc">管理员可维护民宿、订单、用户与游玩点；进入后台前会校验管理员身份。</p>
+          <div class="xia-profile-admin-actions">
+            <a class="xia-btn xia-btn--accent" href="./admin/dashboard.html">管理端首页</a>
+            <a class="xia-btn xia-btn--ghost" href="./admin/login.html">管理员登录</a>
+          </div>
+          <p class="xia-profile-admin-note">当前登录角色：<span id="xiaProfileAdminRole">普通用户</span> · 后台页面守卫会自动拦截非管理员账号</p>
+        </section>
+
+        <!-- 其他 -->
+        <p class="xia-menu-group-title">其他</p>
+        <div class="xia-menu-list">
+          <a class="xia-menu-item" href="./database.html">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-settings"></i></span>
+            <span class="xia-menu-label">数据库连接测试
+              <span class="xia-menu-desc xia-menu-desc--block">查看 MySQL 连接与数据表状态</span>
+            </span>
+            <i class="xia-menu-arrow xia-icon xia-icon-arrow-right"></i>
+          </a>
+          <button class="xia-menu-item xia-menu-item--btn xia-menu-item--danger" id="xiaProfileLogout" type="button">
+            <span class="xia-menu-icon"><i class="xia-icon xia-icon-logout"></i></span>
+            <span class="xia-menu-label">退出登录</span>
+            <i class="xia-menu-arrow xia-icon xia-icon-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <footer class="xia-footer xia-footer--compact">
+        <div class="xia-footer-brand">屿宿 YUSU</div>
+        <p class="xia-footer-slogan">把日子搬上海岛，把海风留在窗边</p>
+        <p class="xia-footer-meta">
+          © 2026 屿宿 · 高级网页设计课程实践项目<br>
+          浙ICP备示例 24001010112 号 · 本站为课程演示，非真实商业站点
+        </p>
+      </footer>
+
+      <nav class="xia-tabbar" aria-label="主导航">
+        <a class="xia-tabbar-item" href="./index.html" data-tab="home">
+          <i class="xia-icon xia-icon-home"></i><span>首页</span>
+        </a>
+        <a class="xia-tabbar-item" href="./list.html" data-tab="homestay">
+          <i class="xia-icon xia-icon-homestay"></i><span>民宿</span>
+        </a>
+        <a class="xia-tabbar-item" href="./ai-trip.html" data-tab="ai">
+          <i class="xia-icon xia-icon-ai"></i><span>AI 行程</span>
+        </a>
+        <a class="xia-tabbar-item xia-tabbar-item--active" href="./profile.html" data-tab="user">
+          <i class="xia-icon xia-icon-user"></i><span>我的</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="./js/common/config.js" defer></script>
+  <script src="./js/common/request.js" defer></script>
+  <script src="./js/common/auth.js" defer></script>
+  <script src="./js/common/ui.js" defer></script>
+  <script src="./js/common/sort.js" defer></script>
+  <script src="./js/pages/xia_profile.js" defer></script>
+</body>
+</html>
