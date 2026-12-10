@@ -1245,6 +1245,15 @@ hr {
   box-shadow: none;
 }
 
+/* 组合输入框内不再叠加焦点轮廓，焦点态统一由外层 .xia-input-group 呈现 */
+.xia-input-group .xia-input:focus,
+.xia-input-group .xia-input:focus-visible {
+  outline: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .xia-field--error .xia-input,
 .xia-field--error .xia-input-group {
   border-color: rgba(213, 83, 63, 0.6);

@@ -179,3 +179,11 @@
 - 重跑种子脚本刷新 7 张表数据与 backend/xia_database.md
 - 替换 index.html 轮播、booking.html / island.html / admin 页占位图等硬编码路径，删除已弃用的 29 个 SVG 插画
 - 更新 AGENTS.md 图片规则（内容图用本地真实照片）、README 图片来源说明、.gitignore 忽略原始素材目录
+
+---
+
+## 2026-12-10 16:40 | 大模型：DeepSeek-V4.1-Flash
+
+**提示词**：登录界面在登录时有一个多余的边框如上图，修改这个bug
+
+**处理要点**：定位到全局 \:focus-visible\ 的 2px 轮廓作用在组合输入框内部 \.xia-input\ 上，与外层 \.xia-input-group\ 的焦点环叠加形成双边框；在 \xiazhiyuan.css\ 中为组合输入框内的 input 屏蔽 outline/box-shadow，焦点态统一由外层容器表达，CDP 复核聚焦后内层 outline 为 none。
