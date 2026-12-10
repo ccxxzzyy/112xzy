@@ -1,4 +1,4 @@
-/*
+﻿/*
  * 姓名：夏志远 | 学号：24001010112 |
  * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  *
@@ -97,7 +97,7 @@ const xiaIslands = [
     summary: '舟山最东端的灯塔海岛，蓝白渔村与荧光海闻名',
     description:
       '花鸟岛位于舟山群岛最东端，因形似展翅的海鸟而得名。岛上百年灯塔、蓝白渔村与夏季荧光海是三大招牌，环岛公路适合骑行看日出，渔家海鲜面是本地人推荐的早餐。',
-    cover: '/images/island/island-huaniao.svg',
+    cover: '/images/photos/island/island-huaniao.jpg',
     tags: '灯塔,荧光海,蓝白渔村,日出',
     season: '5-10月',
     lat: 30.86,
@@ -110,7 +110,7 @@ const xiaIslands = [
     summary: '大陆最东端住人岛群，看中国最早的海上日出',
     description:
       '东极岛由庙子湖、青浜、东福山等岛屿组成，是中国大陆最东端的住人岛群。渔村石屋依山而建，海上日出与海钓体验吸引大量年轻游客，夏夜还能看到满天星河。',
-    cover: '/images/island/island-dongji.svg',
+    cover: '/images/photos/island/island-dongji.jpg',
     tags: '海上日出,渔村,海钓,石屋',
     season: '4-11月',
     lat: 30.12,
@@ -123,7 +123,7 @@ const xiaIslands = [
     summary: '妈祖文化发源地，沙滩与祈福之旅兼具',
     description:
       '湄洲岛是妈祖文化的发源地，祖庙香火终年鼎盛。黄金沙滩、鹅尾神石园与莲池澳海湾组成完整的海岛度假动线，春秋两季气候温和，适合带长辈一起祈福出游。',
-    cover: '/images/island/island-meizhou.svg',
+    cover: '/images/photos/island/island-meizhou.jpg',
     tags: '妈祖文化,沙滩,亲子,祈福',
     season: '3-11月',
     lat: 25.04,
@@ -136,7 +136,7 @@ const xiaIslands = [
     summary: '世界文化遗产小岛，万国建筑与钢琴之乡',
     description:
       '鼓浪屿是世界文化遗产岛屿，万国建筑与钢琴文化交织。小巷、老别墅与港仔后沙滩步行即可串联，全天禁止机动车通行，适合慢节奏漫游与拍照。',
-    cover: '/images/island/island-gulangyu.svg',
+    cover: '/images/photos/island/island-gulangyu.jpg',
     tags: '世界遗产,老别墅,钢琴,漫步',
     season: '全年',
     lat: 24.45,
@@ -149,7 +149,7 @@ const xiaIslands = [
     summary: '中国最年轻的火山岛，潜水与日落胜地',
     description:
       '涠洲岛是中国最年轻的火山岛，鳄鱼山火山口、滴水丹屏与五彩滩构成独特地貌。海水能见度高，浮潜与出海看日落是必体验项目，岛上香蕉与海鲜价格实在。',
-    cover: '/images/island/island-weizhou.svg',
+    cover: '/images/photos/island/island-weizhou.jpg',
     tags: '火山地貌,潜水,日落,珊瑚',
     season: '4-11月',
     lat: 21.04,
@@ -162,7 +162,7 @@ const xiaIslands = [
     summary: '沙滩与贻贝养殖群岛，渔港烟火气浓',
     description:
       '嵊泗列岛由泗礁、枸杞、嵊山等岛屿组成，基湖沙滩沙质细腻。贻贝养殖、渔港夜景与东崖绝壁日出是标志性体验，从上海坐船约两小时即可抵达。',
-    cover: '/images/island/island-shengsi.svg',
+    cover: '/images/photos/island/island-shengsi.jpg',
     tags: '沙滩,贻贝,渔港,绝壁',
     season: '6-9月',
     lat: 30.73,
@@ -435,11 +435,11 @@ function xiaBuildData() {
     const xiaNames = xiaHomestayNames[xiaIsland.slug];
     xiaNames.forEach((xiaName, xiaLocalIdx) => {
       const xiaGlobalIdx = xiaIslandIdx * 8 + xiaLocalIdx;
-      const xiaCover = `/images/hs/hs-${xiaPad2((xiaGlobalIdx % 12) + 1)}.svg`;
+      const xiaCover = `/images/photos/hs/hs-${xiaPad2((xiaGlobalIdx % 12) + 1)}.jpg`;
       const xiaImages = [
         xiaCover,
-        `/images/hs/hs-${xiaPad2(((xiaGlobalIdx + 1) % 12) + 1)}.svg`,
-        `/images/hs/hs-${xiaPad2(((xiaGlobalIdx + 2) % 12) + 1)}.svg`
+        `/images/photos/hs/hs-${xiaPad2(((xiaGlobalIdx + 1) % 12) + 1)}.jpg`,
+        `/images/photos/hs/hs-${xiaPad2(((xiaGlobalIdx + 2) % 12) + 1)}.jpg`
       ];
       const xiaFacilities = ['独立卫浴', '空调', 'WiFi'].concat(
         xiaPick([['海景露台', '早餐'], ['早餐', '24小时热水'], ['海景露台', '投影仪'], ['公用厨房', '免费停车'], ['吹风机', '24小时热水']])
@@ -489,6 +489,19 @@ function xiaBuildData() {
   });
 
   // 游玩点：6 岛 × 10 个
+  // 游玩点封面：按分类映射到真实照片（spot-01 ~ spot-18）
+  const xiaSpotPhotoMap = {
+    lighthouse: [1, 2, 3],
+    beach: [4, 5, 6],
+    snorkel: [7, 8],
+    village: [9, 10],
+    market: [11],
+    pier: [12],
+    viewpoint: [13, 14, 15],
+    museum: [16],
+    church: [17],
+    temple: [18]
+  };
   const xiaSpotRows = [];
   const xiaSpots = [];
   xiaIslands.forEach((xiaIsland, xiaIslandIdx) => {
@@ -499,11 +512,13 @@ function xiaBuildData() {
       const xiaTicket = xiaMeta.ticket > 0 ? Math.min(120, xiaMeta.ticket + (xiaLocalIdx % 2) * 10) : 0;
       const xiaLat = Number((xiaIsland.lat + (xiaRand() - 0.5) * 0.03).toFixed(6));
       const xiaLng = Number((xiaIsland.lng + (xiaRand() - 0.5) * 0.03).toFixed(6));
+      const xiaPhotoPool = xiaSpotPhotoMap[xiaSpot[1]] || xiaSpotPhotoMap.viewpoint;
+      const xiaSpotCover = `/images/photos/spot/spot-${xiaPad2(xiaPhotoPool[xiaGlobalIdx % xiaPhotoPool.length])}.jpg`;
       const xiaRow = [
         xiaIslandIdx + 1,
         xiaSpot[0],
         xiaSpot[1],
-        `/images/island/spot-${xiaPad2((xiaGlobalIdx % 8) + 1)}.svg`,
+        xiaSpotCover,
         xiaMeta.open,
         xiaMeta.close,
         xiaDuration,

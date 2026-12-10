@@ -592,7 +592,7 @@
     return xiaList.slice(0, 3).map(function (xiaHs, xiaIndex) {
       var xiaCover = xiaImageSrc(
         xiaHs.cover,
-        './images/hs/hs-0' + ((xiaIndex % 9) + 1) + '.svg'
+        './images/photos/hs/hs-0' + ((xiaIndex % 9) + 1) + '.jpg'
       );
       var xiaRating = (Math.round(xiaNum(xiaHs.rating) * 10) / 10).toFixed(1);
       return '' +

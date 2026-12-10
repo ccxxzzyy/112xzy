@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：夏志远 | 学号：24001010112 |
  * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 文件：frontend/js/pages/xia_index.js
@@ -27,7 +27,7 @@
   }
 
   function xiaCover(xiaPath, xiaFallback) {
-    return xiaUI.xiaEscapeHtml(xiaPath || xiaFallback || './images/hs/hs-01.svg');
+    return xiaUI.xiaEscapeHtml(xiaPath || xiaFallback || './images/photos/hs/hs-01.jpg');
   }
 
   /* ========================================================================
@@ -336,7 +336,7 @@
   function xiaIslandCardHtml(xiaIsland) {
     return '' +
       '<a class="xia-island-card" href="./list.html?islandId=' + encodeURIComponent(xiaIsland.id) + '">' +
-        '<img src="' + xiaCover(xiaIsland.cover, './images/island/island-huaniao.svg') +
+        '<img src="' + xiaCover(xiaIsland.cover, './images/photos/island/island-huaniao.jpg') +
           '" alt="' + xiaUI.xiaEscapeHtml(xiaIsland.name) + '" loading="lazy">' +
         '<span class="xia-island-count">' + xiaNum(xiaIsland.homestayCount) + ' 家民宿</span>' +
         '<span class="xia-island-name">' + xiaUI.xiaEscapeHtml(xiaIsland.name) + '</span>' +

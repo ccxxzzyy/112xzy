@@ -152,6 +152,19 @@ LLM_API_URL=https://api.siliconflow.cn/v1/chat/completions
 - 密钥**只允许存放于 `backend/.env`**，仅由后端调用大模型，前端不得出现密钥、不得直接请求大模型服务。
 - 当大模型请求超时、被限流（429）、密钥缺失或余额不足（402）时，后端自动降级为本地规则引擎，接口仍返回可行行程，`source` 标记为 `rule+algo`，前端提示「离线规划模式」。
 
+## 图片来源说明
+
+项目共使用 39 张真实照片，全部已下载至本地 `frontend/images/photos/`，运行时不请求任何外部图床：
+
+| 目录 | 数量 | 用途 |
+| --- | --- | --- |
+| `photos/banner/` | 3 | 首页轮播（1200×630） |
+| `photos/island/` | 6 | 六座海岛封面（1600×1000） |
+| `photos/hs/` | 12 | 民宿封面与图集（1200×750） |
+| `photos/spot/` | 18 | 游玩点封面，按灯塔/海滩/浮潜/渔村/海鲜市场/码头/观景台/博物馆/教堂/庙宇分类匹配（1200×750） |
+
+照片为课程作业素材，来源清单与编号对应关系见项目根目录 `island-photos/manifest.md`（该目录已被 `.gitignore` 忽略，不随仓库提交）。装饰性图形、空态插图与图标仍为本地 SVG（`frontend/images/ui/`）。
+
 ## 开发记录
 
 开发过程与每次 AI 指令记录见 [`xiazhiyuan_prompt.md`](xiazhiyuan_prompt.md)。

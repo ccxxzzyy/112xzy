@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：夏志远 | 学号：24001010112 |
  * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 文件：frontend/js/pages/xia_search.js
@@ -155,7 +155,7 @@
     return '' +
       '<a class="xia-hs-row" href="./detail.html?id=' + encodeURIComponent(xiaItem.id) + '">' +
         '<span class="xia-hs-row-cover"><img src="' +
-          xiaUI.xiaEscapeHtml(xiaItem.cover || './images/hs/hs-01.svg') + '" alt="' +
+          xiaUI.xiaEscapeHtml(xiaItem.cover || './images/photos/hs/hs-01.jpg') + '" alt="' +
           xiaUI.xiaEscapeHtml(xiaItem.name) + '" loading="lazy"></span>' +
         '<span class="xia-hs-row-body">' +
           '<span class="xia-hs-row-name">' + xiaUI.xiaEscapeHtml(xiaItem.name) + '</span>' +
@@ -197,7 +197,7 @@
       '<a class="xia-spot-row" href="./island.html?islandId=' +
         encodeURIComponent(xiaSpot.islandId) + '">' +
         '<span class="xia-spot-cover"><img src="' +
-          xiaUI.xiaEscapeHtml(xiaSpot.cover || './images/island/island-huaniao.svg') + '" alt="' +
+          xiaUI.xiaEscapeHtml(xiaSpot.cover || './images/photos/island/island-huaniao.jpg') + '" alt="' +
           xiaUI.xiaEscapeHtml(xiaSpot.name) + '" loading="lazy"></span>' +
         '<span class="xia-spot-body">' +
           '<span class="xia-spot-name">' + xiaUI.xiaEscapeHtml(xiaSpot.name) + '</span>' +

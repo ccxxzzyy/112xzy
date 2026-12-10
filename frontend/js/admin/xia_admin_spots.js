@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：夏志远 | 学号：24001010112 |
  * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 文件：frontend/js/admin/xia_admin_spots.js
@@ -134,7 +134,7 @@
     xiaEls.form.elements.closeTime.value = '17:30';
     xiaEls.form.elements.durationMin.value = '90';
     xiaEls.form.elements.ticketPrice.value = '0';
-    xiaEls.form.elements.cover.value = '/images/island/spot-01.svg';
+    xiaEls.form.elements.cover.value = '/images/photos/spot/spot-01.jpg';
     xiaEls.form.elements.status.value = 'online';
     if (xiaIslands.length > 0) {
       xiaEls.form.elements.islandId.value = String(xiaIslands[0].id);
@@ -213,7 +213,7 @@
         ticketPrice: xiaTicket,
         latitude: xiaLat,
         longitude: xiaLng,
-        cover: xiaData.cover || '/images/island/spot-01.svg',
+        cover: xiaData.cover || '/images/photos/spot/spot-01.jpg',
         status: xiaData.status === 'offline' ? 'offline' : 'online',
         description: xiaData.description
       }

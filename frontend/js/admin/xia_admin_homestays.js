@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：夏志远 | 学号：24001010112 |
  * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 文件：frontend/js/admin/xia_admin_homestays.js
@@ -47,7 +47,7 @@
     if (/^\/images\/[A-Za-z0-9_./-]+$/.test(xiaP)) {
       return xiaP;
     }
-    return '/images/hs/hs-01.svg';
+    return '/images/photos/hs/hs-01.jpg';
   }
 
   /** 渲染表格 */
@@ -118,7 +118,7 @@
     xiaEls.modalTitle.textContent = '新增民宿';
     xiaAdmin.xiaAdminResetForm(xiaEls.form);
     xiaAdmin.xiaAdminShowFormError(xiaEls.formError, '');
-    xiaEls.form.elements.cover.value = '/images/hs/hs-01.svg';
+    xiaEls.form.elements.cover.value = '/images/photos/hs/hs-01.jpg';
     xiaEls.form.elements.maxGuests.value = '2';
     xiaEls.form.elements.bedrooms.value = '1';
     xiaEls.form.elements.beds.value = '1';
@@ -195,7 +195,7 @@
         beds: xiaBeds,
         tags: xiaTags,
         address: xiaData.address,
-        cover: xiaData.cover || '/images/hs/hs-01.svg',
+        cover: xiaData.cover || '/images/photos/hs/hs-01.jpg',
         status: xiaData.status === 'offline' ? 'offline' : 'online',
         description: xiaData.description
       }

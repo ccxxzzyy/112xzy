@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：夏志远 | 学号：24001010112 |
  * 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 文件：frontend/js/pages/xia_island.js
@@ -146,7 +146,7 @@
       return '<button class="xia-island-chip' + (xiaActive ? ' xia-island-chip--active' : '') + '" ' +
         'type="button" role="tab" aria-selected="' + (xiaActive ? 'true' : 'false') + '" ' +
         'data-xia-island-id="' + xiaIsland.id + '">' +
-        '<img src="' + xiaUI.xiaEscapeHtml(xiaIsland.cover || './images/hs/hs-01.svg') + '" ' +
+        '<img src="' + xiaUI.xiaEscapeHtml(xiaIsland.cover || './images/photos/hs/hs-01.jpg') + '" ' +
           'alt="' + xiaUI.xiaEscapeHtml(xiaIsland.name) + '" loading="lazy">' +
         '<span>' + xiaUI.xiaEscapeHtml(xiaIsland.name) + '</span>' +
         '</button>';
@@ -158,7 +158,7 @@
       return;
     }
     if (xiaEl.cover) {
-      xiaEl.cover.src = xiaCurrentIsland.cover || './images/hs/hs-01.svg';
+      xiaEl.cover.src = xiaCurrentIsland.cover || './images/photos/hs/hs-01.jpg';
       xiaEl.cover.alt = xiaCurrentIsland.name + ' 封面';
     }
     if (xiaEl.name) {
@@ -232,7 +232,7 @@
     xiaEl.homestays.innerHTML = xiaList.map(function (xiaItem) {
       return '<a class="xia-hs-card" href="./detail.html?id=' + xiaItem.id + '">' +
         '<div class="xia-hs-cover">' +
-          '<img src="' + xiaUI.xiaEscapeHtml(xiaItem.cover || './images/hs/hs-01.svg') + '" ' +
+          '<img src="' + xiaUI.xiaEscapeHtml(xiaItem.cover || './images/photos/hs/hs-01.jpg') + '" ' +
             'alt="' + xiaUI.xiaEscapeHtml(xiaItem.name) + '" loading="lazy">' +
         '</div>' +
         '<div class="xia-hs-body">' +

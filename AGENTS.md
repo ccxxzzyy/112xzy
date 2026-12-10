@@ -70,7 +70,8 @@
 - CSS 变量一律以 `--xia-` 开头（如 `--xia-color-primary`、`--xia-radius-md`、`--xia-tabbar-h`），统一在 `xiazhiyuan.css` 的 `:root` 中声明
 - 后台页面只引入 `xiazhiyuan-admin.css`，该文件不依赖前台样式，可重复定义按钮、表单、弹窗等基础组件
 - 图标使用方式：`<i class="xia-icon xia-icon-home"></i>`，图标文件位于 `frontend/images/ui/icons/xia-icon-<name>.svg`（24×24 viewBox、`fill="currentColor"`），通过 CSS `mask` 着色，共提供 ≥20 个
-- 图片一律为本地 SVG 矢量插画，禁止使用网络图片、Base64 大图或带文字的图片
+- 内容图片使用本地真实照片，存放于 `frontend/images/photos/`（`banner/`、`island/`、`hs/`、`spot/` 四个子目录，文件名全英文小写，jpg 格式）；装饰性图形、空态插图、图标仍使用本地 SVG
+- 禁止运行时引用网络图片、Base64 大图或带文字的图片；照片必须下载到本地后再引用
 
 ## 公共脚本与接口约定（2026-12-07 补充）
 

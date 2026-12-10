@@ -38,3 +38,6 @@ Thumbs.db
 项目说明.txt
 高级网页设计I *.docx
 高级网页设计I *.doc
+
+# 照片原始素材（已重命名整理进 frontend/images/photos，不重复提交）
+/island-photos/

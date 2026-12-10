@@ -166,3 +166,16 @@
 ```
 
 - 产出：README.md、xiazhiyuan_prompt.md、backend/xia_interface.md、backend/xia_database.md、.gitignore；Git 提交记录与远程仓库配置；清理遗留文件
+
+---
+
+## 2026-12-10 16:05 | 大模型：DeepSeek-V4.1-Flash
+
+**提示词**：图片在island-photos里，帮我放在正确的地方
+
+**处理要点**：
+- 将 island-photos 中 39 张真实照片按用途归档到 frontend/images/photos/（banner 3 / island 6 / hs 12 / spot 18），全部重命名为英文小写
+- 修改 backend/seed/xia_seed.js：海岛封面按 slug、民宿封面与图集按 hs-01~12 循环、游玩点封面按 category 映射到 18 张照片
+- 重跑种子脚本刷新 7 张表数据与 backend/xia_database.md
+- 替换 index.html 轮播、booking.html / island.html / admin 页占位图等硬编码路径，删除已弃用的 29 个 SVG 插画
+- 更新 AGENTS.md 图片规则（内容图用本地真实照片）、README 图片来源说明、.gitignore 忽略原始素材目录
