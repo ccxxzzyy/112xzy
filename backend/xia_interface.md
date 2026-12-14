@@ -1231,3 +1231,51 @@
 | GET | `/api/admin/stat/trend` | 近 7 天趋势、海岛占比与价格区间分布（3 个图表） |
 
 - 修改时间：2026-12-07
+
+---
+
+### 观景时刻（2026-12-14 新增，前台公开）
+
+- 接口路径：`/api/sunlight`
+- HTTP 方法：`GET`
+- 请求参数（query）：
+
+  | 参数 | 类型 | 必填 | 说明 |
+  | --- | --- | --- | --- |
+  | islandId | number | 是 | 海岛 id，取该岛在线民宿经纬度均值作为计算坐标 |
+  | date | string | 否 | `YYYY-MM-DD`，缺省取东八区今天 |
+
+  示例：`GET /api/sunlight?islandId=1&date=2026-12-14`
+
+- 响应格式：统一 `{ code, msg, data }`，`data` 内含日出日落、黄金时刻、蓝调时刻与倒计时
+
+```json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "island": { "id": 1, "slug": "huaniao", "name": "花鸟岛", "latitude": 30.859, "longitude": 122.6703, "homestayCount": 7 },
+    "date": "2026-12-14",
+    "timezone": "Asia/Shanghai",
+    "xiaAvailable": true,
+    "xiaState": "day",
+    "xiaProgress": 0.883,
+    "xiaSunrise": "06:38",
+    "xiaSunset": "16:49",
+    "xiaSolarNoon": "11:43",
+    "xiaSunriseIso": "2026-12-13T22:38:49.185Z",
+    "xiaSunsetIso": "2026-12-14T08:49:03.809Z",
+    "xiaDayLength": "10 小时 10 分",
+    "xiaNoonAltitude": 36,
+    "xiaGoldenMorning": { "xiaStart": "06:38", "xiaEnd": "07:15" },
+    "xiaGoldenEvening": { "xiaStart": "16:12", "xiaEnd": "16:49" },
+    "xiaBlueMorning": { "xiaStart": "06:12", "xiaEnd": "06:38" },
+    "xiaBlueEvening": { "xiaStart": "16:49", "xiaEnd": "17:15" },
+    "xiaCountdown": { "xiaTarget": "sunset", "xiaMinutes": 71, "xiaText": "1 小时 11 分", "xiaAt": "16:49" }
+  }
+}
+```
+
+- 失败示例：`{ "code": 400, "msg": "缺少 islandId 参数", "data": null }`
+- 实现说明：`backend/utils/xiaSun.js` 用 NOAA 太阳位置公式纯函数计算（均时差、赤纬、时角），无第三方依赖；前端 `frontend/js/pages/xia_sunlight.js` 绘制 SVG 太阳弧并每分钟刷新倒计时
+- 修改时间：2026-12-14

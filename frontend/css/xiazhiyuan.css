@@ -6195,3 +6195,180 @@ hr {
     gap: 8px;
   }
 }
+
+/* ==========================================================================
+   41. 观景时刻（太阳轨迹 / 黄金时刻 / 倒计时）
+   ========================================================================== */
+
+.xia-sun {
+  padding: 14px 14px 12px;
+}
+
+.xia-sun-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.xia-sun-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--xia-color-text, #0f172a);
+}
+
+.xia-sun-title .xia-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--xia-color-accent, #f59e0b);
+}
+
+.xia-sun-sub {
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--xia-color-text-weak, #64748b);
+}
+
+.xia-sun-date {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(14, 116, 144, 0.08);
+  color: var(--xia-color-primary, #0e7490);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.xia-sun-chips,
+.xia-sun-days {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.xia-sun-chips::-webkit-scrollbar,
+.xia-sun-days::-webkit-scrollbar {
+  display: none;
+}
+
+.xia-sun-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--xia-color-border, #e2e8f0);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--xia-color-text-weak, #475569);
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.xia-sun-chip:active {
+  transform: scale(0.96);
+}
+
+.xia-sun-chip--active {
+  border-color: transparent;
+  background: linear-gradient(135deg, #0e7490, #0d9488);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(13, 148, 136, 0.24);
+}
+
+.xia-sun-chip-date {
+  font-size: 10px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.xia-sun-arc {
+  margin: 6px 0 0;
+}
+
+.xia-sun-arc svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.xia-sun-arc-label {
+  font-size: 9px;
+  fill: #94a3b8;
+  font-family: inherit;
+}
+
+.xia-sun-glow {
+  fill: rgba(251, 191, 36, 0.28);
+  animation: xiaSunPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes xiaSunPulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.18); }
+}
+
+.xia-sun-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.xia-sun-stat {
+  padding: 7px 2px;
+  border-radius: 10px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.xia-sun-stat-label {
+  font-size: 10px;
+  color: var(--xia-color-text-weak, #64748b);
+}
+
+.xia-sun-stat-value {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--xia-color-text, #0f172a);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.xia-sun-stat-value small {
+  margin-left: 1px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--xia-color-text-weak, #64748b);
+}
+
+.xia-sun-tip {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(13, 148, 136, 0.08);
+  color: #0f766e;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.xia-sun-tip b {
+  color: var(--xia-color-primary, #0e7490);
+  font-weight: 600;
+}
+
+@media (max-width: 340px) {
+  .xia-sun-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -41,6 +41,22 @@
         </div>
       </section>
 
+      <!-- 观景时刻 -->
+      <section class="xia-card xia-sun" id="xiaSunCard" aria-label="观景时刻">
+        <header class="xia-sun-head">
+          <div>
+            <h2 class="xia-sun-title"><i class="xia-icon xia-icon-sunrise" aria-hidden="true"></i>观景时刻</h2>
+            <p class="xia-sun-sub">按经纬度推算日出日落与黄金时刻</p>
+          </div>
+          <span class="xia-sun-date" id="xiaSunDate">--</span>
+        </header>
+        <div class="xia-sun-chips" id="xiaSunIslands" aria-label="选择海岛"></div>
+        <div class="xia-sun-days" id="xiaSunDays" aria-label="选择日期"></div>
+        <div class="xia-sun-arc" id="xiaSunArc"></div>
+        <div class="xia-sun-stats" id="xiaSunStats"></div>
+        <p class="xia-sun-tip" id="xiaSunTip">正在推算观景时刻…</p>
+      </section>
+
       <!-- 需求输入 -->
       <section class="xia-card xia-ai-input-card">
         <div class="xia-ai-field-head">
@@ -208,6 +224,7 @@
   <script src="./js/common/auth.js" defer></script>
   <script src="./js/common/ui.js" defer></script>
   <script src="./js/algo/island-route.js" defer></script>
+  <script src="./js/pages/xia_sunlight.js" defer></script>
   <script src="./js/pages/xia_ai_trip.js" defer></script>
 </body>
 </html>

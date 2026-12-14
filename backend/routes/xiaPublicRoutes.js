@@ -16,6 +16,7 @@ const {
 } = require('../controllers/xiaHomestayController');
 const { xiaListSpots } = require('../controllers/xiaSpotController');
 const { xiaSearch } = require('../controllers/xiaSearchController');
+const { xiaGetSunlight } = require('../controllers/xiaSunController');
 const {
   xiaCreateBooking,
   xiaListBookings,
@@ -36,6 +37,9 @@ xiaRouter.get('/homestays/:id/reviews', xiaListHomestayReviews);
 // 游玩点与搜索
 xiaRouter.get('/spots', xiaListSpots);
 xiaRouter.get('/search', xiaSearch);
+
+// 观景时刻（日出日落与黄金时段）
+xiaRouter.get('/sunlight', xiaGetSunlight);
 
 // 订单（需登录）
 xiaRouter.post('/bookings', xiaAuthMiddleware, xiaCreateBooking);
