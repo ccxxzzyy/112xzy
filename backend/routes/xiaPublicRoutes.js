@@ -17,6 +17,7 @@ const {
 const { xiaListSpots } = require('../controllers/xiaSpotController');
 const { xiaSearch } = require('../controllers/xiaSearchController');
 const { xiaGetSunlight } = require('../controllers/xiaSunController');
+const { xiaGetPriceMap } = require('../controllers/xiaPriceMapController');
 const {
   xiaCreateBooking,
   xiaListBookings,
@@ -40,6 +41,9 @@ xiaRouter.get('/search', xiaSearch);
 
 // 观景时刻（日出日落与黄金时段）
 xiaRouter.get('/sunlight', xiaGetSunlight);
+
+// 同岛价格定位图（性价比象限）
+xiaRouter.get('/price-map', xiaGetPriceMap);
 
 // 订单（需登录）
 xiaRouter.post('/bookings', xiaAuthMiddleware, xiaCreateBooking);

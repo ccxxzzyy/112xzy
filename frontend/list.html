@@ -54,6 +54,22 @@
         <span id="xiaListPageHint"></span>
       </div>
 
+      <!-- 同岛价格定位 -->
+      <section class="xia-card xia-pm" id="xiaPriceMap" aria-label="同岛价格定位">
+        <header class="xia-pm-head">
+          <div>
+            <h2 class="xia-pm-title"><i class="xia-icon xia-icon-dashboard" aria-hidden="true"></i>同岛价格定位</h2>
+            <p class="xia-pm-sub">横轴人均每晚 · 纵轴口碑评分，越靠左上越划算</p>
+          </div>
+          <button class="xia-pm-toggle" id="xiaPmToggle" type="button" aria-expanded="true">收起</button>
+        </header>
+        <div class="xia-pm-body" id="xiaPmBody">
+          <div class="xia-pm-stats" id="xiaPmStats"></div>
+          <div class="xia-pm-chart" id="xiaPmChart"></div>
+          <div class="xia-pm-info" id="xiaPmInfo">点一个圆点，看看它在同岛的位置</div>
+        </div>
+      </section>
+
       <!-- 列表 -->
       <div class="xia-grid-2" id="xiaListGrid"></div>
       <div class="xia-list-empty" id="xiaListEmpty" hidden></div>
@@ -140,6 +156,7 @@
   <script src="./js/common/auth.js" defer></script>
   <script src="./js/common/ui.js" defer></script>
   <script src="./js/common/sort.js" defer></script>
+  <script src="./js/pages/xia_price_map.js" defer></script>
   <script src="./js/pages/xia_list.js" defer></script>
 </body>
 </html>

@@ -6372,3 +6372,183 @@ hr {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ==========================================================================
+   42. 同岛价格定位图（人均价格 × 口碑散点）
+   ========================================================================== */
+
+.xia-pm {
+  padding: 12px 14px 10px;
+  margin-top: 10px;
+}
+
+.xia-pm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.xia-pm-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--xia-color-text, #0f172a);
+}
+
+.xia-pm-title .xia-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--xia-color-primary, #0e7490);
+}
+
+.xia-pm-sub {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: var(--xia-color-text-weak, #64748b);
+}
+
+.xia-pm-toggle {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid var(--xia-color-border, #e2e8f0);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--xia-color-text-weak, #64748b);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.xia-pm-body[hidden] {
+  display: none;
+}
+
+.xia-pm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.xia-pm-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 4px;
+  border-radius: 9px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.xia-pm-stat-label {
+  font-size: 10px;
+  color: var(--xia-color-text-weak, #64748b);
+}
+
+.xia-pm-stat-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--xia-color-text, #0f172a);
+  font-variant-numeric: tabular-nums;
+}
+
+.xia-pm-chart {
+  margin-top: 6px;
+}
+
+.xia-pm-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.xia-pm-axis {
+  font-size: 9px;
+  fill: #94a3b8;
+  font-family: inherit;
+}
+
+.xia-pm-axis-weak {
+  font-size: 8.5px;
+  fill: #cbd5e1;
+  font-family: inherit;
+}
+
+.xia-pm-quadrant {
+  font-size: 9px;
+  fill: #0f766e;
+  opacity: 0.75;
+  font-family: inherit;
+}
+
+.xia-pm-dot {
+  cursor: pointer;
+  transition: r 0.16s ease, fill-opacity 0.16s ease;
+}
+
+.xia-pm-dot:hover {
+  fill-opacity: 1;
+}
+
+.xia-pm-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.xia-pm-legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--xia-color-primary, #0e7490);
+  opacity: 0.8;
+}
+
+.xia-pm-info {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(14, 116, 144, 0.06);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--xia-color-text-weak, #475569);
+}
+
+.xia-pm-info-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--xia-color-text, #0f172a);
+}
+
+.xia-pm-info-meta {
+  display: block;
+  margin-top: 2px;
+}
+
+.xia-pm-info-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--xia-color-primary, #0e7490);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.xia-pm-empty {
+  margin: 10px 0;
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+@media (max-width: 340px) {
+  .xia-pm-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1279,3 +1279,37 @@
 - 失败示例：`{ "code": 400, "msg": "缺少 islandId 参数", "data": null }`
 - 实现说明：`backend/utils/xiaSun.js` 用 NOAA 太阳位置公式纯函数计算（均时差、赤纬、时角），无第三方依赖；前端 `frontend/js/pages/xia_sunlight.js` 绘制 SVG 太阳弧并每分钟刷新倒计时
 - 修改时间：2026-12-14
+
+---
+
+### 同岛价格定位图（2026-12-14 新增，前台公开）
+
+- 接口路径：`/api/price-map`
+- HTTP 方法：`GET`
+- 请求参数（query）：
+
+  | 参数 | 类型 | 必填 | 说明 |
+  | --- | --- | --- | --- |
+  | islandId | number | 否 | 指定海岛则只对比该岛，缺省对比全部在线民宿 |
+
+  示例：`GET /api/price-map?islandId=1`
+
+- 响应格式：统一 `{ code, msg, data }`，`data.points` 为散点数组，`data.stats` 为分位统计
+
+```json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "island": { "id": 1, "name": "花鸟岛", "slug": "huaniao" },
+    "points": [
+      { "id": 2, "name": "花鸟·蓝白渔家小院", "islandName": "花鸟岛", "price": 528, "guests": 3, "pricePerPerson": 176, "rating": 4.8, "reviewCount": 68 }
+    ],
+    "stats": { "count": 7, "avgPerPerson": 178.5, "p25": 110, "p50": 134, "p75": 199, "avgRating": 4.56, "highRatingCount": 1 }
+  }
+}
+```
+
+- 计算口径：人均每晚 = `price / max_guests`，仅统计 `status='online'`、`review_count > 0`、未删除的民宿；分位数用线性插值
+- 失败示例：`{ "code": 404, "msg": "海岛不存在", "data": null }`
+- 修改时间：2026-12-14

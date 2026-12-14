@@ -224,3 +224,15 @@
 - 后端：`backend/utils/xiaSun.js` 纯函数实现 NOAA 太阳位置算法（均时差、赤纬、时角），无第三方依赖；`backend/controllers/xiaSunController.js` 取海岛在线民宿坐标均值；新增 `GET /api/sunlight`
 - 前端：`frontend/js/pages/xia_sunlight.js` 绘制 SVG 太阳轨迹（二次贝塞尔 + 辉光动画），海岛/日期切换写入 localStorage，每分钟刷新倒计时；`ai-trip.html` 增加卡片；`xiazhiyuan.css` 第 41 节新增样式
 - 验证：接口对花鸟岛 2026-12-14 返回日出 06:38 / 日落 16:49 / 黄金 16:12–16:49；375px 截图卡片高 418px，无横向溢出
+
+---
+
+## 2026-12-14 16:05 | 大模型：DeepSeek-V4.1-Flash
+
+**提示词**：在给我生成一个好的创新功能
+
+**实现**：民宿列表页新增「同岛价格定位图」（人均每晚 × 口碑散点，性价比象限）
+- 后端：`backend/controllers/xiaPriceMapController.js` 按海岛聚合在线民宿，计算人均每晚、P25/P50/P75 分位与高分数量；新增 `GET /api/price-map`
+- 前端：`frontend/js/pages/xia_price_map.js` 自绘 SVG 散点（划算区渐变、中位价虚线、象限标注），点击圆点显示与中位价的差值并跳详情，折叠状态写入 localStorage
+- 样式：`xiazhiyuan.css` 第 42 节
+- 验证：花鸟岛 7 家可比，人均中位 ¥134、均价 ¥179；全量 45 家；375px 无横向溢出，卡片高 359px
