@@ -2980,6 +2980,16 @@ hr {
   mask-image: url("../images/ui/icons/xia-icon-ai.svg");
 }
 
+.xia-icon-bell {
+  -webkit-mask-image: url("../images/ui/icons/xia-icon-bell.svg");
+  mask-image: url("../images/ui/icons/xia-icon-bell.svg");
+}
+
+.xia-icon-mic {
+  -webkit-mask-image: url("../images/ui/icons/xia-icon-mic.svg");
+  mask-image: url("../images/ui/icons/xia-icon-mic.svg");
+}
+
 .xia-icon-user {
   -webkit-mask-image: url("../images/ui/icons/xia-icon-user.svg");
   mask-image: url("../images/ui/icons/xia-icon-user.svg");
@@ -5681,4 +5691,507 @@ hr {
   margin-bottom: 10px;
   background-color: var(--xia-color-surface);
   border-radius: var(--xia-radius-md);
+}
+
+/* ==========================================================================
+   40. 首页改版：频道栏 + 搜索行 + 瀑布流（模仿参考界面）
+   姓名：夏志远 | 学号：24001010112 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+   ========================================================================== */
+.xia-app--home {
+  background-color: #f4f6f5;
+}
+
+.xia-page--home {
+  padding-bottom: calc(var(--xia-tabbar-h) + env(safe-area-inset-bottom) + 82px);
+}
+
+/* 顶部海浪区 */
+.xia-home-top {
+  position: relative;
+  margin: 0 calc(-1 * var(--xia-gutter));
+  padding: 8px var(--xia-gutter) 16px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(158deg, #0a4155 0%, #0e7490 58%, #1a9aac 100%);
+  border-radius: 0 0 22px 22px;
+}
+
+.xia-waves-canvas--home {
+  height: 96px;
+  opacity: 0.5;
+}
+
+/* 频道栏 */
+.xia-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+}
+
+.xia-topbar-ai {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: var(--xia-radius-pill);
+}
+
+.xia-topbar-ai-icon {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b7cf6, #5b8def);
+  border-radius: 50%;
+}
+
+.xia-topbar-tabs {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.xia-topbar-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.24s var(--xia-ease);
+}
+
+.xia-topbar-tab--active {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.xia-topbar-tab--active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 16px;
+  height: 3px;
+  margin-left: -8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffd9a8, #ffb37a);
+}
+
+.xia-topbar-caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-top: 2px;
+  border-top: 5px solid currentColor;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+}
+
+.xia-topbar-bell {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+}
+
+.xia-topbar-dot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  background-color: #ff5a4e;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+/* 搜索行 */
+.xia-homesearch {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.xia-searchbar--home {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 4px 0 12px;
+  background-color: #fff;
+  border: 1.5px solid #8fe3c7;
+  box-shadow: 0 4px 14px rgba(6, 40, 50, 0.18);
+}
+
+.xia-searchbar--home:focus-within {
+  border-color: #17b57f;
+  box-shadow: 0 0 0 4px rgba(23, 181, 127, 0.18);
+}
+
+.xia-searchbar--home .xia-icon {
+  font-size: 16px;
+  color: #12a06b;
+}
+
+.xia-searchbar--home .xia-search-input {
+  font-size: 12.5px;
+}
+
+.xia-search-btn--round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #fff;
+  background: linear-gradient(135deg, #19b57f, #0e9c8a);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(14, 156, 138, 0.36);
+}
+
+.xia-homesearch-quick {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.xia-quick-item {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 18px;
+  color: #0e7490;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(6, 40, 50, 0.16);
+  transition: transform 0.2s var(--xia-ease);
+}
+
+.xia-quick-item:active {
+  transform: scale(0.92);
+}
+
+/* 瀑布流 */
+.xia-feed {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+
+.xia-feed-col {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.xia-feed-skel {
+  height: 150px;
+  border-radius: 12px;
+}
+
+.xia-feed-skel--tall {
+  height: 226px;
+}
+
+.xia-feed-card {
+  display: block;
+  overflow: hidden;
+  background-color: var(--xia-color-surface);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(14, 90, 107, 0.08);
+  transition: transform 0.24s var(--xia-ease);
+}
+
+.xia-feed-card:active {
+  transform: scale(0.98);
+}
+
+.xia-feed-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #e8eef0;
+}
+
+.xia-feed-media--promo::after {
+  content: "";
+  position: absolute;
+  inset: 32% 0 0;
+  background: linear-gradient(180deg, rgba(6, 28, 36, 0), rgba(6, 28, 36, 0.55));
+  pointer-events: none;
+}
+
+.xia-feed-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.xia-feed-loc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 22px 9px 8px;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(6, 28, 36, 0), rgba(6, 28, 36, 0.62));
+}
+
+.xia-feed-body {
+  padding: 8px 9px 10px;
+}
+
+.xia-feed-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.36;
+  color: var(--xia-color-text);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.xia-feed-score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--xia-color-muted);
+}
+
+.xia-feed-score b {
+  font-family: var(--xia-font-num);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--xia-color-accent);
+}
+
+.xia-feed-score em {
+  font-style: normal;
+  color: var(--xia-color-text-sub);
+}
+
+.xia-feed-quote {
+  margin-top: 6px;
+  overflow: hidden;
+  font-size: 11px;
+  color: #12a06b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.xia-feed-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.xia-feed-price {
+  font-family: var(--xia-font-num);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff5a3c;
+}
+
+.xia-feed-price em {
+  margin-right: 1px;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.xia-feed-price small {
+  margin-left: 2px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--xia-color-muted);
+}
+
+.xia-feed-badge {
+  padding: 1px 4px;
+  font-size: 9.5px;
+  color: #ff5a3c;
+  background-color: #ffefe9;
+  border-radius: 3px;
+}
+
+.xia-feed-tag {
+  padding: 1px 4px;
+  font-size: 9.5px;
+  font-weight: 400;
+  color: #0f9d6b;
+  background-color: #e9f8f1;
+  border-radius: 3px;
+}
+
+.xia-feed-rank {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--xia-color-muted);
+}
+
+.xia-feed-promo {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 52px;
+  z-index: 2;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.xia-feed-promo b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.xia-feed-promo span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  opacity: 0.92;
+}
+
+/* 站点导航折叠块 */
+.xia-sitemap {
+  margin-top: 14px;
+  padding: 0 12px 12px;
+  overflow: hidden;
+  background-color: var(--xia-color-surface);
+  border-radius: var(--xia-radius-md);
+  box-shadow: var(--xia-shadow-sm);
+}
+
+.xia-sitemap-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--xia-color-text);
+  list-style: none;
+  cursor: pointer;
+}
+
+.xia-sitemap-summary::-webkit-details-marker {
+  display: none;
+}
+
+.xia-sitemap-arrow {
+  font-size: 14px;
+  color: var(--xia-color-muted);
+  transform: rotate(90deg);
+  transition: transform 0.28s var(--xia-ease);
+}
+
+.xia-sitemap[open] .xia-sitemap-arrow {
+  transform: rotate(-90deg);
+}
+
+/* 悬浮语音入口 */
+.xia-voicebar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--xia-tabbar-h) + env(safe-area-inset-bottom) + 12px);
+  z-index: var(--xia-z-sticky);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(calc(100% - 48px), 360px);
+  height: 48px;
+  padding: 0 16px 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--xia-color-text);
+  background-color: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(11, 116, 144, 0.14);
+  border-radius: var(--xia-radius-pill);
+  box-shadow: 0 10px 26px rgba(14, 90, 107, 0.2);
+  transform: translateX(-50%);
+  transition: transform 0.2s var(--xia-ease), box-shadow 0.2s var(--xia-ease);
+}
+
+.xia-voicebar:active,
+.xia-voicebar.is-holding {
+  box-shadow: 0 6px 16px rgba(14, 90, 107, 0.28);
+  transform: translateX(-50%) scale(0.97);
+}
+
+.xia-voicebar-mic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b7cf6, #5b8def);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(91, 141, 239, 0.35);
+}
+
+/* 首页 TabBar 强调色 */
+.xia-app--home .xia-tabbar-item--active,
+.xia-app--home .xia-tabbar-item--active .xia-icon {
+  color: #17b57f;
+}
+
+.xia-app--home .xia-tabbar-item--active::after {
+  background: linear-gradient(90deg, #17b57f, #8fe3c7);
+}
+
+@media (max-width: 340px) {
+  .xia-quick-item {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .xia-feed {
+    gap: 8px;
+  }
+
+  .xia-feed-col {
+    gap: 8px;
+  }
 }
