@@ -13,7 +13,7 @@
 
 - 项目类别：自选（海岛民宿预订平台）
 - 课程：高级网页设计 I（三级项目）
-- 定位：移动端 Web 站点（前台 12 页 + 后台 6 页）
+- 定位：移动端 Web 站点（前台 13 页 + 后台 7 页）
 
 ## 项目亮点
 
@@ -48,8 +48,8 @@
 │   ├── profile.html / about.html # 我的 / 关于
 │   ├── ai-trip.html              # AI 行程管家
 │   ├── database.html             # 数据库连接测试工具页
-│   ├── admin/                    # 运营后台 6 页
-│   │   ├── login.html  dashboard.html
+│   ├── admin/                    # 运营后台 7 页
+│   │   ├── login.html  register.html  dashboard.html
 │   │   └── homestays.html  orders.html  users.html  spots.html
 │   ├── css/
 │   │   ├── xiazhiyuan.css        # 前台主样式（设计系统 + 页面区块）
@@ -104,7 +104,7 @@
 
 ## 页面清单
 
-**前台（12 页）**
+**前台（13 页）**
 
 | 文件 | 功能 |
 | --- | --- |
@@ -120,12 +120,14 @@
 | `profile.html` | 我的：账号卡、概览、收藏、**管理端首页入口** |
 | `about.html` | 关于屿宿 |
 | `ai-trip.html` | AI 行程管家：自然语言需求、逐日行程、路线描绘、降级提示 |
+| `database.html` | 数据库连接测试工具页：连接状态与表数据自检 |
 
-**后台（6 页）**
+**后台（7 页）**
 
 | 文件 | 功能 |
 | --- | --- |
 | `admin/login.html` | 管理员登录（图形验证码 + 角色守卫） |
+| `admin/register.html` | 管理员注册（邀请码校验，注册即 admin 角色） |
 | `admin/dashboard.html` | 仪表盘：4 指标卡 + 3 个 ECharts 图表 |
 | `admin/homestays.html` | 民宿管理：搜索、分页、增删改 |
 | `admin/orders.html` | 订单管理：搜索、分页、增删改 |

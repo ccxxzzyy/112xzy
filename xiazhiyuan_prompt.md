@@ -245,3 +245,26 @@
 - 数据：`xia_island` 新增东山岛、南澳岛（`slug=dongshan/nanao`），配套 8 家民宿（4+4），使海岛表达标 8 条；封面由 spot-05/spot-09 复制为 island-dongshan.jpg / island-nanao.jpg
 - 后台注册：新增 `POST /api/admin/register`（邀请码存 `backend/.env` 的 `ADMIN_INVITE_CODE`），`frontend/admin/register.html` + `frontend/js/admin/xia_admin_register.js`，后台登录页加入口
 - 验证：错误邀请码 400、正确邀请码 200 建号成功、无 token 访问 `/api/admin/orders` 仍 401、`/api/islands` 返回 8 条
+
+## 2026-12-17 LLM 额度恢复与报告更新
+
+**提示词**：我已经充值 / 我使用方案 A
+
+**实现与验证**：
+- 硅基流动账户充值后，`POST /api/ai/trip` 恢复在线调用，日志 `LLM 调用成功 model=deepseek-ai/DeepSeek-V4-Flash`，返回 `source=llm+algo`
+- 清理 `xia_ai_cache` 中旧离线缓存，避免命中历史降级结果
+- 重截 AI 行程在线结果（含观景时刻卡、逐日行程），替换报告 2.1.6 第一张图（4.2cm 等比）
+- 删除报告 2.1.6 的 402 红字说明整段；补 2.2 标题段前分页，目录树截图与标题同页
+- 复核：报告 17 页、27 张图，第 8 页六图无红字，第 9 页 2.2 + 2.2.1 + 目录树完整
+
+## 2026-12-17 清理无关文件与数量口径核对
+
+**提示词**：好的，先处理无关文件和 README 页数
+
+**实现与验证**：
+- 删除根目录无关文件 `debug.log`、`package-lock.json`（依赖以 `backend/package.json` 为准）
+- README 页面数量统一为「前台 13 页 + 后台 7 页」，目录树与页面清单补齐 `database.html`、`admin/register.html`
+- 报告同步口径：需求表「前台页面数量 13 个」、接口 36→39、提示词 14→20 条、总结段 13 页 / 7 页、数据量改为 (12/8/56/60/120/200/8)
+- `xia_ai_cache` 清理 1 条乱码记录并补齐至 8 条真实偏好缓存，满足每表 ≥8 条测试数据
+- 核对：路由脚本统计接口 39 个；提示词记录 20 条；数据库 7 表实测 user 12 / island 8 / homestay 56 / spot 60 / booking 122（含后台联调新建 2 条，种子 120）/ review 200 / ai_cache 8
+- 报告回写后导出 PDF 目检：17 页，第 1 页需求表、第 16/17 页总结段落排版与字号正常
