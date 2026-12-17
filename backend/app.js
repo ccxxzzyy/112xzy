@@ -28,6 +28,11 @@ xiaApp.use(cors());
 xiaApp.use(express.json({ limit: '2mb' }));
 xiaApp.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
+// 浏览器默认会请求站点图标：直接返回 204，避免无意义的 404 日志
+xiaApp.get('/favicon.ico', function (xiaReq, xiaRes) {
+  xiaRes.status(204).end();
+});
+
 // 托管前端静态资源
 xiaApp.use(express.static(path.join(__dirname, '..', 'frontend')));
 

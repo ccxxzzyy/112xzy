@@ -19,9 +19,15 @@ if errorlevel 1 (
 
 netstat -ano | findstr /R /C:":9112 .*LISTENING" >nul 2>nul
 if not errorlevel 1 (
-    echo [INFO] Port 9112 is already in use. Opening the site directly...
+    echo [INFO] Port 9112 is already in use - the service is probably running.
+    echo [INFO] Opening the site directly...
     start "" "http://localhost:9112/index.html"
-    ping -n 3 127.0.0.1 >nul
+    echo.
+    echo [INFO] Homepage: http://localhost:9112/index.html
+    echo [INFO] If the page does not open, check which program owns port 9112:
+    echo        netstat -ano ^| findstr :9112
+    echo.
+    pause
     exit /b 0
 )
 
