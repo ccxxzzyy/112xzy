@@ -1,9 +1,9 @@
 /**
  * 姓名：夏志远 | 学号：24001010112 |
- * 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+ * 时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
  *
- * 观景时刻：按海岛坐标与日期请求 /api/sunlight，用 SVG 绘制太阳轨迹，
- * 展示日出、日落、黄金时刻与倒计时，选择结果写入 localStorage。
+ * 观景时刻：按海岛坐标与日期请求 /api/sunlight，用带天空氛围的 SVG 绘制太阳轨迹，
+ * 展示日出、日落、黄金时刻、蓝调时段与倒计时，选择结果写入 localStorage。
  */
 (function () {
   'use strict';
@@ -24,10 +24,13 @@
 
   var xiaSunBox = {
     xiaDate: document.getElementById('xiaSunDate'),
+    xiaSub: document.getElementById('xiaSunSub'),
     xiaIslands: document.getElementById('xiaSunIslands'),
     xiaDays: document.getElementById('xiaSunDays'),
     xiaArc: document.getElementById('xiaSunArc'),
+    xiaCount: document.getElementById('xiaSunCount'),
     xiaStats: document.getElementById('xiaSunStats'),
+    xiaLights: document.getElementById('xiaSunLights'),
     xiaTip: document.getElementById('xiaSunTip')
   };
 
@@ -74,9 +77,9 @@
 
   /** 二次贝塞尔取点，用于把太阳放到弧线上 */
   function xiaSunArcPoint(xiaT) {
-    var xiaP0 = { x: 12, y: 112 };
-    var xiaP1 = { x: 160, y: -34 };
-    var xiaP2 = { x: 308, y: 112 };
+    var xiaP0 = { x: 14, y: 116 };
+    var xiaP1 = { x: 160, y: -30 };
+    var xiaP2 = { x: 306, y: 116 };
     var xiaMt = 1 - xiaT;
     return {
       x: xiaMt * xiaMt * xiaP0.x + 2 * xiaMt * xiaT * xiaP1.x + xiaT * xiaT * xiaP2.x,
@@ -84,73 +87,178 @@
     };
   }
 
+  /** 根据时段选择天空配色：day / dusk / night */
+  function xiaSunTheme(xiaPlan) {
+    var xiaState = xiaPlan.xiaAvailable ? xiaPlan.xiaState : 'day';
+    if (xiaState === 'before-sunrise') {
+      return { xiaMode: 'night', xiaColors: ['#64748b', '#818cf8', '#a78bfa'], xiaDot: '#c7d2fe', xiaDotR: 4 };
+    }
+    if (xiaState === 'after-sunset') {
+      return { xiaMode: 'dusk', xiaColors: ['#fcd34d', '#fb7185', '#c084fc'], xiaDot: '#fda4af', xiaDotR: 5 };
+    }
+    return { xiaMode: 'day', xiaColors: ['#fbbf24', '#f59e0b', '#fb7185'], xiaDot: '#f59e0b', xiaDotR: 5.6 };
+  }
+
+  /** 夜间星点，位置固定以保证每次渲染一致 */
+  function xiaSunStars() {
+    var xiaPos = [[36, 34], [72, 20], [104, 46], [142, 26], [186, 38], [214, 18], [252, 44], [282, 28], [60, 62], [160, 58], [240, 64], [300, 52]];
+    return xiaPos.map(function (xiaPoint, xiaIndex) {
+      return '<circle class="xia-sun-star' + (xiaIndex % 3 === 0 ? ' xia-sun-star--dim' : '') +
+        '" cx="' + xiaPoint[0] + '" cy="' + xiaPoint[1] + '" r="' + (xiaIndex % 4 === 0 ? 1.4 : 1) + '"></circle>';
+    }).join('');
+  }
+
   /** 渲染太阳轨迹 SVG */
   function xiaSunRenderArc(xiaPlan) {
+    var xiaTheme = xiaSunTheme(xiaPlan);
     var xiaT = xiaPlan.xiaAvailable ? xiaPlan.xiaProgress : 0;
     var xiaDot = xiaSunArcPoint(xiaT);
     var xiaNoon = xiaSunArcPoint(0.5);
-    var xiaGlow = xiaPlan.xiaState === 'day'
-      ? '<circle class="xia-sun-glow" cx="' + xiaDot.x.toFixed(1) + '" cy="' + xiaDot.y.toFixed(1) + '" r="14"></circle>'
-      : '';
-    var xiaDotColor = xiaPlan.xiaState === 'day' ? '#f59e0b' : '#94a3b8';
+    var xiaDay = xiaTheme.xiaMode === 'day';
+    var xiaGlow = '';
+    var xiaMoon = '';
+    var xiaNowTag = '';
 
+    if (xiaDay && xiaPlan.xiaAvailable) {
+      xiaGlow = '<circle class="xia-sun-glow" cx="' + xiaDot.x.toFixed(1) + '" cy="' + xiaDot.y.toFixed(1) + '" r="14"></circle>';
+      if (xiaT > 0.06 && xiaT < 0.94) {
+        xiaNowTag =
+          '<g transform="translate(' + xiaDot.x.toFixed(1) + ',' + (xiaDot.y - 26).toFixed(1) + ')">' +
+            '<rect x="-17" y="-9" width="34" height="17" rx="8.5" fill="rgba(255,255,255,0.92)"></rect>' +
+            '<text x="0" y="3.2" text-anchor="middle" class="xia-sun-now-text">现在</text>' +
+          '</g>';
+      }
+    }
+
+    if (xiaTheme.xiaMode === 'night') {
+      xiaMoon =
+        '<circle cx="258" cy="44" r="10" fill="rgba(226,232,240,0.18)"></circle>' +
+        '<circle cx="258" cy="44" r="5" fill="#e2e8f0"></circle>' +
+        '<circle cx="260.5" cy="42.5" r="4.2" fill="rgba(148,163,184,0.35)"></circle>';
+    }
+
+    xiaSunBox.xiaArc.className = 'xia-sun-arc xia-sun-arc--' + xiaTheme.xiaMode;
     xiaSunBox.xiaArc.innerHTML =
-      '<svg viewBox="0 0 320 132" role="img" aria-label="太阳轨迹">' +
+      '<svg viewBox="0 0 320 152" role="img" aria-label="太阳轨迹">' +
         '<defs>' +
           '<linearGradient id="xiaSunLine" x1="0" y1="0" x2="1" y2="0">' +
-            '<stop offset="0%" stop-color="#fbbf24"></stop>' +
-            '<stop offset="50%" stop-color="#f59e0b"></stop>' +
-            '<stop offset="100%" stop-color="#fb7185"></stop>' +
+            '<stop offset="0%" stop-color="' + xiaTheme.xiaColors[0] + '"></stop>' +
+            '<stop offset="50%" stop-color="' + xiaTheme.xiaColors[1] + '"></stop>' +
+            '<stop offset="100%" stop-color="' + xiaTheme.xiaColors[2] + '"></stop>' +
           '</linearGradient>' +
           '<linearGradient id="xiaSunFill" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="rgba(251,191,36,0.22)"></stop>' +
+            '<stop offset="0%" stop-color="rgba(251,191,36,0.26)"></stop>' +
             '<stop offset="100%" stop-color="rgba(251,191,36,0)"></stop>' +
           '</linearGradient>' +
+          '<radialGradient id="xiaSunCore" cx="35%" cy="30%" r="75%">' +
+            '<stop offset="0%" stop-color="#fffbeb"></stop>' +
+            '<stop offset="60%" stop-color="' + xiaTheme.xiaDot + '"></stop>' +
+            '<stop offset="100%" stop-color="' + xiaTheme.xiaDot + '"></stop>' +
+          '</radialGradient>' +
         '</defs>' +
-        '<path d="M12 112 Q160 -34 308 112 L308 112 L12 112 Z" fill="url(#xiaSunFill)"></path>' +
-        '<path d="M12 112 Q160 -34 308 112" fill="none" stroke="url(#xiaSunLine)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="240" stroke-dashoffset="' + (240 - 240 * Math.max(0.12, xiaT)).toFixed(1) + '"></path>' +
-        '<line x1="6" y1="112" x2="314" y2="112" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4"></line>' +
-        '<circle cx="' + xiaNoon.x.toFixed(1) + '" cy="' + xiaNoon.y.toFixed(1) + '" r="2.5" fill="#fcd34d"></circle>' +
-        '<circle cx="12" cy="112" r="3" fill="#fbbf24"></circle>' +
-        '<circle cx="308" cy="112" r="3" fill="#fb7185"></circle>' +
+        (xiaTheme.xiaMode === 'night' ? xiaSunStars() : '') +
+        xiaMoon +
+        '<path d="M14 116 Q160 -30 306 116 L306 116 L14 116 Z" fill="url(#xiaSunFill)"></path>' +
+        '<path class="xia-sun-arc-track" d="M14 116 Q160 -30 306 116" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"></path>' +
+        '<path class="xia-sun-arc-progress" d="M14 116 Q160 -30 306 116" fill="none" stroke="url(#xiaSunLine)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="' + (100 - 100 * Math.max(0.04, xiaT)).toFixed(1) + '"></path>' +
+        '<line class="xia-sun-horizon" x1="6" y1="116" x2="314" y2="116" stroke-width="1" stroke-dasharray="3 4"></line>' +
+        '<circle cx="' + xiaNoon.x.toFixed(1) + '" cy="' + xiaNoon.y.toFixed(1) + '" r="2.4" fill="#fcd34d" opacity="0.9"></circle>' +
+        '<circle cx="14" cy="116" r="3" fill="#fbbf24"></circle>' +
+        '<circle cx="306" cy="116" r="3" fill="#fb7185"></circle>' +
         xiaGlow +
-        '<circle cx="' + xiaDot.x.toFixed(1) + '" cy="' + xiaDot.y.toFixed(1) + '" r="6" fill="' + xiaDotColor + '" stroke="#fff" stroke-width="2"></circle>' +
-        '<text x="12" y="126" text-anchor="start" class="xia-sun-arc-label">' + (xiaPlan.xiaSunrise || '--:--') + ' 日出</text>' +
-        '<text x="308" y="126" text-anchor="end" class="xia-sun-arc-label">' + (xiaPlan.xiaSunset || '--:--') + ' 日落</text>' +
+        '<circle cx="' + xiaDot.x.toFixed(1) + '" cy="' + xiaDot.y.toFixed(1) + '" r="' + xiaTheme.xiaDotR + '" fill="url(#xiaSunCore)" stroke="rgba(255,255,255,0.95)" stroke-width="1.6"></circle>' +
+        xiaNowTag +
+        '<text x="12" y="142" text-anchor="start" class="xia-sun-arc-label">' + (xiaPlan.xiaSunrise || '--:--') + ' 日出</text>' +
+        '<text x="308" y="142" text-anchor="end" class="xia-sun-arc-label">' + (xiaPlan.xiaSunset || '--:--') + ' 日落</text>' +
       '</svg>';
   }
 
   /** 渲染四项数据 */
   function xiaSunRenderStats(xiaPlan) {
     var xiaCells = [
-      { xiaLabel: '日出', xiaValue: xiaPlan.xiaSunrise, xiaUnit: '' },
-      { xiaLabel: '日落', xiaValue: xiaPlan.xiaSunset, xiaUnit: '' },
-      { xiaLabel: '日照', xiaValue: xiaPlan.xiaDayLength, xiaUnit: '' },
-      { xiaLabel: '正午高度', xiaValue: String(xiaPlan.xiaNoonAltitude), xiaUnit: '°' }
+      { xiaLabel: '日出', xiaIcon: 'xia-icon-sunrise', xiaValue: xiaPlan.xiaSunrise, xiaUnit: '' },
+      { xiaLabel: '日落', xiaIcon: 'xia-icon-sunrise xia-sun-stat-icon--set', xiaValue: xiaPlan.xiaSunset, xiaUnit: '' },
+      { xiaLabel: '日照', xiaIcon: 'xia-icon-clock', xiaValue: xiaPlan.xiaDayLength, xiaUnit: '' },
+      { xiaLabel: '正午高度', xiaIcon: 'xia-icon-compass', xiaValue: String(xiaPlan.xiaNoonAltitude), xiaUnit: '°' }
     ];
     xiaSunBox.xiaStats.innerHTML = xiaCells.map(function (xiaCell) {
       return '<div class="xia-sun-stat">' +
-        '<div class="xia-sun-stat-label">' + xiaUI.xiaEscapeHtml(xiaCell.xiaLabel) + '</div>' +
+        '<div class="xia-sun-stat-label"><i class="xia-icon ' + xiaCell.xiaIcon + ' xia-sun-stat-icon" aria-hidden="true"></i>' +
+        xiaUI.xiaEscapeHtml(xiaCell.xiaLabel) + '</div>' +
         '<div class="xia-sun-stat-value">' + xiaUI.xiaEscapeHtml(xiaCell.xiaValue || '--') +
         (xiaCell.xiaUnit ? '<small>' + xiaCell.xiaUnit + '</small>' : '') + '</div>' +
       '</div>';
     }).join('');
   }
 
-  /** 倒计时与黄金时刻提示 */
-  function xiaSunRenderTip(xiaPlan) {
-    if (!xiaPlan.xiaAvailable) {
-      xiaSunBox.xiaTip.innerHTML = '<b>提示：</b>' + xiaUI.xiaEscapeHtml(xiaPlan.xiaReason || '暂无观景数据');
+  /** 倒计时条：距下一次日出 / 日落 */
+  function xiaSunRenderCount(xiaPlan) {
+    if (!xiaSunBox.xiaCount) {
       return;
     }
-    var xiaTargetText = xiaPlan.xiaCountdown.xiaTarget === 'sunset' ? '日落' : '日出';
-    var xiaHead = '距' + xiaTargetText + '还有 <b>' + xiaUI.xiaEscapeHtml(xiaPlan.xiaCountdown.xiaText) + '</b>';
-    var xiaGolden = '傍晚黄金时刻 ' + xiaPlan.xiaGoldenEvening.xiaStart + '–' + xiaPlan.xiaGoldenEvening.xiaEnd +
-      '，蓝调 ' + xiaPlan.xiaBlueEvening.xiaStart + '–' + xiaPlan.xiaBlueEvening.xiaEnd;
+    if (!xiaPlan.xiaAvailable) {
+      xiaSunBox.xiaCount.hidden = true;
+      return;
+    }
+    var xiaIsSunset = xiaPlan.xiaCountdown.xiaTarget === 'sunset';
+    var xiaTargetText = xiaIsSunset ? '日落' : '日出';
+    var xiaSideText = xiaIsSunset ? '西侧观景点' : '东侧观景点';
+    xiaSunBox.xiaCount.hidden = false;
+    xiaSunBox.xiaCount.innerHTML =
+      '<span class="xia-sun-count-icon' + (xiaIsSunset ? ' xia-sun-count-icon--set' : '') + '"><i class="xia-icon xia-icon-sunrise" aria-hidden="true"></i></span>' +
+      '<span class="xia-sun-count-main"><small>距' + xiaTargetText + '还有</small>' +
+        '<strong>' + xiaUI.xiaEscapeHtml(xiaPlan.xiaCountdown.xiaText) + '</strong></span>' +
+      '<span class="xia-sun-count-side">预计 ' + xiaUI.xiaEscapeHtml(xiaPlan.xiaCountdown.xiaAt || '--:--') +
+        '<br>' + xiaSideText + '</span>';
+  }
+
+  /** 单片黄金时刻卡片 */
+  function xiaSunLightCard(xiaName, xiaGold, xiaBlue, xiaEve) {
+    if (!xiaGold || !xiaBlue) {
+      return '';
+    }
+    return '<div class="xia-sun-light' + (xiaEve ? ' xia-sun-light--eve' : '') + '">' +
+      '<span class="xia-sun-light-name"><i class="xia-icon xia-icon-sunrise" aria-hidden="true"></i>' + xiaName + '</span>' +
+      '<strong>' + xiaGold.xiaStart + '–' + xiaGold.xiaEnd + '</strong>' +
+      '<small>蓝调 ' + xiaBlue.xiaStart + '–' + xiaBlue.xiaEnd + '</small>' +
+    '</div>';
+  }
+
+  /** 清晨 / 傍晚黄金时刻与蓝调时段 */
+  function xiaSunRenderLights(xiaPlan) {
+    if (!xiaSunBox.xiaLights) {
+      return;
+    }
+    if (!xiaPlan.xiaAvailable) {
+      xiaSunBox.xiaLights.innerHTML = '';
+      return;
+    }
+    xiaSunBox.xiaLights.innerHTML =
+      xiaSunLightCard('清晨黄金', xiaPlan.xiaGoldenMorning, xiaPlan.xiaBlueMorning, false) +
+      xiaSunLightCard('傍晚黄金', xiaPlan.xiaGoldenEvening, xiaPlan.xiaBlueEvening, true);
+  }
+
+  /** 副标题：海岛名称与经纬度 */
+  function xiaSunRenderSub(xiaPlan) {
+    if (!xiaSunBox.xiaSub || !xiaPlan.island) {
+      return;
+    }
+    xiaSunBox.xiaSub.textContent = xiaPlan.island.name + ' · 北纬 ' + Number(xiaPlan.island.latitude).toFixed(2) +
+      '° / 东经 ' + Number(xiaPlan.island.longitude).toFixed(2) + '°';
+  }
+
+  /** 底部建议或错误提示 */
+  function xiaSunRenderTip(xiaPlan) {
+    if (!xiaPlan.xiaAvailable) {
+      xiaSunBox.xiaTip.innerHTML = '<i class="xia-icon xia-icon-bell" aria-hidden="true"></i><span>' +
+        xiaUI.xiaEscapeHtml(xiaPlan.xiaReason || '暂无观景数据') + '</span>';
+      return;
+    }
     var xiaAdvice = xiaPlan.xiaCountdown.xiaTarget === 'sunset'
-      ? '建议提前 40 分钟抵达西侧观景点。'
-      : '建议日出前 40 分钟抵达东侧观景点。';
-    xiaSunBox.xiaTip.innerHTML = xiaHead + ' · ' + xiaUI.xiaEscapeHtml(xiaGolden) + '<br>' + xiaUI.xiaEscapeHtml(xiaAdvice);
+      ? '建议提前 40 分钟抵达西侧观景点，此时天空通透、海面反光最好。'
+      : '建议日出前 40 分钟抵达东侧观景点，天空层次最丰富。';
+    xiaSunBox.xiaTip.innerHTML = '<i class="xia-icon xia-icon-location" aria-hidden="true"></i><span>' +
+      xiaUI.xiaEscapeHtml(xiaAdvice) + '</span>';
   }
 
   /** 渲染海岛与日期选择 */
@@ -183,8 +291,11 @@
       .then(function (xiaData) {
         console.log('[xiaSun] /api/sunlight 返回', xiaData);
         xiaSunState.xiaPlan = xiaData;
+        xiaSunRenderSub(xiaData);
         xiaSunRenderArc(xiaData);
+        xiaSunRenderCount(xiaData);
         xiaSunRenderStats(xiaData);
+        xiaSunRenderLights(xiaData);
         xiaSunRenderTip(xiaData);
       })
       .catch(function (xiaErr) {
@@ -239,7 +350,7 @@
     xiaSunStartTimer();
     xiaGet('/islands')
       .then(function (xiaList) {
-        xiaSunState.xiaIslands = (xiaList || []).slice(0, 6);
+        xiaSunState.xiaIslands = (xiaList || []).slice(0, 8);
         if (!xiaSunState.xiaIslands.length) {
           xiaSunBox.xiaTip.textContent = '暂无海岛数据';
           return;
