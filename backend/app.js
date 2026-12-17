@@ -41,11 +41,11 @@ xiaApp.use('/api', xiaPublicRoutes);
 xiaApp.use('/api', xiaAiRoutes);
 
 /**
- * /api/admin 守卫：/login 放行（后台管理员登录接口由后续模块实现），
+ * /api/admin 守卫：/login 与 /register 放行（注册需管理员邀请码，由控制器校验），
  * 其余路径一律要求管理员令牌：无令牌 401，非 admin 403。
  */
 xiaApp.use('/api/admin', function (xiaReq, xiaRes, xiaNext) {
-  if (xiaReq.path === '/login') {
+  if (xiaReq.path === '/login' || xiaReq.path === '/register') {
     return xiaNext();
   }
   return xiaAdminMiddleware(xiaReq, xiaRes, xiaNext);

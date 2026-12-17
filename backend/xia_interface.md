@@ -1313,3 +1313,34 @@
 - 计算口径：人均每晚 = `price / max_guests`，仅统计 `status='online'`、`review_count > 0`、未删除的民宿；分位数用线性插值
 - 失败示例：`{ "code": 404, "msg": "海岛不存在", "data": null }`
 - 修改时间：2026-12-14
+
+### 后台管理员注册（2026-12-17 新增，公开）
+
+- 接口路径：`/api/admin/register`
+- HTTP 方法：`POST`
+- 鉴权：无需 token；必须提供正确的管理员邀请码（`backend/.env` 的 `ADMIN_INVITE_CODE`，默认 `xia-admin-2026`）
+- 请求参数（JSON body）：
+
+  | 字段 | 类型 | 必填 | 说明 |
+  | --- | --- | --- | --- |
+  | username | string | 是 | 3~20 位字母、数字或下划线，全表唯一 |
+  | password | string | 是 | 6~20 位，服务端 scrypt 加盐哈希后入库 |
+  | confirmPassword | string | 是 | 必须与 password 一致 |
+  | inviteCode | string | 是 | 管理员邀请码，错误返回 400 |
+
+  请求示例：
+
+  ```json
+  { "username": "xia_admin2", "password": "abc123456", "confirmPassword": "abc123456", "inviteCode": "xia-admin-2026" }
+  ```
+
+- 响应格式：
+
+  ```json
+  { "code": 0, "msg": "管理员账号注册成功，请登录", "data": { "id": 13, "username": "xia_admin2" } }
+  ```
+
+  失败示例：邀请码错误 `HTTP 400 {"code":400,"msg":"管理员邀请码不正确","data":null}`；用户名重复 `HTTP 409 {"code":409,"msg":"该用户名已被占用","data":null}`
+
+- 说明：注册成功即 `role=admin`、`status=1`，随后到 `/admin/login.html` 登录；后台守卫已放行 `/api/admin/register`
+- 修改时间：2026-12-17

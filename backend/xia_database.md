@@ -647,3 +647,23 @@ INSERT INTO xia_ai_cache (fingerprint, prompt_text, response_json, source, hit_c
 -- SELECT COUNT(*) FROM xia_booking;     -- 120
 -- SELECT COUNT(*) FROM xia_review;      -- 200
 -- SELECT COUNT(*) FROM xia_ai_cache;    -- 8
+
+-- ============================================================
+-- 5. 2026-12-17 补充：两个海岛与 8 家民宿（使 xia_island 达到 8 条）
+-- 封面文件：island-dongshan.jpg（由 spot-05.jpg 复制）、island-nanao.jpg（由 spot-09.jpg 复制），属本地文件操作，无需 SQL
+-- ============================================================
+INSERT INTO xia_island (slug, name, summary, description, cover, tags, season, sort_order) VALUES
+('dongshan', '东山岛', '马銮湾白沙滩与南门湾彩色渔村，闽南风情的海岛慢生活', '东山岛位于福建漳州，是福建第二大岛。马銮湾、金銮湾沙滩细白，南门湾彩色房子沿海排开，铜陵古城保留闽南石厝与关帝文化，适合两三天环岛慢游。', '/images/photos/island/island-dongshan.jpg', '白沙滩,渔村,海鲜,环岛骑行', '5-10月', 7),
+('nanao', '南澳岛', '青澳湾半月形沙滩与渔港日落，广东唯一的海岛县', '南澳岛位于广东汕头，北回归线横穿全岛。青澳湾沙质细腻、海水清透，渔港傍晚归船成景，宋井与总兵府留存海防历史，环岛公路一路看海。', '/images/photos/island/island-nanao.jpg', '青澳湾,渔港,北回归线,环岛公路', '4-11月', 8);
+
+INSERT INTO xia_homestay (island_id, name, cover, images, price, max_guests, bedrooms, beds, tags, facilities, address, latitude, longitude, rating, review_count, description, status) VALUES
+((SELECT id FROM xia_island WHERE slug = 'dongshan'), '东山·马銮湾沙滩民宿', '/images/photos/hs/hs-01.jpg', '["/images/photos/hs/hs-01.jpg","/images/photos/hs/hs-02.jpg","/images/photos/hs/hs-03.jpg"]', 268.00, 2, 1, 1, '海景,沙滩,亲子', '["独立卫浴","空调","WiFi","吹风机","24小时热水"]', '东山岛马銮湾景区沙滩路12号', 23.701320, 117.496180, 4.7, 26, '推门是马銮湾沙滩，房间朝东可看日出，步行五分钟到海鲜排档。', 'online'),
+((SELECT id FROM xia_island WHERE slug = 'dongshan'), '东山·南门湾海景小院', '/images/photos/hs/hs-02.jpg', '["/images/photos/hs/hs-02.jpg","/images/photos/hs/hs-03.jpg","/images/photos/hs/hs-04.jpg"]', 468.00, 4, 2, 2, '海景,渔村,露台', '["独立卫浴","空调","WiFi","厨房","露台"]', '东山岛南门湾渔人码头旁', 23.700460, 117.492760, 4.8, 41, '南门湾彩色房子第一排，二层露台正对海湾，傍晚看渔船归港。', 'online'),
+((SELECT id FROM xia_island WHERE slug = 'dongshan'), '东山·铜陵渔家客栈', '/images/photos/hs/hs-03.jpg', '["/images/photos/hs/hs-03.jpg","/images/photos/hs/hs-04.jpg","/images/photos/hs/hs-05.jpg"]', 368.00, 3, 2, 2, '渔家体验,近古城,停车', '["独立卫浴","空调","WiFi","停车位","洗衣机"]', '东山岛铜陵镇顶街46号', 23.702910, 117.488230, 4.6, 18, '石头厝改造的渔家客栈，离铜陵古城和关帝庙都是十分钟脚程。', 'online'),
+((SELECT id FROM xia_island WHERE slug = 'dongshan'), '东山·金銮湾日出公寓', '/images/photos/hs/hs-04.jpg', '["/images/photos/hs/hs-04.jpg","/images/photos/hs/hs-05.jpg","/images/photos/hs/hs-06.jpg"]', 588.00, 6, 3, 4, '海景,日出,家庭房', '["独立卫浴","空调","WiFi","厨房","洗衣机","停车位"]', '东山岛金銮湾海景大道9号', 23.697540, 117.501350, 4.9, 57, '落地窗正对金銮湾，适合一家人看日出；楼下就是沙滩入口。', 'online'),
+((SELECT id FROM xia_island WHERE slug = 'nanao'), '南澳·青澳湾海宿', '/images/photos/hs/hs-05.jpg', '["/images/photos/hs/hs-05.jpg","/images/photos/hs/hs-06.jpg","/images/photos/hs/hs-07.jpg"]', 328.00, 2, 1, 1, '海景,沙滩,情侣', '["独立卫浴","空调","WiFi","吹风机","24小时热水"]', '南澳岛青澳湾海滨路7号', 23.448120, 117.110640, 4.8, 63, '青澳湾半月形沙滩第一线，阳台能听到浪声，步行两分钟下水。', 'online'),
+((SELECT id FROM xia_island WHERE slug = 'nanao'), '南澳·渔港归船民宿', '/images/photos/hs/hs-06.jpg', '["/images/photos/hs/hs-06.jpg","/images/photos/hs/hs-07.jpg","/images/photos/hs/hs-08.jpg"]', 428.00, 4, 2, 2, '渔港,日落,海鲜', '["独立卫浴","空调","WiFi","厨房","露台"]', '南澳岛后宅渔港路23号', 23.418760, 117.098520, 4.7, 35, '正对渔港落日，傍晚能看到归船；楼下可代加工刚上岸的海鲜。', 'online'),
+((SELECT id FROM xia_island WHERE slug = 'nanao'), '南澳·北回归线石屋', '/images/photos/hs/hs-07.jpg', '["/images/photos/hs/hs-07.jpg","/images/photos/hs/hs-08.jpg","/images/photos/hs/hs-09.jpg"]', 368.00, 3, 2, 2, '石屋,安静,环岛', '["独立卫浴","空调","WiFi","停车位","24小时热水"]', '南澳岛北回归线广场东侧', 23.436900, 117.127300, 4.6, 22, '花岗岩石屋冬暖夏凉，位置安静，出门就是环岛公路观景点。', 'online'),
+((SELECT id FROM xia_island WHERE slug = 'nanao'), '南澳·宋井沙丘小院', '/images/photos/hs/hs-08.jpg', '["/images/photos/hs/hs-08.jpg","/images/photos/hs/hs-09.jpg","/images/photos/hs/hs-10.jpg"]', 518.00, 5, 2, 3, '亲子,庭院,近宋井', '["独立卫浴","空调","WiFi","厨房","洗衣机","停车位"]', '南澳岛宋井景区旁沙丘路5号', 23.454210, 117.121480, 4.9, 48, '带独立小院的院落房，孩子可在沙地上玩；步行五分钟到宋井。', 'online');
+
+-- 补充后数据量：xia_island 8、xia_homestay 56，其余表不变（user 12、spot 60、booking 120、review 200、ai_cache 8）

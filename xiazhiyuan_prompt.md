@@ -236,3 +236,12 @@
 - 前端：`frontend/js/pages/xia_price_map.js` 自绘 SVG 散点（划算区渐变、中位价虚线、象限标注），点击圆点显示与中位价的差值并跳详情，折叠状态写入 localStorage
 - 样式：`xiazhiyuan.css` 第 42 节
 - 验证：花鸟岛 7 家可比，人均中位 ¥134、均价 ¥179；全量 45 家；375px 无横向溢出，卡片高 359px
+
+## 2026-12-17 补数据与后台注册页
+
+**提示词**：好的，先补数据和后台注册页
+
+**实现**：
+- 数据：`xia_island` 新增东山岛、南澳岛（`slug=dongshan/nanao`），配套 8 家民宿（4+4），使海岛表达标 8 条；封面由 spot-05/spot-09 复制为 island-dongshan.jpg / island-nanao.jpg
+- 后台注册：新增 `POST /api/admin/register`（邀请码存 `backend/.env` 的 `ADMIN_INVITE_CODE`），`frontend/admin/register.html` + `frontend/js/admin/xia_admin_register.js`，后台登录页加入口
+- 验证：错误邀请码 400、正确邀请码 200 建号成功、无 token 访问 `/api/admin/orders` 仍 401、`/api/islands` 返回 8 条

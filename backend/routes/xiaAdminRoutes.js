@@ -6,7 +6,7 @@
  */
 const express = require('express');
 
-const { xiaAdminLogin } = require('../controllers/xiaAdminAuthController');
+const { xiaAdminLogin, xiaAdminRegister } = require('../controllers/xiaAdminAuthController');
 const {
   xiaAdminListHomestays,
   xiaAdminCreateHomestay,
@@ -35,8 +35,9 @@ const { xiaAdminStatOverview, xiaAdminStatTrend } = require('../controllers/xiaA
 
 const xiaRouter = express.Router();
 
-// 登录（守卫已放行）
+// 登录与注册（守卫已放行）
 xiaRouter.post('/login', xiaAdminLogin);
+xiaRouter.post('/register', xiaAdminRegister);
 
 // 民宿
 xiaRouter.get('/homestays', xiaAdminListHomestays);

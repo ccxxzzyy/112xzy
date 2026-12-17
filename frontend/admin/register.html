@@ -1,0 +1,65 @@
+<!--
+  姓名：夏志远 | 学号：24001010112 |
+  时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
+  文件：frontend/admin/register.html
+  说明：屿宿 · 运营后台管理员注册页（需邀请码，注册成功即 admin 角色）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>注册管理员 · 屿宿运营后台</title>
+  <link rel="stylesheet" href="../css/xiazhiyuan-admin.css">
+  <script src="../js/common/config.js" defer></script>
+  <script src="../js/common/request.js" defer></script>
+  <script src="../js/common/auth.js" defer></script>
+  <script src="../js/common/ui.js" defer></script>
+  <script src="../js/admin/xia_admin_common.js" defer></script>
+  <script src="../js/admin/xia_admin_register.js" defer></script>
+</head>
+<body data-page="register">
+  <div class="xia-modal-mask xia-modal-mask--open" style="background:linear-gradient(150deg,#0a3f52 0%,#0c5d72 52%,#12819d 100%);">
+    <div class="xia-modal xia-modal--sm" role="dialog" aria-modal="true" aria-label="管理员注册">
+      <div class="xia-modal-head">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <span class="xia-sidebar-logo-mark">屿</span>
+          <span>屿宿 · 运营后台</span>
+        </span>
+      </div>
+      <div class="xia-modal-body">
+        <p class="xia-hint" style="margin-bottom:16px;">注册管理员需填写邀请码，注册成功后使用该账号登录后台。</p>
+        <form id="xiaRegisterForm" novalidate>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaRegUsername">用户名</label>
+            <input class="xia-input" id="xiaRegUsername" name="username" type="text"
+              autocomplete="username" maxlength="20" placeholder="3-20 位字母、数字或下划线">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaRegPassword">密码</label>
+            <input class="xia-input" id="xiaRegPassword" name="password" type="password"
+              autocomplete="new-password" maxlength="20" placeholder="6-20 位密码">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaRegConfirm">确认密码</label>
+            <input class="xia-input" id="xiaRegConfirm" name="confirmPassword" type="password"
+              autocomplete="new-password" maxlength="20" placeholder="再次输入密码">
+          </div>
+          <div class="xia-field">
+            <label class="xia-label xia-label-required" for="xiaRegInvite">管理员邀请码</label>
+            <input class="xia-input" id="xiaRegInvite" name="inviteCode" type="text"
+              autocomplete="off" maxlength="40" placeholder="请输入管理员邀请码">
+          </div>
+          <p class="xia-error" id="xiaRegisterError" style="display:none;"></p>
+          <button type="submit" class="xia-btn xia-btn--primary xia-btn--block" id="xiaRegisterSubmit">
+            注册管理员账号
+          </button>
+        </form>
+        <p class="xia-hint" style="margin-top:16px;text-align:center;">
+          已有管理员账号？<a href="login.html">返回登录</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
