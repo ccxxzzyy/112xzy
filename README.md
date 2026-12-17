@@ -156,12 +156,12 @@ LLM_API_URL=https://api.siliconflow.cn/v1/chat/completions
 
 ## 图片来源说明
 
-项目共使用 39 张真实照片，全部已下载至本地 `frontend/images/photos/`，运行时不请求任何外部图床：
+项目共使用 41 张真实照片，全部已下载至本地 `frontend/images/photos/`，运行时不请求任何外部图床：
 
 | 目录 | 数量 | 用途 |
 | --- | --- | --- |
 | `photos/banner/` | 3 | 首页轮播（1200×630） |
-| `photos/island/` | 6 | 六座海岛封面（1600×1000） |
+| `photos/island/` | 8 | 八座海岛封面（1600×1000） |
 | `photos/hs/` | 12 | 民宿封面与图集（1200×750） |
 | `photos/spot/` | 18 | 游玩点封面，按灯塔/海滩/浮潜/渔村/海鲜市场/码头/观景台/博物馆/教堂/庙宇分类匹配（1200×750） |
 
